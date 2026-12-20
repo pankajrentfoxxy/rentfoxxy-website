@@ -4,12 +4,26 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { homeFinalCta } from "@/config/home";
-import { HomeBand } from "../HomeBand";
-import { QuoteAction } from "../QuoteAction";
+import { Band } from "@/components/site/Band";
+import { QuoteAction } from "@/components/site/QuoteAction";
 
-export function FinalCtaSection() {
+export function FinalCtaSection({
+  title = homeFinalCta.title,
+  description = homeFinalCta.description,
+  cta = homeFinalCta.cta,
+  formId = "final-cta",
+  requirement,
+  variant = "muted",
+}: {
+  title?: string;
+  description?: string;
+  cta?: string;
+  formId?: string;
+  requirement?: "rental" | "purchase" | "both";
+  variant?: "section" | "muted";
+}) {
   return (
-    <HomeBand variant="muted" labelledBy="final-title" width={900}>
+    <Band variant={variant} labelledBy="final-title" width={900}>
       <VStack gap={6} hAlign="center">
         <Heading
           level={2}
@@ -18,7 +32,7 @@ export function FinalCtaSection() {
           justify="center"
           textWrap="balance"
         >
-          {homeFinalCta.title}
+          {title}
         </Heading>
         <Text
           as="p"
@@ -27,10 +41,10 @@ export function FinalCtaSection() {
           justify="center"
           textWrap="pretty"
         >
-          {homeFinalCta.description}
+          {description}
         </Text>
-        <QuoteAction label={homeFinalCta.cta} formId="home-final-cta" />
+        <QuoteAction label={cta} formId={formId} requirement={requirement} />
       </VStack>
-    </HomeBand>
+    </Band>
   );
 }

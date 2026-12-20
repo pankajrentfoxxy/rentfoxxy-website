@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 1200 590" role="img" aria-labelledby="t">
+  <title id="t">MacBook for business teams</title>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f4fb"/>
+      <stop offset="0.55" stop-color="#e7def4"/>
+      <stop offset="1" stop-color="#d2c2ea"/>
+    </linearGradient>
+    <linearGradient id="ribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a62" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#a58bd6"/>
+      <stop offset="1" stop-color="#6e4fb0"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8466c4"/>
+      <stop offset="0.6" stop-color="#5d419a"/>
+      <stop offset="1" stop-color="#3c2668"/>
+    </linearGradient>
+    <linearGradient id="ribbonC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd2b8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f2f5"/>
+      <stop offset="0.45" stop-color="#dcdce1"/>
+      <stop offset="1" stop-color="#b9b9c0"/>
+    </linearGradient>
+    <linearGradient id="hinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e8e93"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="screen">
+      <rect x="244" y="58" width="712" height="446" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="600" cy="586" rx="500" ry="20" fill="url(#shadow)"/>
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#dcdce1"/>
+  <path d="M126 572 H1074" stroke="#b9b9c0" stroke-width="2" stroke-linecap="round"/>
+</svg>

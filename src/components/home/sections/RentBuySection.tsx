@@ -5,9 +5,9 @@ import { Text } from "@astryxdesign/core/Text";
 import { Table } from "@astryxdesign/core/Table";
 import { homeRentVsBuy } from "@/config/home";
 import { rentVsBuy } from "@/config/comparison";
-import { HomeBand, BandIntro } from "../HomeBand";
-import { RentBuyCalculator } from "./RentBuyCalculator";
-import { StackedRows } from "../StackedRows";
+import { Band, BandIntro } from "@/components/site/Band";
+import { CostCalculator } from "@/components/site/CostCalculator";
+import { StackedRows } from "@/components/site/StackedRows";
 
 type Row = { parameter: string; renting: string; buying: string };
 
@@ -18,7 +18,7 @@ export function RentBuySection() {
     buying,
   }));
   return (
-    <HomeBand id="rent-vs-buy" labelledBy="rentbuy-title">
+    <Band id="rent-vs-buy" labelledBy="rentbuy-title">
       <BandIntro
         id="rentbuy-title"
         eyebrow={homeRentVsBuy.eyebrow}
@@ -60,8 +60,8 @@ export function RentBuySection() {
             your quotation.
           </Text>
         </VStack>
-        <RentBuyCalculator />
+        <CostCalculator />
       </VStack>
-    </HomeBand>
+    </Band>
   );
 }

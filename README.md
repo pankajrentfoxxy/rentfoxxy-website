@@ -33,7 +33,7 @@ The site **never invents company facts**. Anything not configured is simply not 
 | What | Where | Effect while empty |
 | --- | --- | --- |
 | **Official logo** | Replace `public/brand/logo.svg` and `public/brand/logo-on-dark.svg`. Update `logo.width/height` in `src/config/site.ts` if the aspect ratio changes. Replace `src/app/icon.svg` with the favicon. | A placeholder fox logo is shown |
-| **Brand colours** | `@theme` block at the top of `src/app/globals.css`. This is the only place colours are defined. | Placeholder fox-orange and navy palette |
+| **Brand colours** | `src/themes/rentfoxxy/rentfoxxyTheme.ts` (the Astryx theme). Rebuild with `npx astryx theme build src/themes/rentfoxxy/rentfoxxyTheme.ts`. This is the only place colours are defined. | Placeholder fox-orange accent on Apple-style neutrals |
 | Phone, email, WhatsApp, hours | `.env` → `NEXT_PUBLIC_CONTACT_*`, `NEXT_PUBLIC_WHATSAPP_NUMBER` | Hidden, including the floating WhatsApp button |
 | Office address | `address` in `src/config/site.ts` | No address card and no `LocalBusiness` schema |
 | Google Maps | `NEXT_PUBLIC_MAP_EMBED_URL` | No map on /contact-us |
@@ -46,7 +46,7 @@ The site **never invents company facts**. Anything not configured is simply not 
 | Social profiles | `NEXT_PUBLIC_SOCIAL_*` | Hidden; also feeds Organization `sameAs` |
 | A **lead destination** | See §4 | Forms show an error. They never show a fake success. |
 
-> The placeholder brand colours were chosen to suit the "fox" name. Once you have the official logo, sample its primary colour, put it in `--color-brand-500`, and derive the lighter and darker steps from it.
+> The placeholder brand colours were chosen to suit the "fox" name. Once you have the official logo, sample its primary colour, set it as `--color-accent` in the theme (keep at least 4.5:1 contrast with white for text and buttons; use a darker shade for `--color-text-accent` if needed), then rebuild the theme.
 
 ---
 
@@ -64,7 +64,7 @@ src/
 │  ├─ contact-us/            /contact-us
 │  ├─ api/leads/route.ts     Lead API (validation, spam checks, rate limit, storage)
 │  ├─ sitemap.ts, robots.ts, manifest.ts, opengraph-image.tsx, icon.svg
-│  └─ layout.tsx, globals.css (brand tokens)
+│  └─ layout.tsx (site shell + Astryx theme), globals.css
 ├─ config/                   ← All editable content and company data
 │  ├─ site.ts                Contact details, address, stats, logo, URL
 │  ├─ navigation.ts          Header and footer links
@@ -74,15 +74,19 @@ src/
 │  ├─ industries.ts          Industry sections
 │  ├─ laptops.ts             Laptop categories (specs, use cases, availability)
 │  └─ faqs.ts                FAQs (FAQPage schema is generated from these)
+├─ themes/rentfoxxy/        Astryx theme (extends theme-neutral): colours, type, radius, motion
 ├─ components/
-│  ├─ layout/                Header, Footer, Breadcrumbs, FloatingActions, Logo
-│  ├─ inquiry/               InquiryProvider (context + first-visit popup), modal, QuoteButton
-│  ├─ forms/                 InquiryForm (shared by popup, modal and page forms), Turnstile
-│  ├─ sections/              Page sections (Hero, RentVsBuy, CostCalculator, FAQ, …)
-│  ├─ laptops/               Catalogue, cards, illustrations
+│  ├─ astryx/                AstryxProviders (Theme + Next.js links), wraps the whole site
+│  ├─ site/                  Shared blocks: header, footer, Band, PageIntro, QuoteSection,
+│  │                         FaqSection, SolutionIndex, CategoryShowcase, CostCalculator, QuoteAction
+│  ├─ home/sections/         The eight homepage sections
+│  ├─ pages/                 Inner page bodies (rental, sales, laptops, industries, about, contact, 404)
+│  ├─ inquiry/               InquiryProvider (context + first-visit popup), modal
+│  ├─ forms/                 LeadForm + useLeadForm (shared by popup and page forms), Turnstile
+│  ├─ layout/                FloatingActions
 │  ├─ seo/JsonLd.tsx         Safe JSON-LD renderer
-│  ├─ motion/                LazyMotion provider, Reveal animation
-│  └─ ui/                    Button, Section, Container, headings, icons
+│  ├─ motion/                LazyMotion provider
+│  └─ ui/                    Icon names, WhatsApp icon
 └─ lib/
    ├─ leads/schema.ts        Zod schema shared by browser and server
    ├─ leads/store.ts         CRM / Postgres / file adapters
@@ -94,11 +98,14 @@ src/
 ### Opening the quote form from anywhere
 
 ```tsx
-import { QuoteButton } from "@/components/inquiry/QuoteButton";
+import { QuoteAction } from "@/components/site/QuoteAction";
 
-<QuoteButton requirement="rental" interest="laptops:macbook" formId="my-section">
-  Request Bulk Laptop Pricing
-</QuoteButton>
+<QuoteAction
+  label="Request Bulk Laptop Pricing"
+  requirement="rental"
+  interest="laptops:macbook"
+  formId="my-section"
+/>
 ```
 
 Or call `useInquiry().open({...})` from any client component.

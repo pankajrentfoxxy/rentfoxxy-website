@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { AstryxProviders } from "@/components/astryx/AstryxProviders";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { InquiryProvider } from "@/components/inquiry/InquiryProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -9,7 +12,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080d1f",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -44,17 +46,21 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const local = localBusinessSchema();
   return (
-    <html lang="en-IN" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en-IN" className={geistSans.variable}>
       <body className="font-sans">
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
         {local && <JsonLd data={local} />}
-        <MotionProvider>
-          <InquiryProvider>
-            {children}
-            <FloatingActions />
-          </InquiryProvider>
-        </MotionProvider>
+        <AstryxProviders>
+          <MotionProvider>
+            <InquiryProvider>
+              <SiteHeader />
+              <main id="main">{children}</main>
+              <SiteFooter />
+              <FloatingActions />
+            </InquiryProvider>
+          </MotionProvider>
+        </AstryxProviders>
       </body>
     </html>
   );

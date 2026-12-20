@@ -7,12 +7,12 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Divider } from "@astryxdesign/core/Divider";
 import { homeWhy } from "@/config/home";
-import { HomeBand } from "../HomeBand";
+import { Band } from "@/components/site/Band";
 
 /** Editorial spread: a held statement on the left, a numbered reading list on the right. */
 export function WhySection() {
   return (
-    <HomeBand labelledBy="why-title">
+    <Band labelledBy="why-title">
       <Grid columns={{ minWidth: 360, max: 2 }} columnGap={10} rowGap={8}>
         <VStack gap={5} className="lg:sticky lg:top-28 lg:self-start">
           <Text type="label" color="accent" weight="semibold">
@@ -50,6 +50,6 @@ export function WhySection() {
           ))}
         </VStack>
       </Grid>
-    </HomeBand>
+    </Band>
   );
 }

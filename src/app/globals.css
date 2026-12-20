@@ -9,82 +9,23 @@
 }
 
 /*
- * ─────────────────────────────────────────────────────────────
- *  BRAND TOKENS — the only place brand colours are defined.
- *  `brand` = RentFoxxy fox orange (primary action colour)
- *  `ink`   = deep navy used for text and dark sections
- *  `glow`  = warm amber used in gradients
- *  To re-skin from the official logo, change these values only.
- * ─────────────────────────────────────────────────────────────
+ * Colours, type and spacing come from the RentFoxxy Astryx theme
+ * (src/themes/rentfoxxy). Only document-level behaviour lives here.
  */
-@theme {
-  --color-brand-50: #fff5ee;
-  --color-brand-100: #ffe7d5;
-  --color-brand-200: #ffcaa9;
-  --color-brand-300: #ffa572;
-  --color-brand-400: #ff7c3a;
-  --color-brand-500: #f9611a;
-  --color-brand-600: #e14a0b;
-  --color-brand-700: #b9380b;
-  --color-brand-800: #932f11;
-  --color-brand-900: #772911;
-
-  --color-ink-50: #f5f7fb;
-  --color-ink-100: #e9edf5;
-  --color-ink-200: #d3dae8;
-  --color-ink-300: #aab5cc;
-  --color-ink-400: #7987a6;
-  --color-ink-500: #566385;
-  --color-ink-600: #414c6b;
-  --color-ink-700: #2d3654;
-  --color-ink-800: #1a2240;
-  --color-ink-900: #0f1630;
-  --color-ink-950: #080d1f;
-
-  --color-glow: #ffb547;
-
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-
-  --shadow-soft: 0 1px 2px rgb(15 22 48 / 0.04), 0 8px 24px -8px rgb(15 22 48 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(15 22 48 / 0.04), 0 24px 48px -16px rgb(15 22 48 / 0.18);
-  --shadow-brand: 0 10px 30px -10px rgb(249 97 26 / 0.55);
-
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-marquee: marquee 40s linear infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky header. */
     scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-white text-ink-900 antialiased;
-    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 {
-    @apply text-balance tracking-tight;
-  }
-  p {
-    @apply text-pretty;
-  }
   ::selection {
-    @apply bg-brand-500 text-white;
-  }
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -93,54 +34,5 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
-  }
-}
-
-@utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-brand-400) 0%, var(--color-glow) 55%, var(--color-brand-300) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility text-gradient-dark {
-  background-image: linear-gradient(100deg, var(--color-brand-600) 0%, var(--color-brand-500) 50%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Subtle engineering grid used behind sections */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(15 22 48 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 22 48 / 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-@utility bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-@utility mask-fade-b {
-  mask-image: linear-gradient(to bottom, black 40%, transparent);
-}
-
-@utility mask-radial {
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-
-/* Remove number input spinners in the calculator */
-@layer components {
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  input[type="number"] {
-    -moz-appearance: textfield;
   }
 }

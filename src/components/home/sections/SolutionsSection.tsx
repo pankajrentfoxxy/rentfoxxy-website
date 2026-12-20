@@ -11,8 +11,8 @@ import { Divider } from "@astryxdesign/core/Divider";
 import { Card } from "@astryxdesign/core/Card";
 import { homeSolutions } from "@/config/home";
 import { rentalSolutions, salesSolutions } from "@/config/solutions";
-import { HomeBand, BandIntro } from "../HomeBand";
-import { QuoteAction } from "../QuoteAction";
+import { Band, BandIntro } from "@/components/site/Band";
+import { QuoteAction } from "@/components/site/QuoteAction";
 
 function SolutionLinks({
   items,
@@ -40,7 +40,7 @@ function SolutionLinks({
 export function SolutionsSection() {
   const { rental, sales } = homeSolutions;
   return (
-    <HomeBand id="solutions" variant="muted" labelledBy="solutions-title">
+    <Band id="solutions" variant="muted" labelledBy="solutions-title">
       <BandIntro
         id="solutions-title"
         eyebrow={homeSolutions.eyebrow}
@@ -113,6 +113,6 @@ export function SolutionsSection() {
           </Card>
         </VStack>
       </VStack>
-    </HomeBand>
+    </Band>
   );
 }

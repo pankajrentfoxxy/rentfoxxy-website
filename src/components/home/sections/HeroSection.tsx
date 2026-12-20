@@ -9,7 +9,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Button } from "@astryxdesign/core/Button";
 import { Divider } from "@astryxdesign/core/Divider";
 import { homeHero } from "@/config/home";
-import { QuoteAction } from "../QuoteAction";
+import { QuoteAction } from "@/components/site/QuoteAction";
 
 export function HeroSection() {
   return (

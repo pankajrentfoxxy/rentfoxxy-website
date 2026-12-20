@@ -6,16 +6,22 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Divider } from "@astryxdesign/core/Divider";
 import { homeSteps } from "@/config/home";
-import { HomeBand, BandIntro } from "../HomeBand";
+import { Band, BandIntro } from "@/components/site/Band";
 
 /** Four steps: a row on wide screens, a column on narrow ones (the grid reflows). */
-export function StepsSection() {
+export function StepsSection({
+  title = homeSteps.title,
+  variant = "section",
+}: {
+  title?: string;
+  variant?: "section" | "muted";
+} = {}) {
   return (
-    <HomeBand labelledBy="steps-title">
+    <Band labelledBy="steps-title" variant={variant}>
       <BandIntro
         id="steps-title"
         eyebrow={homeSteps.eyebrow}
-        title={homeSteps.title}
+        title={title}
       />
       <Grid
         role="list"
@@ -36,6 +42,6 @@ export function StepsSection() {
           </VStack>
         ))}
       </Grid>
-    </HomeBand>
+    </Band>
   );
 }

@@ -4,14 +4,14 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { Text } from "@astryxdesign/core/Text";
 import { Table } from "@astryxdesign/core/Table";
 import { homeComparison } from "@/config/home";
-import { HomeBand, BandIntro } from "../HomeBand";
-import { StackedRows } from "../StackedRows";
+import { Band, BandIntro } from "@/components/site/Band";
+import { StackedRows } from "@/components/site/StackedRows";
 
 type Row = { area: string; rentfoxxy: string; traditional: string };
 
 export function ComparisonSection() {
   return (
-    <HomeBand variant="muted" labelledBy="compare-title">
+    <Band variant="muted" labelledBy="compare-title">
       <BandIntro
         id="compare-title"
         eyebrow={homeComparison.eyebrow}
@@ -62,6 +62,6 @@ export function ComparisonSection() {
           {homeComparison.note}
         </Text>
       </VStack>
-    </HomeBand>
+    </Band>
   );
 }

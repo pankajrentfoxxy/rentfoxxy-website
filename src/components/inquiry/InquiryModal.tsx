@@ -2,8 +2,7 @@
 
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { VStack } from "@astryxdesign/core/VStack";
-import { AstryxProviders } from "@/components/astryx/AstryxProviders";
-import { QuickQuoteForm } from "@/components/forms/QuickQuoteForm";
+import { LeadForm } from "@/components/forms/LeadForm";
 import type { OpenInquiryOptions } from "./InquiryProvider";
 
 const DEFAULT_TITLE = "Looking for Laptop Rental or Purchase Solutions?";
@@ -21,9 +20,8 @@ export function InquiryModal({
   opts: OpenInquiryOptions;
   onClose: () => void;
 }) {
-  // Themed here (not at the root) so inner pages awaiting redesign keep their own styles.
   return (
-    <AstryxProviders>
+    <>
       <Dialog
         isOpen
         onOpenChange={(isOpen) => !isOpen && onClose()}
@@ -37,7 +35,7 @@ export function InquiryModal({
           onOpenChange={(isOpen) => !isOpen && onClose()}
         />
         <VStack paddingInline={4} paddingBlockStart={2} paddingBlockEnd={6}>
-          <QuickQuoteForm
+          <LeadForm
             formId={opts.formId ?? "quote-modal"}
             defaultRequirement={opts.requirement}
             defaultQuantity={opts.quantity}
@@ -46,6 +44,6 @@ export function InquiryModal({
           />
         </VStack>
       </Dialog>
-    </AstryxProviders>
+    </>
   );
 }

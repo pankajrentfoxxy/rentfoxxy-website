@@ -1,8 +1,5 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { AstryxProviders } from "@/components/astryx/AstryxProviders";
-import { HomeHeader } from "@/components/home/HomeHeader";
-import { HomeFooter } from "@/components/home/HomeFooter";
 import { HeroSection } from "@/components/home/sections/HeroSection";
 import { SolutionsSection } from "@/components/home/sections/SolutionsSection";
 import { WhySection } from "@/components/home/sections/WhySection";
@@ -29,14 +26,10 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
 
-/** Redesigned homepage (Astryx + RentFoxxy theme). Inner pages keep their own layout in (site)/. */
 export default function HomePage() {
   return (
-    <AstryxProviders>
-      <HomeHeader />
-      <main id="main">
+    <>
         <HeroSection />
         <SolutionsSection />
         <WhySection />
@@ -45,8 +38,6 @@ export default function HomePage() {
         <ComparisonSection />
         <StepsSection />
         <FinalCtaSection />
-      </main>
-      <HomeFooter />
-    </AstryxProviders>
+      </>
   );
 }

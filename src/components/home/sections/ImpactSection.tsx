@@ -6,7 +6,7 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Divider } from "@astryxdesign/core/Divider";
 import { homeImpact } from "@/config/home";
-import { HomeBand, BandIntro } from "../HomeBand";
+import { Band, BandIntro } from "@/components/site/Band";
 
 /**
  * Visual storytelling without icons: each outcome is told as a short
@@ -14,7 +14,7 @@ import { HomeBand, BandIntro } from "../HomeBand";
  */
 export function ImpactSection() {
   return (
-    <HomeBand variant="muted" labelledBy="impact-title">
+    <Band variant="muted" labelledBy="impact-title">
       <BandIntro
         id="impact-title"
         eyebrow={homeImpact.eyebrow}
@@ -56,6 +56,6 @@ export function ImpactSection() {
           </li>
         ))}
       </VStack>
-    </HomeBand>
+    </Band>
   );
 }

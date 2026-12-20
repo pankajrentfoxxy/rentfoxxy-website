@@ -53,7 +53,7 @@ export const laptopCategories: LaptopCategory[] = [
     tagline: "Reliable everyday machines for productive teams",
     description:
       "Dependable laptops for email, documents, spreadsheets, CRM, video calls and browser-based tools. The right default for most office, sales, support and operations roles.",
-    image: "",
+    image: "/images/laptops/business.svg",
     imageAlt: "Business laptop for office and operations teams",
     illustration: "business",
     specs: [
@@ -73,7 +73,7 @@ export const laptopCategories: LaptopCategory[] = [
     tagline: "Thin, light and polished for client-facing roles",
     description:
       "Lightweight, premium-build laptops with excellent displays and battery life — for leadership, consultants and anyone who presents, travels or represents your brand.",
-    image: "",
+    image: "/images/laptops/premium.svg",
     imageAlt: "Premium ultrabook laptop for executives and consultants",
     illustration: "premium",
     specs: [
@@ -93,7 +93,7 @@ export const laptopCategories: LaptopCategory[] = [
     tagline: "Extra headroom for heavy multitasking",
     description:
       "Higher-end processors, more memory and dedicated graphics options for analysts, designers and power users who run demanding applications side by side.",
-    image: "",
+    image: "/images/laptops/performance.svg",
     imageAlt: "High-performance laptop for analytics and creative work",
     illustration: "performance",
     specs: [
@@ -113,7 +113,7 @@ export const laptopCategories: LaptopCategory[] = [
     tagline: "Configured for code, containers and builds",
     description:
       "Laptops with the memory, fast storage and processing power that modern development needs — IDEs, local servers, containers, emulators and compile-heavy workflows.",
-    image: "",
+    image: "/images/laptops/developer.svg",
     imageAlt: "Developer laptop for software engineering teams",
     illustration: "developer",
     specs: [
@@ -133,7 +133,7 @@ export const laptopCategories: LaptopCategory[] = [
     tagline: "Mobile workstations for professional workloads",
     description:
       "Workstation-class laptops with professional graphics options for CAD, 3D, simulation, GIS and engineering software — when standard laptops are not enough.",
-    image: "",
+    image: "/images/laptops/workstation.svg",
     imageAlt: "Mobile workstation laptop for CAD and engineering",
     illustration: "workstation",
     specs: [
@@ -153,7 +153,7 @@ export const laptopCategories: LaptopCategory[] = [
     tagline: "MacBook rental for business and creative teams",
     description:
       "MacBook Air and MacBook Pro options for iOS and macOS developers, designers, content teams and organisations standardised on Apple.",
-    image: "",
+    image: "/images/laptops/macbook.svg",
     imageAlt: "MacBook for business teams",
     illustration: "macbook",
     specs: [
