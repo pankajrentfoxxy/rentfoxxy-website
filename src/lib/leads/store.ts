@@ -2,7 +2,7 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { StoredLead } from "./schema";
-import { requirementLabels } from "./schema";
+import { customerTypeLabels, requirementLabels } from "./schema";
 
 /**
  * Lead persistence.
@@ -39,8 +39,13 @@ async function sendToCrm(lead: StoredLead): Promise<SinkResult> {
   const url = process.env.CRM_API_URL!;
   const headerName = process.env.CRM_API_KEY_HEADER || "Authorization";
   const key = process.env.CRM_API_KEY;
-  const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
-  if (key) headers[headerName] = headerName.toLowerCase() === "authorization" ? `Bearer ${key}` : key;
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+  if (key)
+    headers[headerName] =
+      headerName.toLowerCase() === "authorization" ? `Bearer ${key}` : key;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
@@ -50,6 +55,8 @@ async function sendToCrm(lead: StoredLead): Promise<SinkResult> {
       headers,
       body: JSON.stringify({
         ...lead,
+        companyName: lead.companyName ?? "",
+        customerTypeLabel: customerTypeLabels[lead.customerType],
         requirementLabel: requirementLabels[lead.requirementType],
       }),
       signal: controller.signal,
@@ -58,7 +65,11 @@ async function sendToCrm(lead: StoredLead): Promise<SinkResult> {
     if (!res.ok) return { sink: "crm", ok: false, error: `HTTP ${res.status}` };
     return { sink: "crm", ok: true };
   } catch (err) {
-    return { sink: "crm", ok: false, error: err instanceof Error ? err.message : "unknown" };
+    return {
+      sink: "crm",
+      ok: false,
+      error: err instanceof Error ? err.message : "unknown",
+    };
   } finally {
     clearTimeout(timeout);
   }
@@ -95,20 +106,26 @@ async function saveToDatabase(lead: StoredLead): Promise<SinkResult> {
         form_id          TEXT,
         user_agent       TEXT,
         submitted_at     TIMESTAMPTZ NOT NULL DEFAULT now()
-      )`;
+      )`.then(
+      () => sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS customer_type TEXT`,
+    );
     await tableReady;
     // Tagged template = parameterised query (no SQL injection).
     await sql`
-      INSERT INTO leads (id, full_name, company_name, mobile, email, requirement_type, quantity,
+      INSERT INTO leads (id, customer_type, full_name, company_name, mobile, email, requirement_type, quantity,
                          message, interest, source, form_id, user_agent, submitted_at)
-      VALUES (${lead.id}, ${lead.fullName}, ${lead.companyName}, ${lead.mobile}, ${lead.email ?? null},
+      VALUES (${lead.id}, ${lead.customerType}, ${lead.fullName}, ${lead.companyName ?? ""}, ${lead.mobile}, ${lead.email ?? null},
               ${lead.requirementType}, ${lead.quantity ?? null}, ${lead.message ?? null},
               ${lead.interest ?? null}, ${lead.source}, ${lead.formId}, ${lead.userAgent ?? null},
               ${lead.submittedAt})`;
     return { sink: "database", ok: true };
   } catch (err) {
     tableReady = null;
-    return { sink: "database", ok: false, error: err instanceof Error ? err.message : "unknown" };
+    return {
+      sink: "database",
+      ok: false,
+      error: err instanceof Error ? err.message : "unknown",
+    };
   }
 }
 
@@ -116,14 +133,24 @@ async function saveToFile(lead: StoredLead): Promise<SinkResult> {
   try {
     const dir = path.join(process.cwd(), "data");
     await fs.mkdir(dir, { recursive: true });
-    await fs.appendFile(path.join(dir, "leads.ndjson"), JSON.stringify(lead) + "\n", "utf8");
+    await fs.appendFile(
+      path.join(dir, "leads.ndjson"),
+      JSON.stringify(lead) + "\n",
+      "utf8",
+    );
     return { sink: "file", ok: true };
   } catch (err) {
-    return { sink: "file", ok: false, error: err instanceof Error ? err.message : "unknown" };
+    return {
+      sink: "file",
+      ok: false,
+      error: err instanceof Error ? err.message : "unknown",
+    };
   }
 }
 
-export async function saveLead(lead: StoredLead): Promise<{ ok: boolean; results: SinkResult[] }> {
+export async function saveLead(
+  lead: StoredLead,
+): Promise<{ ok: boolean; results: SinkResult[] }> {
   const tasks: Promise<SinkResult>[] = [];
   if (crmConfigured()) tasks.push(sendToCrm(lead));
   if (dbConfigured()) tasks.push(saveToDatabase(lead));

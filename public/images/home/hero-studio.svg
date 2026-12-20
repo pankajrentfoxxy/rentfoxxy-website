@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" role="img" aria-labelledby="t"><title id="t">An open laptop on a dark studio set</title>
+<defs>
+    <linearGradient id="awall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6f0"/>
+      <stop offset="0.55" stop-color="#ffe3d1"/>
+      <stop offset="1" stop-color="#ffc7a6"/>
+    </linearGradient>
+    <linearGradient id="aribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a62" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#ff8a4c"/>
+      <stop offset="1" stop-color="#e14a0b"/>
+    </linearGradient>
+    <linearGradient id="aribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f9611a"/>
+      <stop offset="0.6" stop-color="#cc4a12"/>
+      <stop offset="1" stop-color="#9a330b"/>
+    </linearGradient>
+    <linearGradient id="aribbonC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd2b8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="adeck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f2f5"/>
+      <stop offset="0.45" stop-color="#d4d4da"/>
+      <stop offset="1" stop-color="#a9a9b1"/>
+    </linearGradient>
+    <linearGradient id="ahinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e8e93"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="aglare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ashadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ascreen">
+      <rect x="244" y="58" width="712" height="446" rx="8"/>
+    </clipPath>
+  
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d10"/><stop offset=".62" stop-color="#121215"/><stop offset="1" stop-color="#08080a"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16161a"/><stop offset="1" stop-color="#060607"/></linearGradient>
+<radialGradient id="cshadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="fadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="844.0799999999999" width="2400" height="505.9200000000001"><rect x="0" y="844.0799999999999" width="2400" height="505.9200000000001" fill="url(#fadeg)"/></mask>
+<radialGradient id="glow0" cx="0.77" cy="0.48" r="0.38"><stop offset="0" stop-color="#ff6a1f" stop-opacity="0.3"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient><radialGradient id="glow1" cx="0.7" cy="0.05" r="0.55"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<rect width="2400" height="1350" fill="url(#bg)"/>
+<rect y="844.0799999999999" width="2400" height="505.9200000000001" fill="url(#floor)"/>
+<rect width="2400" height="1350" fill="url(#glow0)"/><rect width="2400" height="1350" fill="url(#glow1)"/><ellipse cx="1856.0" cy="850.16" rx="395.2" ry="19.76" fill="url(#cshadow)"/><g opacity="0.18" mask="url(#fade)"><g transform="translate(1400 1268.1599999999999) scale(0.76 -0.76) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#ascreen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#awall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#aribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#aribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#aribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#aglare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#ahinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#adeck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#d4d4da"/>
+  <path d="M126 572 H1074" stroke="#a9a9b1" stroke-width="2" stroke-linecap="round"/>
+</g></g><g transform="translate(1400 420) scale(0.76) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#ascreen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#awall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#aribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#aribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#aribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#aglare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#ahinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#adeck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#d4d4da"/>
+  <path d="M126 572 H1074" stroke="#a9a9b1" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

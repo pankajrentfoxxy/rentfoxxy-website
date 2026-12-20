@@ -21,7 +21,7 @@ export function NotFoundPage() {
           The page may have moved. Explore our laptop rental and sales solutions instead.
         </Text>
         <HStack gap={3} wrap="wrap" hAlign="center">
-          <Button label="Back to Home" size="lg" href="/" />
+          <Button label="Back to Home" variant="primary" size="lg" href="/" />
           <Button label="Laptop Rental" variant="secondary" size="lg" href="/laptop-rental" />
         </HStack>
       </VStack>

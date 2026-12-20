@@ -1,0 +1,452 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" role="img" aria-labelledby="t"><title id="t">A row of identical laptops ready for a team</title>
+<defs>
+    <linearGradient id="f0wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/>
+      <stop offset="0.55" stop-color="#cddcf2"/>
+      <stop offset="1" stop-color="#9db8e3"/>
+    </linearGradient>
+    <linearGradient id="f0ribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a62" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#7aa0dc"/>
+      <stop offset="1" stop-color="#2f5bb0"/>
+    </linearGradient>
+    <linearGradient id="f0ribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c68bd"/>
+      <stop offset="0.6" stop-color="#244a92"/>
+      <stop offset="1" stop-color="#152f63"/>
+    </linearGradient>
+    <linearGradient id="f0ribbonC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd2b8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="f0deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="0.45" stop-color="#26262a"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="f0hinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e8e93"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="f0glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="f0shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="f0screen">
+      <rect x="244" y="58" width="712" height="446" rx="8"/>
+    </clipPath>
+  
+    <linearGradient id="f1wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/>
+      <stop offset="0.55" stop-color="#cddcf2"/>
+      <stop offset="1" stop-color="#9db8e3"/>
+    </linearGradient>
+    <linearGradient id="f1ribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a62" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#7aa0dc"/>
+      <stop offset="1" stop-color="#2f5bb0"/>
+    </linearGradient>
+    <linearGradient id="f1ribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c68bd"/>
+      <stop offset="0.6" stop-color="#244a92"/>
+      <stop offset="1" stop-color="#152f63"/>
+    </linearGradient>
+    <linearGradient id="f1ribbonC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd2b8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="f1deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="0.45" stop-color="#26262a"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="f1hinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e8e93"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="f1glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="f1shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="f1screen">
+      <rect x="244" y="58" width="712" height="446" rx="8"/>
+    </clipPath>
+  
+    <linearGradient id="f2wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/>
+      <stop offset="0.55" stop-color="#cddcf2"/>
+      <stop offset="1" stop-color="#9db8e3"/>
+    </linearGradient>
+    <linearGradient id="f2ribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a62" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#7aa0dc"/>
+      <stop offset="1" stop-color="#2f5bb0"/>
+    </linearGradient>
+    <linearGradient id="f2ribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c68bd"/>
+      <stop offset="0.6" stop-color="#244a92"/>
+      <stop offset="1" stop-color="#152f63"/>
+    </linearGradient>
+    <linearGradient id="f2ribbonC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd2b8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="f2deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="0.45" stop-color="#26262a"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="f2hinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e8e93"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="f2glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="f2shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="f2screen">
+      <rect x="244" y="58" width="712" height="446" rx="8"/>
+    </clipPath>
+  
+    <linearGradient id="f3wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/>
+      <stop offset="0.55" stop-color="#cddcf2"/>
+      <stop offset="1" stop-color="#9db8e3"/>
+    </linearGradient>
+    <linearGradient id="f3ribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a62" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#7aa0dc"/>
+      <stop offset="1" stop-color="#2f5bb0"/>
+    </linearGradient>
+    <linearGradient id="f3ribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c68bd"/>
+      <stop offset="0.6" stop-color="#244a92"/>
+      <stop offset="1" stop-color="#152f63"/>
+    </linearGradient>
+    <linearGradient id="f3ribbonC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd2b8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="f3deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="0.45" stop-color="#26262a"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="f3hinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e8e93"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="f3glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="f3shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="f3screen">
+      <rect x="244" y="58" width="712" height="446" rx="8"/>
+    </clipPath>
+  
+    <linearGradient id="f4wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3fb"/>
+      <stop offset="0.55" stop-color="#cddcf2"/>
+      <stop offset="1" stop-color="#9db8e3"/>
+    </linearGradient>
+    <linearGradient id="f4ribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a62" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#7aa0dc"/>
+      <stop offset="1" stop-color="#2f5bb0"/>
+    </linearGradient>
+    <linearGradient id="f4ribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c68bd"/>
+      <stop offset="0.6" stop-color="#244a92"/>
+      <stop offset="1" stop-color="#152f63"/>
+    </linearGradient>
+    <linearGradient id="f4ribbonC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd2b8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="f4deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="0.45" stop-color="#26262a"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="f4hinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e8e93"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="f4glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="f4shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="f4screen">
+      <rect x="244" y="58" width="712" height="446" rx="8"/>
+    </clipPath>
+  
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0d14"/><stop offset=".62" stop-color="#0e121b"/><stop offset="1" stop-color="#06080c"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121722"/><stop offset="1" stop-color="#05070b"/></linearGradient>
+<radialGradient id="cshadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="fadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="888" width="2400" height="462"><rect x="0" y="888" width="2400" height="462" fill="url(#fadeg)"/></mask>
+<radialGradient id="glow0" cx="0.65" cy="0.45" r="0.5"><stop offset="0" stop-color="#3c68bd" stop-opacity="0.32"/><stop offset="1" stop-color="#3c68bd" stop-opacity="0"/></radialGradient><radialGradient id="glow1" cx="0.55" cy="0.0" r="0.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<rect width="2400" height="1350" fill="url(#bg)"/>
+<rect y="888" width="2400" height="462" fill="url(#floor)"/>
+<rect width="2400" height="1350" fill="url(#glow0)"/><rect width="2400" height="1350" fill="url(#glow1)"/><ellipse cx="2142.0" cy="689.72" rx="218.4" ry="10.92" fill="url(#cshadow)"/><g opacity="0.12" mask="url(#fade)"><g transform="translate(1890 920.72) scale(0.42 -0.42) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f0screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f0wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f0ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f0ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f0ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f0glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f0hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f0deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g></g><g transform="translate(1890 452) scale(0.42) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f0screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f0wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f0ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f0ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f0ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f0glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f0hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f0deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g><ellipse cx="2012.0" cy="724.32" rx="270.40000000000003" ry="13.52" fill="url(#cshadow)"/><g opacity="0.12" mask="url(#fade)"><g transform="translate(1700 1010.3199999999999) scale(0.52 -0.52) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f1screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f1wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f1ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f1ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f1ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f1glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f1hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f1deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g></g><g transform="translate(1700 430) scale(0.52) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f1screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f1wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f1ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f1ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f1ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f1glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f1hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f1deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g><ellipse cx="1854.0" cy="766.24" rx="332.8" ry="16.64" fill="url(#cshadow)"/><g opacity="0.12" mask="url(#fade)"><g transform="translate(1470 1118.2400000000002) scale(0.64 -0.64) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f2screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f2wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f2ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f2ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f2ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f2glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f2hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f2deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g></g><g transform="translate(1470 404) scale(0.64) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f2screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f2wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f2ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f2ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f2ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f2glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f2hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f2deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g><ellipse cx="1650.0" cy="824.8000000000001" rx="416.0" ry="20.8" fill="url(#cshadow)"/><g opacity="0.12" mask="url(#fade)"><g transform="translate(1170 1264.8000000000002) scale(0.8 -0.8) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f3screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f3wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f3ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f3ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f3ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f3glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f3hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f3deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g></g><g transform="translate(1170 372) scale(0.8) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f3screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f3wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f3ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f3ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f3ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f3glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f3hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f3deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g><ellipse cx="1400.0" cy="896.0" rx="520.0" ry="26.0" fill="url(#cshadow)"/><g opacity="0.12" mask="url(#fade)"><g transform="translate(800 1446.0) scale(1.0 -1.0) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f4screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f4wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f4ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f4ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f4ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f4glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f4hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f4deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g></g><g transform="translate(800 330) scale(1.0) translate(0 -20)">
+
+  
+
+  <!-- Lid -->
+  <rect x="222" y="36" width="756" height="490" rx="26" fill="#1d1d1f"/>
+  <rect x="223.5" y="37.5" width="753" height="487" rx="24.5" fill="none" stroke="#3a3a3c" stroke-width="1.5"/>
+  <circle cx="600" cy="47" r="3.2" fill="#2c2c2e"/>
+
+  <!-- Screen -->
+  <g clip-path="url(#f4screen)">
+    <rect x="244" y="58" width="712" height="446" fill="url(#f4wall)"/>
+    <path d="M200 420 C 380 300, 520 520, 720 380 S 960 220, 1010 280 L 1010 520 L 200 520 Z" fill="url(#f4ribbonA)" opacity="0.85"/>
+    <path d="M200 470 C 400 360, 560 560, 760 430 S 940 330, 1010 360 L 1010 520 L 200 520 Z" fill="url(#f4ribbonB)"/>
+    <path d="M200 380 C 360 300, 500 430, 690 330 S 920 200, 1010 230" fill="none" stroke="url(#f4ribbonC)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 500 C 420 420, 600 560, 800 470 S 960 420, 1010 440" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="244" y="58" width="712" height="446" fill="url(#f4glare)"/>
+  </g>
+
+  <!-- Hinge and deck -->
+  <rect x="236" y="524" width="728" height="12" rx="3" fill="url(#f4hinge)"/>
+  <path d="M120 536 H1080 Q1092 536 1088 548 L1080 566 Q1074 578 1058 578 H142 Q126 578 120 566 L112 548 Q108 536 120 536 Z" fill="url(#f4deck)"/>
+  <path d="M520 536 H680 Q680 548 668 548 H532 Q520 548 520 536 Z" fill="#26262a"/>
+  <path d="M126 572 H1074" stroke="#141416" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

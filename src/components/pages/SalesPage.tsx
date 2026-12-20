@@ -60,7 +60,7 @@ export function SalesPage() {
           description="Buying makes sense for permanent roles; renting protects cash flow for growing teams and projects. Many businesses combine both. Compare the numbers for your scenario."
         />
         <HStack gap={3} wrap="wrap">
-          <Button label="Rent vs Buy Calculator" size="lg" href="/#rent-vs-buy" />
+          <Button label="Rent vs Buy Calculator" variant="primary" size="lg" href="/#rent-vs-buy" />
           <Button label="Explore Laptop Rental" variant="secondary" size="lg" href="/laptop-rental" />
         </HStack>
       </Band>

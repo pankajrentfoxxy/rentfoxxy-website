@@ -8,7 +8,11 @@ import {neutralTheme} from '@astryxdesign/theme-neutral';
  * for filled actions so white labels keep 4.6:1 contrast; the raw brand
  * orange stays available as a decorative accent only.
  */
-export const colorModes = ['light'] as const;
+/*
+ * The site is light. Dark mode exists only for scoped dark bands (the
+ * photographic hero), which nest <Theme mode="dark">; the root stays light.
+ */
+export const colorModes = ['light', 'dark'] as const;
 
 export const rentfoxxyTheme = defineTheme({
   name: 'rentfoxxy',
@@ -40,17 +44,17 @@ export const rentfoxxyTheme = defineTheme({
     },
   },
   tokens: {
-    '--color-accent': ['#cc4a12', '#cc4a12'],
+    '--color-accent': ['#cc4a12', '#e0571a'],
     '--color-on-accent': ['#ffffff', '#ffffff'],
-    '--color-accent-muted': ['#fff1ea', '#fff1ea'],
-    '--color-text-accent': ['#b93809', '#b93809'],
-    '--color-icon-accent': ['#cc4a12', '#cc4a12'],
-    '--color-text-primary': ['#1d1d1f', '#1d1d1f'],
-    '--color-text-secondary': ['#6e6e73', '#6e6e73'],
-    '--color-background-body': ['#ffffff', '#ffffff'],
-    '--color-background-surface': ['#ffffff', '#ffffff'],
-    '--color-background-muted': ['#f5f5f7', '#f5f5f7'],
-    '--color-background-inverted': ['#1d1d1f', '#1d1d1f'],
+    '--color-accent-muted': ['#fff1ea', '#3a1a0b'],
+    '--color-text-accent': ['#b93809', '#ff9a62'],
+    '--color-icon-accent': ['#cc4a12', '#ff8a4c'],
+    '--color-text-primary': ['#1d1d1f', '#f5f5f7'],
+    '--color-text-secondary': ['#6e6e73', '#b4b4ba'],
+    '--color-background-body': ['#ffffff', '#000000'],
+    '--color-background-surface': ['#ffffff', '#1c1c1e'],
+    '--color-background-muted': ['#f5f5f7', '#111113'],
+    '--color-background-inverted': ['#1d1d1f', '#f5f5f7'],
     // Apple-like display type: large, tight, fluid. Display types are for
     // hero and section titles only.
     '--text-display-1-size': 'clamp(2.75rem, 6.4vw, 5.25rem)',

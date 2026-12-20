@@ -9,9 +9,18 @@ import { Link } from "@astryxdesign/core/Link";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@astryxdesign/core/SegmentedControl";
 import { Banner } from "@astryxdesign/core/Banner";
-import { requirementTypes, type RequirementType } from "@/lib/leads/schema";
+import {
+  customerTypeLabels,
+  customerTypes,
+  requirementTypes,
+  type CustomerType,
+  type RequirementType,
+} from "@/lib/leads/schema";
 import { siteConfig, telLink, whatsappLink } from "@/config/site";
 import { Turnstile } from "./Turnstile";
 import { useLeadForm } from "./useLeadForm";
@@ -91,7 +100,11 @@ export function LeadForm({
         </Heading>
         <Text as="p" color="secondary" justify="center" textWrap="pretty">
           Your requirement has been received. Our team will get back to you
-          shortly with the right quotation for {values.companyName}.
+          shortly with the right quotation
+          {values.customerType === "company" && values.companyName
+            ? ` for ${values.companyName}`
+            : ""}
+          .
         </Text>
         {wa && (
           <Link href={wa} isExternalLink>
@@ -124,12 +137,35 @@ export function LeadForm({
       <VStack gap={5}>
         <VStack gap={2}>
           <Text type="label" color="secondary">
+            Requesting as
+          </Text>
+          <SegmentedControl
+            label="Requesting as"
+            value={values.customerType}
+            onChange={(v) => touchAndUpdate("customerType", v as CustomerType)}
+            layout="fill"
+            size="lg"
+          >
+            {customerTypes.map((t) => (
+              <SegmentedControlItem
+                key={t}
+                value={t}
+                label={customerTypeLabels[t]}
+              />
+            ))}
+          </SegmentedControl>
+        </VStack>
+
+        <VStack gap={2}>
+          <Text type="label" color="secondary">
             What do you need?
           </Text>
           <SegmentedControl
             label="What do you need?"
             value={values.requirementType || "rental"}
-            onChange={(v) => touchAndUpdate("requirementType", v as RequirementType)}
+            onChange={(v) =>
+              touchAndUpdate("requirementType", v as RequirementType)
+            }
             layout="fill"
             size="lg"
           >
@@ -151,17 +187,19 @@ export function LeadForm({
             status={errorStatus(errorFor("fullName"))}
             htmlName="fullName"
           />
-          <TextInput
-            label="Company"
-            value={values.companyName}
-            onChange={(v) => update("companyName", v)}
-            onBlur={() => blur("companyName")}
-            autoComplete="organization"
-            placeholder="Company or organisation"
-            isRequired
-            status={errorStatus(errorFor("companyName"))}
-            htmlName="companyName"
-          />
+          {values.customerType === "company" && (
+            <TextInput
+              label="Company"
+              value={values.companyName}
+              onChange={(v) => update("companyName", v)}
+              onBlur={() => blur("companyName")}
+              autoComplete="organization"
+              placeholder="Company or organisation"
+              isRequired
+              status={errorStatus(errorFor("companyName"))}
+              htmlName="companyName"
+            />
+          )}
           <TextInput
             label="Mobile"
             type="tel"
@@ -180,14 +218,18 @@ export function LeadForm({
           />
           {hasEmail && (
             <TextInput
-              label="Work email"
+              label={values.customerType === "company" ? "Work email" : "Email"}
               type="email"
               inputMode="email"
               value={values.email}
               onChange={(v) => update("email", v)}
               onBlur={() => blur("email")}
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder={
+                values.customerType === "company"
+                  ? "you@company.com"
+                  : "you@example.com"
+              }
               isOptional
               status={errorStatus(errorFor("email"))}
               htmlName="email"

@@ -2,12 +2,18 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { fieldErrors, leadSchema, type RequirementType } from "@/lib/leads/schema";
+import {
+  fieldErrors,
+  leadSchema,
+  type CustomerType,
+  type RequirementType,
+} from "@/lib/leads/schema";
 import { markInquirySubmitted } from "@/components/inquiry/inquiry-storage";
 
 export type LeadStatus = "idle" | "submitting" | "success" | "error";
 
 export type LeadValues = {
+  customerType: CustomerType;
   fullName: string;
   companyName: string;
   mobile: string;
@@ -27,6 +33,7 @@ export type UseLeadFormOptions = {
 };
 
 const empty = (req?: RequirementType, qty?: number): LeadValues => ({
+  customerType: "company",
   fullName: "",
   companyName: "",
   mobile: "",
@@ -37,6 +44,7 @@ const empty = (req?: RequirementType, qty?: number): LeadValues => ({
 });
 
 const ALL_TOUCHED = {
+  customerType: true,
   fullName: true,
   companyName: true,
   mobile: true,
@@ -50,10 +58,19 @@ const ALL_TOUCHED = {
  * Validation, spam signals and submission to /api/leads, shared by every lead
  * form. A success state is shown only when the API confirms the lead was saved.
  */
-export function useLeadForm({ formId, defaultRequirement, defaultQuantity, interest, showMessage, onSuccess }: UseLeadFormOptions) {
+export function useLeadForm({
+  formId,
+  defaultRequirement,
+  defaultQuantity,
+  interest,
+  showMessage,
+  onSuccess,
+}: UseLeadFormOptions) {
   const uid = useId();
   const pathname = usePathname();
-  const [values, setValues] = useState<LeadValues>(() => empty(defaultRequirement, defaultQuantity));
+  const [values, setValues] = useState<LeadValues>(() =>
+    empty(defaultRequirement, defaultQuantity),
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<LeadStatus>("idle");
@@ -68,8 +85,10 @@ export function useLeadForm({ formId, defaultRequirement, defaultQuantity, inter
   }, []);
 
   const toPayload = (v: LeadValues) => ({
+    customerType: v.customerType,
     fullName: v.fullName,
-    companyName: v.companyName,
+    // An individual's quotation carries no company name, even if one was typed before switching.
+    companyName: v.customerType === "company" ? v.companyName : undefined,
     mobile: v.mobile,
     email: v.email || undefined,
     requirementType: v.requirementType || undefined,
@@ -104,7 +123,8 @@ export function useLeadForm({ formId, defaultRequirement, defaultQuantity, inter
   };
 
   /** The visible error for a field, once it has been touched. */
-  const errorFor = (key: keyof LeadValues) => (touched[key] && errors[key] ? errors[key] : undefined);
+  const errorFor = (key: keyof LeadValues) =>
+    touched[key] && errors[key] ? errors[key] : undefined;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -114,7 +134,9 @@ export function useLeadForm({ formId, defaultRequirement, defaultQuantity, inter
     setTouched(ALL_TOUCHED);
     if (Object.keys(errs).length > 0) {
       requestAnimationFrame(() => {
-        const el = document.querySelector<HTMLElement>(`[data-form="${uid}"] [aria-invalid="true"]`);
+        const el = document.querySelector<HTMLElement>(
+          `[data-form="${uid}"] [aria-invalid="true"]`,
+        );
         el?.focus();
       });
       return;
@@ -135,9 +157,11 @@ export function useLeadForm({ formId, defaultRequirement, defaultQuantity, inter
           turnstileToken,
         }),
       });
-      const data = (await res.json().catch(() => null)) as
-        | { ok: boolean; message?: string; errors?: Record<string, string> }
-        | null;
+      const data = (await res.json().catch(() => null)) as {
+        ok: boolean;
+        message?: string;
+        errors?: Record<string, string>;
+      } | null;
 
       if (res.ok && data?.ok) {
         setStatus("success");
@@ -146,10 +170,14 @@ export function useLeadForm({ formId, defaultRequirement, defaultQuantity, inter
         return;
       }
       if (data?.errors) setErrors(data.errors);
-      setServerMessage(data?.message ?? "Something went wrong. Please try again.");
+      setServerMessage(
+        data?.message ?? "Something went wrong. Please try again.",
+      );
       setStatus("error");
     } catch {
-      setServerMessage("Network error — please check your connection and try again.");
+      setServerMessage(
+        "Network error — please check your connection and try again.",
+      );
       setStatus("error");
     }
     requestAnimationFrame(() => statusRef.current?.focus());

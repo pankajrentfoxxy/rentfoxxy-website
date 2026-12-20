@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { HeroSection } from "@/components/home/sections/HeroSection";
-import { SolutionsSection } from "@/components/home/sections/SolutionsSection";
-import { WhySection } from "@/components/home/sections/WhySection";
-import { ImpactSection } from "@/components/home/sections/ImpactSection";
-import { RentBuySection } from "@/components/home/sections/RentBuySection";
-import { ComparisonSection } from "@/components/home/sections/ComparisonSection";
-import { StepsSection } from "@/components/home/sections/StepsSection";
-import { FinalCtaSection } from "@/components/home/sections/FinalCtaSection";
+import { finalQuote } from "@/config/home-sample";
+import { HeroSlider } from "@/components/home/v2/HeroSlider";
+import { WhyRentSection } from "@/components/home/v2/WhyRentSection";
+import { BrandShowcase } from "@/components/home/v2/BrandShowcase";
+import { CitiesSection } from "@/components/home/v2/CitiesSection";
+import { PartnerSection } from "@/components/home/v2/PartnerSection";
+import { QuoteSection } from "@/components/site/QuoteSection";
 
 export const metadata: Metadata = buildMetadata({
   title: "Laptop Rental & Sales for Businesses in India | Supply India",
@@ -30,14 +29,25 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
-        <HeroSection />
-        <SolutionsSection />
-        <WhySection />
-        <ImpactSection />
-        <RentBuySection />
-        <ComparisonSection />
-        <StepsSection />
-        <FinalCtaSection />
-      </>
+      <HeroSlider />
+      <WhyRentSection />
+      <BrandShowcase />
+      <CitiesSection />
+      <PartnerSection />
+      <QuoteSection
+        id="quote"
+        eyebrow={finalQuote.eyebrow}
+        title={finalQuote.title}
+        description={finalQuote.description}
+        points={[
+          "For companies and individuals",
+          "Rental, purchase or both",
+          "Apple, Dell, Lenovo, HP and ASUS options",
+          "One team from quotation to delivery",
+        ]}
+        formId="home-final"
+        variant="section"
+      />
+    </>
   );
 }
