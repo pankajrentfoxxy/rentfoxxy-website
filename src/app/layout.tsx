@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { InquiryProvider } from "@/components/inquiry/InquiryProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -53,9 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {local && <JsonLd data={local} />}
         <MotionProvider>
           <InquiryProvider>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
+            {children}
             <FloatingActions />
           </InquiryProvider>
         </MotionProvider>

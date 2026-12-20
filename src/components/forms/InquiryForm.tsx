@@ -1,32 +1,14 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
-import {
-  fieldErrors,
-  leadSchema,
-  requirementLabels,
-  requirementTypes,
-  type RequirementType,
-} from "@/lib/leads/schema";
+import { requirementLabels, requirementTypes, type RequirementType } from "@/lib/leads/schema";
 import { cn } from "@/lib/utils";
 import { siteConfig, telLink, whatsappLink } from "@/config/site";
 import { Turnstile } from "./Turnstile";
-import { markInquirySubmitted } from "@/components/inquiry/inquiry-storage";
+import { useLeadForm, type LeadValues } from "./useLeadForm";
 
-type Status = "idle" | "submitting" | "success" | "error";
-
-type Values = {
-  fullName: string;
-  companyName: string;
-  mobile: string;
-  email: string;
-  requirementType: RequirementType | "";
-  quantity: string;
-  message: string;
-};
+type Values = LeadValues;
 
 export type InquiryFormProps = {
   /** Identifies the form in the lead record, e.g. "popup", "rental-page". */
@@ -43,16 +25,6 @@ export type InquiryFormProps = {
   className?: string;
 };
 
-const empty = (req?: RequirementType, qty?: number): Values => ({
-  fullName: "",
-  companyName: "",
-  mobile: "",
-  email: "",
-  requirementType: req ?? "",
-  quantity: qty ? String(qty) : "",
-  message: "",
-});
-
 export function InquiryForm({
   formId,
   defaultRequirement,
@@ -64,100 +36,21 @@ export function InquiryForm({
   onSuccess,
   className,
 }: InquiryFormProps) {
-  const uid = useId();
-  const pathname = usePathname();
-  const [values, setValues] = useState<Values>(() => empty(defaultRequirement, defaultQuantity));
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [status, setStatus] = useState<Status>("idle");
-  const [serverMessage, setServerMessage] = useState("");
-  const [turnstileToken, setTurnstileToken] = useState<string>();
-  const startedAt = useRef<number>(0);
-  const honeypot = useRef<HTMLInputElement>(null);
-  const statusRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    startedAt.current = Date.now();
-  }, []);
-
-  const toPayload = (v: Values) => ({
-    fullName: v.fullName,
-    companyName: v.companyName,
-    mobile: v.mobile,
-    email: v.email || undefined,
-    requirementType: v.requirementType || undefined,
-    quantity: v.quantity || undefined,
-    message: showMessage ? v.message || undefined : undefined,
-    interest,
-  });
-
-  const validate = (v: Values) => {
-    const parsed = leadSchema.safeParse(toPayload(v));
-    return parsed.success ? {} : fieldErrors(parsed.error);
-  };
-
-  const update = (key: keyof Values, value: string) => {
-    const next = { ...values, [key]: value };
-    setValues(next);
-    if (touched[key] || errors[key]) setErrors(validate(next));
-  };
-
-  // Empty fields are not flagged on blur (only on submit) — this avoids layout
-  // shifts that would make a tap on the submit button miss.
-  const blur = (key: keyof Values) => {
-    if (!values[key].trim() && !touched[key]) return;
-    setTouched((t) => ({ ...t, [key]: true }));
-    setErrors(validate(values));
-  };
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (status === "submitting") return;
-    const errs = validate(values);
-    setErrors(errs);
-    setTouched({ fullName: true, companyName: true, mobile: true, email: true, requirementType: true, quantity: true, message: true });
-    if (Object.keys(errs).length > 0) {
-      requestAnimationFrame(() => {
-        const el = document.querySelector<HTMLElement>(`[data-form="${uid}"] [aria-invalid="true"]`);
-        el?.focus();
-      });
-      return;
-    }
-
-    setStatus("submitting");
-    setServerMessage("");
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...toPayload(values),
-          source: pathname,
-          formId,
-          website: honeypot.current?.value ?? "",
-          startedAt: startedAt.current,
-          turnstileToken,
-        }),
-      });
-      const data = (await res.json().catch(() => null)) as
-        | { ok: boolean; message?: string; errors?: Record<string, string> }
-        | null;
-
-      if (res.ok && data?.ok) {
-        setStatus("success");
-        markInquirySubmitted();
-        onSuccess?.();
-        return;
-      }
-      if (data?.errors) setErrors(data.errors);
-      setServerMessage(data?.message ?? "Something went wrong. Please try again.");
-      setStatus("error");
-    } catch {
-      setServerMessage("Network error — please check your connection and try again.");
-      setStatus("error");
-    }
-    requestAnimationFrame(() => statusRef.current?.focus());
-  }
+  const {
+    uid,
+    values,
+    errors,
+    touched,
+    status,
+    serverMessage,
+    honeypot,
+    statusRef,
+    setTurnstileToken,
+    update,
+    touchAndUpdate,
+    blur,
+    submit: onSubmit,
+  } = useLeadForm({ formId, defaultRequirement, defaultQuantity, interest, showMessage, onSuccess });
 
   const phone = telLink();
   const wa = whatsappLink();
@@ -325,10 +218,7 @@ export function InquiryForm({
                     name={`${uid}-requirementType`}
                     value={t}
                     checked={active}
-                    onChange={() => {
-                      setTouched((x) => ({ ...x, requirementType: true }));
-                      update("requirementType", t);
-                    }}
+                    onChange={() => touchAndUpdate("requirementType", t)}
                     className="sr-only"
                   />
                   {requirementLabels[t]}

@@ -8,3 +8,6 @@ out
 next-env.d.ts
 /data/
 .DS_Store
+
+# Local design-preview screenshots
+/.preview

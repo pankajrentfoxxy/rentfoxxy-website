@@ -1,4 +1,12 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 @import "tailwindcss";
+
+/* The site draws light only; keep the OS dark setting from flipping Astryx parts. */
+:where(html:not([data-theme])) {
+  color-scheme: light;
+}
 
 /*
  * ─────────────────────────────────────────────────────────────

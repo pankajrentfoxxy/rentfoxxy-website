@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
-import { homeFaqs } from "@/config/faqs";
+import type { Metadata, Viewport } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { Hero } from "@/components/sections/Hero";
-import { SolutionsOverview } from "@/components/sections/SolutionsOverview";
-import { WhyChoose } from "@/components/sections/WhyChoose";
-import { BusinessImpact } from "@/components/sections/BusinessImpact";
-import { RentVsBuy } from "@/components/sections/RentVsBuy";
-import { IndustriesGrid } from "@/components/sections/IndustriesGrid";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { FeaturedCategories } from "@/components/sections/FeaturedCategories";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { AstryxProviders } from "@/components/astryx/AstryxProviders";
+import { HomeHeader } from "@/components/home/HomeHeader";
+import { HomeFooter } from "@/components/home/HomeFooter";
+import { HeroSection } from "@/components/home/sections/HeroSection";
+import { SolutionsSection } from "@/components/home/sections/SolutionsSection";
+import { WhySection } from "@/components/home/sections/WhySection";
+import { ImpactSection } from "@/components/home/sections/ImpactSection";
+import { RentBuySection } from "@/components/home/sections/RentBuySection";
+import { ComparisonSection } from "@/components/home/sections/ComparisonSection";
+import { StepsSection } from "@/components/home/sections/StepsSection";
+import { FinalCtaSection } from "@/components/home/sections/FinalCtaSection";
 
 export const metadata: Metadata = buildMetadata({
   title: "Laptop Rental & Sales for Businesses in India | RentFoxxy",
@@ -30,20 +29,24 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+/** Redesigned homepage (Astryx + RentFoxxy theme). Inner pages keep their own layout in (site)/. */
 export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <SolutionsOverview />
-      <WhyChoose />
-      <BusinessImpact />
-      <RentVsBuy />
-      <IndustriesGrid />
-      <HowItWorks />
-      <FeaturedCategories tone="muted" />
-      <Testimonials />
-      <Faq faqs={homeFaqs} tone="white" />
-      <FinalCta />
-    </>
+    <AstryxProviders>
+      <HomeHeader />
+      <main id="main">
+        <HeroSection />
+        <SolutionsSection />
+        <WhySection />
+        <ImpactSection />
+        <RentBuySection />
+        <ComparisonSection />
+        <StepsSection />
+        <FinalCtaSection />
+      </main>
+      <HomeFooter />
+    </AstryxProviders>
   );
 }

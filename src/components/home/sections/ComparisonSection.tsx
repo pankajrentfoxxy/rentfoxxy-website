@@ -1,0 +1,67 @@
+"use client";
+
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "@astryxdesign/core/Text";
+import { Table } from "@astryxdesign/core/Table";
+import { homeComparison } from "@/config/home";
+import { HomeBand, BandIntro } from "../HomeBand";
+import { StackedRows } from "../StackedRows";
+
+type Row = { area: string; rentfoxxy: string; traditional: string };
+
+export function ComparisonSection() {
+  return (
+    <HomeBand variant="muted" labelledBy="compare-title">
+      <BandIntro
+        id="compare-title"
+        eyebrow={homeComparison.eyebrow}
+        title={homeComparison.title}
+        description={homeComparison.description}
+      />
+      <VStack gap={3}>
+        <StackedRows
+          rows={homeComparison.rows.map((r) => ({
+            title: r.area,
+            values: [r.rentfoxxy, r.traditional],
+          }))}
+          columns={[
+            { label: "RentFoxxy", isEmphasized: true },
+            { label: "Traditional rental providers" },
+          ]}
+        />
+        <VStack className="hidden md:flex">
+          <Table<Row>
+            data={homeComparison.rows}
+            idKey="area"
+            density="spacious"
+            columns={[
+              {
+                key: "area",
+                header: "",
+                width: { type: "proportional", value: 0.6, minWidth: 140 },
+                renderCell: (r) => <Text weight="semibold">{r.area}</Text>,
+              },
+              {
+                key: "rentfoxxy",
+                width: { type: "proportional", value: 1, minWidth: 200 },
+                header: "RentFoxxy",
+                renderCell: (r) => <Text>{r.rentfoxxy}</Text>,
+              },
+              {
+                key: "traditional",
+                width: { type: "proportional", value: 1, minWidth: 200 },
+                header: "Traditional rental providers",
+                renderCell: (r) => (
+                  <Text color="secondary">{r.traditional}</Text>
+                ),
+              },
+            ]}
+          />
+        </VStack>
+        <Text as="p" type="supporting">
+          {homeComparison.note}
+        </Text>
+      </VStack>
+    </HomeBand>
+  );
+}
