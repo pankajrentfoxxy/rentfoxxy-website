@@ -12,6 +12,7 @@ import { Divider } from "@astryxdesign/core/Divider";
 import { Card } from "@astryxdesign/core/Card";
 import { formatINR } from "@/lib/utils";
 import { useInquiry } from "@/components/inquiry/InquiryProvider";
+import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
 
 const inr = (n: number) => formatINR(Math.round(n));
 
@@ -114,7 +115,7 @@ export function CostCalculator({
           <VStack gap={1}>
             <Text type="supporting">Renting for {plural(months, "month")}</Text>
             <Text type="display-3" hasTabularNumbers>
-              {r.hasRent ? inr(r.rentalTotal) : "—"}
+              {r.hasRent ? <AnimatedNumber value={r.rentalTotal} format={inr} /> : "—"}
             </Text>
             <Text type="supporting" hasTabularNumbers>
               {laptops} × {months} ×{" "}
@@ -125,7 +126,7 @@ export function CostCalculator({
             <VStack gap={1}>
               <Text type="supporting">Every month</Text>
               <Text type="display-3" hasTabularNumbers>
-                {r.hasRent ? inr(laptops * (monthly ?? 0)) : "—"}
+                {r.hasRent ? <AnimatedNumber value={laptops * (monthly ?? 0)} format={inr} /> : "—"}
               </Text>
               <Text type="supporting" hasTabularNumbers>
                 {laptops} × {r.hasRent ? inr(monthly ?? 0) : "monthly rental"}
@@ -135,7 +136,7 @@ export function CostCalculator({
             <VStack gap={1}>
               <Text type="supporting">Buying upfront</Text>
               <Text type="display-3" hasTabularNumbers>
-                {r.hasBuy ? inr(r.purchaseTotal) : "—"}
+                {r.hasBuy ? <AnimatedNumber value={r.purchaseTotal} format={inr} /> : "—"}
               </Text>
               <Text type="supporting" hasTabularNumbers>
                 {laptops} × {r.hasBuy ? inr(price ?? 0) : "purchase price"}

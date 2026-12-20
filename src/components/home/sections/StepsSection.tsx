@@ -7,6 +7,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Divider } from "@astryxdesign/core/Divider";
 import { homeSteps } from "@/config/home";
 import { Band, BandIntro } from "@/components/site/Band";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 /** Four steps: a row on wide screens, a column on narrow ones (the grid reflows). */
 export function StepsSection({
@@ -23,6 +24,7 @@ export function StepsSection({
         eyebrow={homeSteps.eyebrow}
         title={title}
       />
+      <Stagger gap={0.1}>
       <Grid
         role="list"
         columns={{ minWidth: 220, max: 4 }}
@@ -30,8 +32,11 @@ export function StepsSection({
         rowGap={8}
       >
         {homeSteps.steps.map((s, i) => (
-          <VStack role="listitem" key={s.title} gap={4}>
-            <Divider variant="strong" />
+          <StaggerItem role="listitem" key={s.title}>
+          <VStack gap={4}>
+            <StaggerItem variant="draw" className="origin-left">
+              <Divider variant="strong" />
+            </StaggerItem>
             <Text type="display-3" color="accent" hasTabularNumbers>
               {i + 1}
             </Text>
@@ -40,8 +45,10 @@ export function StepsSection({
               {s.description}
             </Text>
           </VStack>
+          </StaggerItem>
         ))}
       </Grid>
+      </Stagger>
     </Band>
   );
 }

@@ -8,6 +8,8 @@ import { Text } from "@astryxdesign/core/Text";
 import { Divider } from "@astryxdesign/core/Divider";
 import { homeWhy } from "@/config/home";
 import { Band } from "@/components/site/Band";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 
 /** Editorial spread: a held statement on the left, a numbered reading list on the right. */
 export function WhySection() {
@@ -15,20 +17,24 @@ export function WhySection() {
     <Band labelledBy="why-title">
       <Grid columns={{ minWidth: 360, max: 2 }} columnGap={10} rowGap={8}>
         <VStack gap={5} className="lg:sticky lg:top-28 lg:self-start">
-          <Text type="label" color="accent" weight="semibold">
-            {homeWhy.eyebrow}
-          </Text>
+          <Reveal>
+            <Text type="label" color="accent" weight="semibold">
+              {homeWhy.eyebrow}
+            </Text>
+          </Reveal>
           <Heading level={2} type="display-2" id="why-title" textWrap="balance">
-            {homeWhy.title}
+            <WordReveal text={homeWhy.title} delay={0.06} />
           </Heading>
-          <Text as="p" type="large" color="secondary" textWrap="pretty">
-            {homeWhy.description}
-          </Text>
+          <Reveal delay={0.2}>
+            <Text as="p" type="large" color="secondary" textWrap="pretty">
+              {homeWhy.description}
+            </Text>
+          </Reveal>
         </VStack>
 
-        <VStack as="ol" gap={0}>
+        <Stagger as="ol">
           {homeWhy.points.map((p, i) => (
-            <li key={p.title}>
+            <StaggerItem as="li" key={p.title}>
               {i > 0 && <Divider />}
               <HStack gap={6} paddingBlock={6} vAlign="start">
                 <Text
@@ -46,9 +52,9 @@ export function WhySection() {
                   </Text>
                 </VStack>
               </HStack>
-            </li>
+            </StaggerItem>
           ))}
-        </VStack>
+        </Stagger>
       </Grid>
     </Band>
   );

@@ -4,6 +4,8 @@ import { Section } from "@astryxdesign/core/Section";
 import { VStack } from "@astryxdesign/core/VStack";
 import { Text } from "@astryxdesign/core/Text";
 import { Heading } from "@astryxdesign/core/Heading";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 
 /**
  * One homepage band: full-bleed background from the theme, content centred to
@@ -31,7 +33,11 @@ export function Band({
   );
 }
 
-/** Eyebrow + display title + supporting line used at the top of a band. */
+/**
+ * Eyebrow + display title + supporting line used at the top of a band.
+ * Reveals as the band scrolls in: eyebrow, then the title word by word, then
+ * the supporting line.
+ */
 export function BandIntro({
   id,
   eyebrow,
@@ -46,35 +52,36 @@ export function BandIntro({
   align?: "start" | "center";
 }) {
   return (
-    <VStack
-      gap={4}
-      hAlign={align === "center" ? "center" : "start"}
-      maxWidth={760}
-      className={align === "center" ? "mx-auto" : undefined}
-    >
-      <Text type="label" color="accent" weight="semibold">
-        {eyebrow}
-      </Text>
-      <Heading
-        level={2}
-        type="display-2"
-        id={id}
-        textWrap="balance"
-        justify={align}
-      >
-        {title}
-      </Heading>
-      {description && (
-        <Text
-          as="p"
-          type="large"
-          color="secondary"
-          textWrap="pretty"
+    <Stagger className={align === "center" ? "mx-auto w-full max-w-3xl" : "max-w-3xl"}>
+      <VStack gap={4} hAlign={align === "center" ? "center" : "start"}>
+        <StaggerItem>
+          <Text type="label" color="accent" weight="semibold">
+            {eyebrow}
+          </Text>
+        </StaggerItem>
+        <Heading
+          level={2}
+          type="display-2"
+          id={id}
+          textWrap="balance"
           justify={align}
         >
-          {description}
-        </Text>
-      )}
-    </VStack>
+          <WordReveal text={title} delay={0.06} />
+        </Heading>
+        {description && (
+          <StaggerItem>
+            <Text
+              as="p"
+              type="large"
+              color="secondary"
+              textWrap="pretty"
+              justify={align}
+            >
+              {description}
+            </Text>
+          </StaggerItem>
+        )}
+      </VStack>
+    </Stagger>
   );
 }

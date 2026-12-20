@@ -3,6 +3,7 @@
 import Image from "next/image";
 import NextLink from "next/link";
 import { useState } from "react";
+import { m, useMotionValueEvent, useScroll } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { TopNav } from "@astryxdesign/core/TopNav";
@@ -15,6 +16,8 @@ import { Divider } from "@astryxdesign/core/Divider";
 import { mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { QuoteAction } from "./QuoteAction";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { transition } from "@/components/motion/tokens";
 
 function Brand() {
   return (
@@ -38,11 +41,15 @@ function Brand() {
 export function SiteHeader() {
   const pathname = usePathname();
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setScrolled] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
   const current = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="site-header sticky top-0 z-50" data-scrolled={isScrolled}>
       <a href="#main" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
@@ -51,9 +58,21 @@ export function SiteHeader() {
           label="Main"
           heading={<Brand />}
           centerContent={
-            <HStack gap={6} className="hidden lg:flex" as="ul">
-              {mainNav.map((item) => (
-                <li key={item.href}>
+            <HStack
+              gap={6}
+              className="hidden lg:flex"
+              as="ul"
+              onPointerLeave={() => setHovered(null)}
+            >
+              {mainNav.map((item) => {
+                const isCurrent = Boolean(current(item.href));
+                const showIndicator = hovered ? hovered === item.href : isCurrent;
+                return (
+                <li
+                  key={item.href}
+                  className="relative"
+                  onPointerEnter={() => setHovered(item.href)}
+                >
                   <Link
                     href={item.href}
                     color={current(item.href) ? "accent" : "primary"}
@@ -62,8 +81,17 @@ export function SiteHeader() {
                   >
                     {item.label}
                   </Link>
+                  {showIndicator && (
+                    <m.span
+                      layoutId="nav-indicator"
+                      className="nav-indicator"
+                      transition={transition.follow}
+                      aria-hidden="true"
+                    />
+                  )}
                 </li>
-              ))}
+                );
+              })}
             </HStack>
           }
           endContent={
@@ -94,9 +122,10 @@ export function SiteHeader() {
         label="Main"
         side="end"
       >
-        <VStack gap={4} padding={4} as="ul">
+        <Stagger onMount delay={0.08} gap={0.05}>
+          <VStack gap={4} padding={4} as="ul">
           {mainNav.map((item) => (
-            <li key={item.href}>
+            <StaggerItem as="li" key={item.href}>
               <Link
                 href={item.href}
                 color="primary"
@@ -105,9 +134,10 @@ export function SiteHeader() {
               >
                 {item.label}
               </Link>
-            </li>
+            </StaggerItem>
           ))}
-        </VStack>
+          </VStack>
+        </Stagger>
       </MobileNav>
     </header>
   );

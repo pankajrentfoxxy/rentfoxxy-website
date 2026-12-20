@@ -11,6 +11,8 @@ import { faqSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Band } from "./Band";
 import { QuoteAction } from "./QuoteAction";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 
 /** Questions as quiet disclosure rows, with FAQPage structured data. */
 export function FaqSection({
@@ -26,12 +28,13 @@ export function FaqSection({
     <Band id="faq" variant={variant} labelledBy="faq-title">
       <JsonLd data={faqSchema(faqs)} />
       <Grid columns={{ minWidth: 340, max: 2 }} columnGap={10} rowGap={8}>
-        <VStack gap={4} className="lg:sticky lg:top-28 lg:self-start">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+        <VStack gap={4}>
           <Text type="label" color="accent" weight="semibold">
             FAQs
           </Text>
           <Heading level={2} type="display-2" id="faq-title" textWrap="balance">
-            {title}
+            <WordReveal text={title} delay={0.06} />
           </Heading>
           <Text as="p" color="secondary" textWrap="pretty">
             Can&apos;t find what you&apos;re looking for? Ask our team directly.
@@ -46,9 +49,10 @@ export function FaqSection({
             />
           </VStack>
         </VStack>
-        <VStack gap={0}>
+        </Reveal>
+        <Stagger gap={0.05}>
           {faqs.map((f, i) => (
-            <VStack key={f.q} gap={0}>
+            <StaggerItem key={f.q}>
               {i > 0 && <Divider />}
               <VStack paddingBlock={2}>
                 <Collapsible
@@ -62,9 +66,9 @@ export function FaqSection({
                   </VStack>
                 </Collapsible>
               </VStack>
-            </VStack>
+            </StaggerItem>
           ))}
-        </VStack>
+        </Stagger>
       </Grid>
     </Band>
   );

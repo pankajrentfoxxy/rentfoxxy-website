@@ -1,6 +1,6 @@
-# RentFoxxy — Laptop Rental & Sales Website
+# Supply India — Laptop Rental & Sales Website
 
-A premium, SEO-first B2B website for RentFoxxy built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Framer Motion** and **Lucide** icons.
+A premium, SEO-first B2B website for Supply India built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Framer Motion** and **Lucide** icons.
 Every marketing page is statically generated. Only the lead API (`/api/leads`) runs on the server.
 
 ---
@@ -70,7 +70,7 @@ src/
 │  ├─ navigation.ts          Header and footer links
 │  ├─ content.ts             Trust badges, business impact, why-us, steps, about, testimonials
 │  ├─ solutions.ts           Rental and sales solutions
-│  ├─ comparison.ts          Rent vs buy table; RentFoxxy vs traditional providers
+│  ├─ comparison.ts          Rent vs buy table; Supply India vs traditional providers
 │  ├─ industries.ts          Industry sections
 │  ├─ laptops.ts             Laptop categories (specs, use cases, availability)
 │  └─ faqs.ts                FAQs (FAQPage schema is generated from these)
@@ -81,7 +81,7 @@ src/
 │  │                         FaqSection, SolutionIndex, CategoryShowcase, CostCalculator, QuoteAction
 │  ├─ home/sections/         The eight homepage sections
 │  ├─ pages/                 Inner page bodies (rental, sales, laptops, industries, about, contact, 404)
-│  ├─ inquiry/               InquiryProvider (context + first-visit popup), modal
+│  ├─ inquiry/               InquiryProvider (context + quote popup), modal
 │  ├─ forms/                 LeadForm + useLeadForm (shared by popup and page forms), Turnstile
 │  ├─ layout/                FloatingActions
 │  ├─ seo/JsonLd.tsx         Safe JSON-LD renderer
@@ -111,6 +111,18 @@ import { QuoteAction } from "@/components/site/QuoteAction";
 Or call `useInquiry().open({...})` from any client component.
 
 ---
+
+### Motion
+
+All animation goes through `src/components/motion/`:
+
+- `tokens.ts` sets the durations, easing curves and reveal variants (fade-up, fade, settle, draw). The durations match the theme's `--duration-*` tokens. Change the feel of the whole site here.
+- `Reveal`, `Stagger` and `StaggerItem` reveal content as it scrolls into view. Pass `onMount` for content above the fold.
+- `WordReveal` brings in display headings word by word. `AnimatedNumber` makes calculator totals glide to their new value. `ArrowLink` is a link whose arrow nudges forward on hover.
+- `src/app/template.tsx` fades each new page in during in-site navigation. The first page of a visit does not animate, so the server HTML shows immediately.
+- Hover and press details (buttons, header scroll state, nav indicator, image zoom, footer links, the industry showcase) are CSS rules on theme tokens, at the end of `globals.css`.
+
+Reduced Motion is respected everywhere: `MotionProvider` drops all movement and keeps only fades, and `globals.css` collapses CSS transitions. Without JavaScript, a `<noscript>` rule in the root layout shows all content.
 
 ## 4. Lead management
 
@@ -147,11 +159,10 @@ Example CRM payload:
 - **Security headers** (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy) are set in `next.config.ts`.
 - JSON-LD output is escaped to prevent script injection.
 
-### First-visit popup
+### Quote popup
 
-- Opens 6 seconds after a visitor's first page view (`FIRST_VISIT_DELAY_MS` in `InquiryProvider.tsx`). It never opens on `/contact-us`.
-- Its state is stored in `localStorage` (`rentfoxxy:inquiry-popup`), so it does not reappear on later navigations or visits. Once dismissed it stays hidden. To show it again after N days, set `POPUP_REMIND_AFTER_DAYS` in `inquiry-storage.ts`.
-- Submitting any form on the site also stops the popup from appearing.
+- Opens 3 seconds after every full page load: a reload or a fresh visit (`AUTO_POPUP_DELAY_MS` in `InquiryProvider.tsx`). Moving between pages inside the site does not reopen it. It never opens on `/contact-us`.
+- Once a visitor submits any form on the site, a flag in `localStorage` (`rentfoxxy:inquiry-popup`) stops it from appearing again. To see it again while testing, clear that key in DevTools.
 
 ---
 

@@ -13,6 +13,8 @@ import { PageIntro } from "@/components/site/PageIntro";
 import { QuoteAction } from "@/components/site/QuoteAction";
 import { StepsSection } from "@/components/home/sections/StepsSection";
 import { FinalCtaSection } from "@/components/home/sections/FinalCtaSection";
+import { Reveal } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 
 export function IndustriesPage() {
   return (
@@ -21,7 +23,7 @@ export function IndustriesPage() {
         crumbs={[{ name: "Industries", href: "/industries" }]}
         eyebrow="Industries We Serve"
         title="Laptop solutions built for your industry"
-        description="Every industry uses laptops differently — different volumes, configurations and timelines. Here's how RentFoxxy supports each one with laptop rental and purchase solutions."
+        description="Every industry uses laptops differently — different volumes, configurations and timelines. Here's how Supply India supports each one with laptop rental and purchase solutions."
         actions={
           <VStack as="nav" aria-label="Industries on this page" gap={3}>
             <Text type="label" color="secondary" weight="semibold">
@@ -52,12 +54,13 @@ export function IndustriesPage() {
           >
             <VStack maxWidth={1180} width="100%" className="mx-auto">
               <Grid columns={{ minWidth: 340, max: 2 }} columnGap={10} rowGap={8} align="start">
+                <Reveal>
                 <VStack gap={4}>
                   <Text type="label" color="accent" weight="semibold" hasTabularNumbers>
                     {String(i + 1).padStart(2, "0")}
                   </Text>
                   <Heading level={2} type="display-2" id={`${ind.id}-title`} textWrap="balance">
-                    {ind.name}
+                    <WordReveal text={ind.name} delay={0.06} />
                   </Heading>
                   <Text as="p" type="large" color="secondary" textWrap="pretty">
                     {ind.short}
@@ -66,6 +69,8 @@ export function IndustriesPage() {
                     {ind.challenge}
                   </Text>
                 </VStack>
+                </Reveal>
+                <Reveal delay={0.15}>
                 <VStack gap={6}>
                   <VStack gap={3}>
                     <Heading level={3}>How we help</Heading>
@@ -104,6 +109,7 @@ export function IndustriesPage() {
                     />
                   </HStack>
                 </VStack>
+                </Reveal>
               </Grid>
             </VStack>
           </Section>

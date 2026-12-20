@@ -8,6 +8,7 @@ import { rentVsBuy } from "@/config/comparison";
 import { Band, BandIntro } from "@/components/site/Band";
 import { CostCalculator } from "@/components/site/CostCalculator";
 import { StackedRows } from "@/components/site/StackedRows";
+import { Reveal } from "@/components/motion/Reveal";
 
 type Row = { parameter: string; renting: string; buying: string };
 
@@ -37,11 +38,13 @@ export function RentBuySection() {
               { label: "Buying" },
             ]}
           />
-          <VStack className="hidden md:flex">
+          <Reveal className="hidden md:block">
+          <VStack>
             <Table<Row>
               data={rows}
               idKey="parameter"
               density="spacious"
+            hasHover
               columns={[
                 {
                   key: "parameter",
@@ -55,6 +58,7 @@ export function RentBuySection() {
               ]}
             />
           </VStack>
+        </Reveal>
           <Text as="p" type="supporting">
             Maintenance and replacement on rentals follow the terms agreed in
             your quotation.

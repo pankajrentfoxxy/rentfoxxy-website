@@ -9,7 +9,7 @@ import { Link } from "@astryxdesign/core/Link";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Banner } from "@astryxdesign/core/Banner";
 import { requirementTypes, type RequirementType } from "@/lib/leads/schema";
 import { siteConfig, telLink, whatsappLink } from "@/config/site";
@@ -30,8 +30,8 @@ export type LeadFormProps = {
 
 /** Short labels keep the three choices on one row, even on a phone. */
 const shortLabels: Record<RequirementType, string> = {
-  rental: "Rental",
-  purchase: "Purchase",
+  rental: "Rent",
+  purchase: "Buy",
   both: "Both",
 };
 
@@ -39,9 +39,10 @@ const errorStatus = (message?: string) =>
   message ? { type: "error" as const, message } : undefined;
 
 /**
- * Every lead form on the site, in Astryx components. The popup uses the short
- * version (Name, Company, Mobile, Requirement Type, Number of Laptops); page
- * forms add email and a message. Submission, validation and spam signals live
+ * Every lead form on the site, in Astryx components. The requirement choice
+ * comes first (pre-set to Rent, so it never blocks submission), then the
+ * contact fields. The popup uses the short version; page forms add email and
+ * a message. Submission, validation and spam signals live
  * in useLeadForm → /api/leads.
  */
 export function LeadForm({
@@ -68,7 +69,7 @@ export function LeadForm({
     submit,
   } = useLeadForm({
     formId,
-    defaultRequirement,
+    defaultRequirement: defaultRequirement ?? "rental",
     defaultQuantity,
     interest,
     showMessage: hasMessage,
@@ -121,20 +122,37 @@ export function LeadForm({
       </label>
 
       <VStack gap={5}>
-        <Grid columns={{ minWidth: 220, max: 2 }} gap={4}>
+        <VStack gap={2}>
+          <Text type="label" color="secondary">
+            What do you need?
+          </Text>
+          <SegmentedControl
+            label="What do you need?"
+            value={values.requirementType || "rental"}
+            onChange={(v) => touchAndUpdate("requirementType", v as RequirementType)}
+            layout="fill"
+            size="lg"
+          >
+            {requirementTypes.map((t) => (
+              <SegmentedControlItem key={t} value={t} label={shortLabels[t]} />
+            ))}
+          </SegmentedControl>
+        </VStack>
+
+        <Grid columns={{ minWidth: 200, max: 2 }} gap={4}>
           <TextInput
             label="Name"
             value={values.fullName}
             onChange={(v) => update("fullName", v)}
             onBlur={() => blur("fullName")}
             autoComplete="name"
-            placeholder="Your full name"
+            placeholder="Full name"
             isRequired
             status={errorStatus(errorFor("fullName"))}
             htmlName="fullName"
           />
           <TextInput
-            label="Company Name"
+            label="Company"
             value={values.companyName}
             onChange={(v) => update("companyName", v)}
             onBlur={() => blur("companyName")}
@@ -145,7 +163,7 @@ export function LeadForm({
             htmlName="companyName"
           />
           <TextInput
-            label="Mobile Number"
+            label="Mobile"
             type="tel"
             inputMode="tel"
             value={values.mobile}
@@ -162,7 +180,7 @@ export function LeadForm({
           />
           {hasEmail && (
             <TextInput
-              label="Email Address"
+              label="Work email"
               type="email"
               inputMode="email"
               value={values.email}
@@ -176,7 +194,7 @@ export function LeadForm({
             />
           )}
           <TextInput
-            label="Number of Laptops"
+            label="Laptops needed"
             inputMode="numeric"
             value={values.quantity}
             onChange={(v) =>
@@ -189,19 +207,6 @@ export function LeadForm({
             htmlName="quantity"
           />
         </Grid>
-
-        <RadioList
-          label="Requirement Type"
-          orientation="horizontal"
-          value={values.requirementType}
-          onChange={(v) => touchAndUpdate("requirementType", v)}
-          isRequired
-          status={errorStatus(errorFor("requirementType"))}
-        >
-          {requirementTypes.map((t) => (
-            <RadioListItem key={t} value={t} label={shortLabels[t]} />
-          ))}
-        </RadioList>
 
         {hasMessage && (
           <TextArea
@@ -255,8 +260,8 @@ export function LeadForm({
             width="100%"
             isLoading={status === "submitting"}
           />
-          <Text as="p" type="supporting" justify="center">
-            No spam. Your details are used only to respond to your requirement.
+          <Text as="p" type="supporting" justify="center" textWrap="pretty">
+            No spam. We use your details only to reply to this request.
           </Text>
         </VStack>
       </VStack>

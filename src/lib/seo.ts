@@ -3,7 +3,7 @@ import { absoluteUrl, siteConfig, socialLinks } from "@/config/site";
 import type { Faq } from "@/config/faqs";
 
 type PageSeo = {
-  /** Page title without the brand suffix (template adds " | RentFoxxy"). */
+  /** Page title without the brand suffix (template adds " | Supply India"). */
   title: string;
   description: string;
   path: string;

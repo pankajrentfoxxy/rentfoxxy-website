@@ -5,12 +5,12 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { LeadForm } from "@/components/forms/LeadForm";
 import type { OpenInquiryOptions } from "./InquiryProvider";
 
-const DEFAULT_TITLE = "Looking for Laptop Rental or Purchase Solutions?";
+const DEFAULT_TITLE = "Get a free laptop quote";
 const DEFAULT_DESCRIPTION =
-  "Tell us your requirements and our team will get back to you with the right quotation.";
+  "Share a few details and our team will send you a quotation that fits your requirement.";
 
 /**
- * The quotation dialog (first-visit popup and every "Get a quote" button).
+ * The quotation dialog (auto popup and every "Get a quote" button).
  * Astryx Dialog supplies focus trapping, Escape, scroll lock and focus return.
  */
 export function InquiryModal({
@@ -26,7 +26,7 @@ export function InquiryModal({
         isOpen
         onOpenChange={(isOpen) => !isOpen && onClose()}
         purpose="form"
-        width={600}
+        width={540}
         maxHeight="92dvh"
       >
         <DialogHeader
@@ -34,7 +34,7 @@ export function InquiryModal({
           subtitle={opts.description ?? DEFAULT_DESCRIPTION}
           onOpenChange={(isOpen) => !isOpen && onClose()}
         />
-        <VStack paddingInline={4} paddingBlockStart={2} paddingBlockEnd={6}>
+        <VStack paddingInline={4} paddingBlockStart={3} paddingBlockEnd={5}>
           <LeadForm
             formId={opts.formId ?? "quote-modal"}
             defaultRequirement={opts.requirement}

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { RequirementType } from "@/lib/leads/schema";
-import { markPopupDismissed, shouldShowPopup } from "./inquiry-storage";
+import { shouldShowPopup } from "./inquiry-storage";
 
 // The modal (and its form) is only downloaded when it is first opened.
 const InquiryModal = dynamic(() => import("./InquiryModal").then((m) => m.InquiryModal), { ssr: false });
@@ -22,8 +22,8 @@ export type OpenInquiryOptions = {
 type Ctx = { open: (opts?: OpenInquiryOptions) => void };
 const InquiryContext = createContext<Ctx | null>(null);
 
-/** Delay before the first-visit popup appears (ms). */
-const FIRST_VISIT_DELAY_MS = 6000;
+/** Delay after page load before the popup appears (ms). */
+const AUTO_POPUP_DELAY_MS = 3000;
 /** Pages where the popup should never auto-open (they already have a form up front). */
 const NO_POPUP_PATHS = ["/contact-us"];
 
@@ -40,22 +40,17 @@ export function InquiryProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const close = useCallback(() => {
-    setState((s) => {
-      if (s.auto) markPopupDismissed();
-      return { ...s, open: false };
-    });
+    setState((s) => ({ ...s, open: false }));
   }, []);
 
-  // First-visit popup: once per browser, never on every navigation.
+  // Auto popup: once per page load (reload / fresh visit), not on in-app navigation.
   useEffect(() => {
     if (NO_POPUP_PATHS.includes(pathname)) return;
     if (!shouldShowPopup()) return;
     const t = window.setTimeout(() => {
       if (!shouldShowPopup()) return;
-      setState((s) => (s.open ? s : { open: true, auto: true, opts: { formId: "first-visit-popup" } }));
-      // Mark immediately so other tabs / navigations don't re-trigger it.
-      markPopupDismissed();
-    }, FIRST_VISIT_DELAY_MS);
+      setState((s) => (s.open ? s : { open: true, auto: true, opts: { formId: "auto-popup" } }));
+    }, AUTO_POPUP_DELAY_MS);
     return () => window.clearTimeout(t);
     // Run once per mount; pathname only gates the very first page.
     // eslint-disable-next-line react-hooks/exhaustive-deps

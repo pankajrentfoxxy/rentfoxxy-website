@@ -24,7 +24,7 @@ export default function OgImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ width: 64, height: 64, borderRadius: 18, background: "linear-gradient(135deg,#ff7c3a,#e14a0b)" }} />
           <div style={{ fontSize: 40, fontWeight: 700, display: "flex" }}>
-            Rent<span style={{ color: "#ff7c3a" }}>Foxxy</span>
+            Supply<span style={{ color: "#ff7c3a", marginLeft: 12 }}>India</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>

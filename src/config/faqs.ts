@@ -7,11 +7,11 @@ export type Faq = { q: string; a: string };
 
 export const homeFaqs: Faq[] = [
   {
-    q: "Does RentFoxxy offer laptop rental for businesses across India?",
-    a: "Yes. RentFoxxy provides laptop rental and laptop sales for businesses, startups, enterprises, IT companies and institutions. Share your delivery location in the inquiry form and our team will confirm service coverage for your city in the quotation.",
+    q: "Does Supply India offer laptop rental for businesses across India?",
+    a: "Yes. Supply India provides laptop rental and laptop sales for businesses, startups, enterprises, IT companies and institutions. Share your delivery location in the inquiry form and our team will confirm service coverage for your city in the quotation.",
   },
   {
-    q: "Can I rent and buy laptops from RentFoxxy at the same time?",
+    q: "Can I rent and buy laptops from Supply India at the same time?",
     a: "Yes. Many businesses rent laptops for temporary staff or projects while purchasing devices for permanent roles. Select “Both” as your requirement type and we will prepare a combined quotation.",
   },
   {

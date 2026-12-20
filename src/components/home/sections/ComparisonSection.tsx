@@ -6,6 +6,7 @@ import { Table } from "@astryxdesign/core/Table";
 import { homeComparison } from "@/config/home";
 import { Band, BandIntro } from "@/components/site/Band";
 import { StackedRows } from "@/components/site/StackedRows";
+import { Reveal } from "@/components/motion/Reveal";
 
 type Row = { area: string; rentfoxxy: string; traditional: string };
 
@@ -25,15 +26,17 @@ export function ComparisonSection() {
             values: [r.rentfoxxy, r.traditional],
           }))}
           columns={[
-            { label: "RentFoxxy", isEmphasized: true },
+            { label: "Supply India", isEmphasized: true },
             { label: "Traditional rental providers" },
           ]}
         />
-        <VStack className="hidden md:flex">
+        <Reveal className="hidden md:block">
+          <VStack>
           <Table<Row>
             data={homeComparison.rows}
             idKey="area"
             density="spacious"
+            hasHover
             columns={[
               {
                 key: "area",
@@ -44,7 +47,7 @@ export function ComparisonSection() {
               {
                 key: "rentfoxxy",
                 width: { type: "proportional", value: 1, minWidth: 200 },
-                header: "RentFoxxy",
+                header: "Supply India",
                 renderCell: (r) => <Text>{r.rentfoxxy}</Text>,
               },
               {
@@ -58,6 +61,7 @@ export function ComparisonSection() {
             ]}
           />
         </VStack>
+        </Reveal>
         <Text as="p" type="supporting">
           {homeComparison.note}
         </Text>

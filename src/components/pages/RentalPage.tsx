@@ -1,12 +1,10 @@
 "use client";
 
-import { HStack } from "@astryxdesign/core/HStack";
 import { Button } from "@astryxdesign/core/Button";
 import { Text } from "@astryxdesign/core/Text";
 import { Link } from "@astryxdesign/core/Link";
 import { rentalSolutions } from "@/config/solutions";
 import { rentalFaqs } from "@/config/faqs";
-import { industries } from "@/config/industries";
 import { getCategory } from "@/config/laptops";
 import { PageIntro } from "@/components/site/PageIntro";
 import { Band, BandIntro } from "@/components/site/Band";
@@ -16,6 +14,7 @@ import { CostCalculator } from "@/components/site/CostCalculator";
 import { CategoryImage, CategoryShowcase } from "@/components/site/CategoryShowcase";
 import { QuoteSection } from "@/components/site/QuoteSection";
 import { FaqSection } from "@/components/site/FaqSection";
+import { IndustryShowcase } from "@/components/site/IndustryShowcase";
 import { StepsSection } from "@/components/home/sections/StepsSection";
 import { FinalCtaSection } from "@/components/home/sections/FinalCtaSection";
 
@@ -79,13 +78,7 @@ export function RentalPage() {
           title="Laptop rental for every kind of team"
           description="See how businesses in your industry use laptop rental."
         />
-        <HStack as="ul" gap={3} wrap="wrap">
-          {industries.map((ind) => (
-            <HStack as="li" key={ind.id}>
-              <Button label={ind.name} variant="secondary" href={`/industries#${ind.id}`} />
-            </HStack>
-          ))}
-        </HStack>
+        <IndustryShowcase />
       </Band>
 
       <StepsSection variant="muted" />

@@ -21,7 +21,7 @@ export function AboutPage() {
     <>
       <PageIntro
         crumbs={[{ name: "About Us", href: "/about-us" }]}
-        eyebrow="About RentFoxxy"
+        eyebrow="About Supply India"
         title="Technology that works for your business — not the other way round"
         description={about.intro}
         actions={
@@ -91,7 +91,7 @@ export function AboutPage() {
       {stats.length > 0 && (
         <Band labelledBy="stats-title">
           <Heading level={2} id="stats-title" className="sr-only">
-            RentFoxxy in numbers
+            Supply India in numbers
           </Heading>
           <Grid role="list" columns={{ minWidth: 200, max: 4 }} columnGap={8} rowGap={8}>
             {stats.map((s) => (
@@ -108,7 +108,7 @@ export function AboutPage() {
       )}
 
       <Band labelledBy="why-title" variant={stats.length > 0 ? "muted" : "section"}>
-        <BandIntro id="why-title" eyebrow="Why RentFoxxy" title="What you can expect from us" />
+        <BandIntro id="why-title" eyebrow="Why Supply India" title="What you can expect from us" />
         <VStack as="ul" gap={0}>
           {whyChoose.map((w) => (
             <VStack as="li" key={w.title} gap={0}>

@@ -7,6 +7,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Divider } from "@astryxdesign/core/Divider";
 import { homeImpact } from "@/config/home";
 import { Band, BandIntro } from "@/components/site/Band";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 /**
  * Visual storytelling without icons: each outcome is told as a short
@@ -25,16 +26,23 @@ export function ImpactSection() {
       <VStack as="ol" gap={0}>
         {homeImpact.stories.map((s, i) => (
           <li key={s.title}>
-            <Divider variant={i === 0 ? "strong" : "subtle"} />
+            <Reveal variant="draw" className="origin-left">
+              <Divider variant={i === 0 ? "strong" : "subtle"} />
+            </Reveal>
+            {/* Read as a story: the outcome, then before, then after. */}
+            <Stagger gap={0.14}>
             <VStack paddingBlock={10}>
               <Grid
                 columns={{ minWidth: 280, max: 3 }}
                 columnGap={8}
                 rowGap={4}
               >
+                <StaggerItem>
                 <Heading level={3} type="display-3" textWrap="balance">
                   {s.title}
                 </Heading>
+                </StaggerItem>
+                <StaggerItem>
                 <VStack gap={2}>
                   <Text type="supporting" weight="medium">
                     {homeImpact.before}
@@ -43,6 +51,8 @@ export function ImpactSection() {
                     {s.before}
                   </Text>
                 </VStack>
+                </StaggerItem>
+                <StaggerItem>
                 <VStack gap={2}>
                   <Text type="supporting" weight="semibold" color="accent">
                     {homeImpact.after}
@@ -51,8 +61,10 @@ export function ImpactSection() {
                     {s.after}
                   </Text>
                 </VStack>
+                </StaggerItem>
               </Grid>
             </VStack>
+            </Stagger>
           </li>
         ))}
       </VStack>

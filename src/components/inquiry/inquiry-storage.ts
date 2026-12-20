@@ -1,17 +1,13 @@
 /**
- * Persistence for the first-visit inquiry popup.
- * Stored in localStorage so the popup appears once per browser, not on every
- * page navigation or visit.
+ * Persistence for the auto-opening inquiry popup.
+ *
+ * The popup opens on every full page load (a reload or a fresh visit), but not
+ * on in-app navigation, because the provider mounts only once per load.
+ * Once a visitor has submitted a quotation request it stops appearing.
  */
 const KEY = "rentfoxxy:inquiry-popup";
 
-/**
- * Days after a *dismissal* before the popup may show again.
- * `null` = never show again once dismissed. Submissions never re-show.
- */
-export const POPUP_REMIND_AFTER_DAYS: number | null = null;
-
-type State = { status: "dismissed" | "submitted"; at: number };
+type State = { status: "submitted"; at: number };
 
 function read(): State | null {
   try {
@@ -22,27 +18,14 @@ function read(): State | null {
   }
 }
 
-function write(state: State) {
-  try {
-    window.localStorage.setItem(KEY, JSON.stringify(state));
-  } catch {
-    /* storage unavailable (private mode) — fail silently */
-  }
-}
-
 export function shouldShowPopup(): boolean {
-  const s = read();
-  if (!s) return true;
-  if (s.status === "submitted") return false;
-  if (POPUP_REMIND_AFTER_DAYS === null) return false;
-  return Date.now() - s.at > POPUP_REMIND_AFTER_DAYS * 86_400_000;
-}
-
-export function markPopupDismissed() {
-  if (read()?.status === "submitted") return;
-  write({ status: "dismissed", at: Date.now() });
+  return read()?.status !== "submitted";
 }
 
 export function markInquirySubmitted() {
-  write({ status: "submitted", at: Date.now() });
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify({ status: "submitted", at: Date.now() } satisfies State));
+  } catch {
+    /* storage unavailable (private mode) — fail silently */
+  }
 }

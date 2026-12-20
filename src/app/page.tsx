@@ -10,7 +10,7 @@ import { StepsSection } from "@/components/home/sections/StepsSection";
 import { FinalCtaSection } from "@/components/home/sections/FinalCtaSection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Laptop Rental & Sales for Businesses in India | RentFoxxy",
+  title: "Laptop Rental & Sales for Businesses in India | Supply India",
   absoluteTitle: true,
   description:
     "Corporate laptop rental and business laptop sales in India. Flexible short & long-term plans, bulk laptops and dedicated support. Get a free quote.",

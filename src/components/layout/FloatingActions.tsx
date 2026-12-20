@@ -38,7 +38,7 @@ export function FloatingActions() {
       )}
       {wa && (
         <Button
-          label="Chat with RentFoxxy on WhatsApp"
+          label="Chat with Supply India on WhatsApp"
           isIconOnly
           variant="secondary"
           size="lg"

@@ -9,7 +9,7 @@
 }
 
 /*
- * Colours, type and spacing come from the RentFoxxy Astryx theme
+ * Colours, type and spacing come from the Supply India Astryx theme
  * (src/themes/rentfoxxy). Only document-level behaviour lives here.
  */
 @layer base {
@@ -34,5 +34,121 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/*
+ * Motion & interaction details that Astryx props don't cover. All timing
+ * reads the theme's motion tokens; the reduced-motion rule above collapses
+ * every transition here. JS-driven motion lives in src/components/motion.
+ */
+@layer components {
+  /* Buttons: a slight lift on hover, a clear press. `scale` composes with any
+     transform the component applies itself. */
+  .astryx-button {
+    transition:
+      scale var(--duration-medium) var(--ease-move),
+      background-color var(--duration-medium) var(--ease-standard),
+      color var(--duration-medium) var(--ease-standard),
+      border-color var(--duration-medium) var(--ease-standard),
+      box-shadow var(--duration-medium) var(--ease-standard);
+  }
+  @media (hover: hover) {
+    .astryx-button:hover { scale: 1.02; }
+  }
+  .astryx-button:active { scale: 0.98; transition-duration: var(--duration-fast); }
+
+  /* Text links with a trailing arrow (ArrowLink). */
+  .arrow-link-icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    transition: translate var(--duration-medium) var(--ease-move);
+  }
+  .arrow-link:focus-visible .arrow-link-icon { translate: 4px 0; }
+  @media (hover: hover) {
+    .arrow-link:hover .arrow-link-icon,
+    .arrow-row:hover .arrow-link-icon { translate: 4px 0; }
+  }
+
+  /* Sticky header: quiet at the top, a frosted bar with an edge once scrolled. */
+  .site-header {
+    background-color: color-mix(in srgb, var(--color-background-body) 92%, transparent);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    transition: box-shadow var(--duration-medium) var(--ease-standard);
+  }
+  .site-header .astryx-top-nav { background: transparent; }
+  .site-header > .astryx-divider {
+    opacity: 0;
+    transition: opacity var(--duration-medium) var(--ease-standard);
+  }
+  .site-header[data-scrolled="true"] { box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.18); }
+  .site-header[data-scrolled="true"] > .astryx-divider { opacity: 1; }
+
+  /* Navigation: a hairline that slides between links. */
+  .nav-indicator {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+  }
+
+  /* Images that zoom a touch when their card is hovered. */
+  .media-zoom { overflow: hidden; }
+  .media-zoom img { transition: scale var(--duration-slow) var(--ease-move); }
+  @media (hover: hover) {
+    .media-zoom-trigger:hover .media-zoom img { scale: 1.035; }
+  }
+
+  /* Footer links: colour eases in, the label slides a hair. */
+  .footer-link {
+    display: inline-block;
+    transition:
+      color var(--duration-medium) var(--ease-standard),
+      translate var(--duration-medium) var(--ease-move);
+  }
+  @media (hover: hover) {
+    .footer-link:hover { color: var(--color-text-primary); translate: 2px 0; }
+  }
+
+  /* Industry showcase (IndustryShowcase.tsx). */
+  .industry-row {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: start;
+    cursor: pointer;
+    border-radius: var(--radius-element);
+    outline-offset: 2px;
+  }
+  .industry-row:focus-visible { outline: 2px solid var(--color-accent); }
+  .industry-highlight {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-muted);
+  }
+  .industry-row-arrow {
+    display: inline-flex;
+    flex: none;
+    color: var(--color-icon-accent);
+  }
+  .industry-panel {
+    border-radius: var(--radius-container);
+    background-color: var(--color-background-muted);
+  }
+  .industry-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-icon-accent);
+  }
+  .industry-stage {
+    overflow: hidden;
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-surface);
+    padding: 1.5rem;
   }
 }

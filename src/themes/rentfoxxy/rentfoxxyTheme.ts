@@ -2,7 +2,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
 /**
- * RentFoxxy — a light, restrained theme built on Astryx Neutral.
+ * Supply India — a light, restrained theme built on Astryx Neutral.
  *
  * Brand orange (#f9611a, from the current logo file) is deepened to #cc4a12
  * for filled actions so white labels keep 4.6:1 contrast; the raw brand

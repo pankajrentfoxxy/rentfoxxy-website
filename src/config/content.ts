@@ -48,7 +48,7 @@ export const businessImpact: { icon: IconName; title: string; description: strin
   },
 ];
 
-/* ───────────────────────── Why RentFoxxy ───────────────────────── */
+/* ───────────────────────── Why Supply India ───────────────────────── */
 export const whyChoose: { icon: IconName; title: string; description: string }[] = [
   {
     icon: "layers",
@@ -117,7 +117,7 @@ export const howItWorks: { icon: IconName; title: string; description: string }[
  */
 export const about = {
   intro:
-    "RentFoxxy helps businesses get the laptops they need — on rent, on purchase, or a combination of both. We work with startups, enterprises, IT companies, educational institutions and corporate teams that want reliable technology without the cost and complexity of managing it alone.",
+    "Supply India helps businesses get the laptops they need — on rent, on purchase, or a combination of both. We work with startups, enterprises, IT companies, educational institutions and corporate teams that want reliable technology without the cost and complexity of managing it alone.",
   introSecondary:
     "Instead of pushing a fixed package, we start with how your teams actually work: how many people need devices, what they run every day, how long you need the laptops and how your budget is structured. Then we put together a quotation that fits.",
   vision:

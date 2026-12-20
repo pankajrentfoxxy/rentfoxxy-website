@@ -10,6 +10,8 @@ import { Card } from "@astryxdesign/core/Card";
 import type { RequirementType } from "@/lib/leads/schema";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { Band } from "./Band";
+import { Reveal } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 
 /** An on-page quotation form beside what the customer can expect. */
 export function QuoteSection({
@@ -36,6 +38,7 @@ export function QuoteSection({
   return (
     <Band id={id} variant={variant} labelledBy={`${id}-title`}>
       <Grid columns={{ minWidth: 340, max: 2 }} columnGap={10} rowGap={8}>
+        <Reveal>
         <VStack gap={5}>
           <Text type="label" color="accent" weight="semibold">
             {eyebrow}
@@ -46,7 +49,7 @@ export function QuoteSection({
             id={`${id}-title`}
             textWrap="balance"
           >
-            {title}
+            <WordReveal text={title} delay={0.08} />
           </Heading>
           <Text as="p" type="large" color="secondary" textWrap="pretty">
             {description}
@@ -70,6 +73,8 @@ export function QuoteSection({
             ))}
           </VStack>
         </VStack>
+        </Reveal>
+        <Reveal delay={0.12}>
         <Card padding={8}>
           <LeadForm
             formId={formId}
@@ -79,6 +84,7 @@ export function QuoteSection({
             hasMessage
           />
         </Card>
+        </Reveal>
       </Grid>
     </Band>
   );

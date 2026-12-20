@@ -1,7 +1,7 @@
 /**
  * Laptop categories.
  *
- * These describe the TYPES of laptops RentFoxxy can arrange — not live stock
+ * These describe the TYPES of laptops Supply India can arrange — not live stock
  * and not prices. Specifications are typical configuration ranges; exact
  * models, availability and pricing are confirmed in each quotation.
  *

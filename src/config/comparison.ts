@@ -1,7 +1,7 @@
 /**
  * Comparison data. Every row here is a general, defensible statement — no
  * competitor names, prices or unverified performance claims.
- * Edit freely as RentFoxxy's service terms are finalised.
+ * Edit freely as Supply India's service terms are finalised.
  */
 
 export type RentBuyRow = {
@@ -28,8 +28,8 @@ export type PartnerRow = {
 };
 
 /**
- * "Not Just Laptop Rentals" — RentFoxxy vs a generic "Traditional Rental
- * Providers" category. Keep RentFoxxy entries aligned with actual service terms.
+ * "Not Just Laptop Rentals" — Supply India vs a generic "Traditional Rental
+ * Providers" category. Keep Supply India entries aligned with actual service terms.
  */
 export const partnerComparison: PartnerRow[] = [
   {

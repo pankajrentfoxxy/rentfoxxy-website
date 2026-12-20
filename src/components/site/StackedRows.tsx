@@ -3,6 +3,7 @@
 import { VStack } from "@astryxdesign/core/VStack";
 import { Text } from "@astryxdesign/core/Text";
 import { Divider } from "@astryxdesign/core/Divider";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 /**
  * Narrow-screen form of a comparison table: one block per row, each value
@@ -16,9 +17,9 @@ export function StackedRows({
   columns: { label: string; isEmphasized?: boolean }[];
 }) {
   return (
-    <VStack as="ul" gap={0} className="md:hidden">
+    <Stagger as="ul" className="md:hidden" gap={0.05}>
       {rows.map((r) => (
-        <VStack as="li" key={r.title} gap={0}>
+        <StaggerItem as="li" key={r.title}>
           <Divider />
           <VStack gap={3} paddingBlock={5}>
             <Text weight="semibold">{r.title}</Text>
@@ -39,8 +40,8 @@ export function StackedRows({
               </VStack>
             ))}
           </VStack>
-        </VStack>
+        </StaggerItem>
       ))}
-    </VStack>
+    </Stagger>
   );
 }

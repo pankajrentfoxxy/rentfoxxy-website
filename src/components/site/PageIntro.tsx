@@ -9,6 +9,8 @@ import { Text } from "@astryxdesign/core/Text";
 import { Breadcrumbs, BreadcrumbItem } from "@astryxdesign/core/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 
 export type Crumb = { name: string; href: string };
 
@@ -34,7 +36,9 @@ export function PageIntro({
 }) {
   const all = [{ name: "Home", href: "/" }, ...crumbs];
   const text = (
+    <Stagger onMount gap={0.08}>
     <VStack gap={5} maxWidth={760}>
+      <StaggerItem variant="fade">
       <Breadcrumbs variant="supporting">
         {all.map((c, i) =>
           i === all.length - 1 ? (
@@ -48,21 +52,29 @@ export function PageIntro({
           ),
         )}
       </Breadcrumbs>
+      </StaggerItem>
+      <StaggerItem>
       <Text type="label" color="accent" weight="semibold">
         {eyebrow}
       </Text>
+      </StaggerItem>
       <Heading level={1} type="display-1" textWrap="balance">
-        {title}
+        <WordReveal text={title} onMount delay={0.12} />
       </Heading>
+      <StaggerItem>
       <Text as="p" type="large" color="secondary" textWrap="pretty">
         {description}
       </Text>
+      </StaggerItem>
       {actions && (
+        <StaggerItem>
         <HStack gap={3} wrap="wrap">
           {actions}
         </HStack>
+        </StaggerItem>
       )}
     </VStack>
+    </Stagger>
   );
 
   return (
@@ -77,7 +89,9 @@ export function PageIntro({
             align="center"
           >
             {text}
-            {visual}
+            <Reveal onMount variant="settle" delay={0.3}>
+              {visual}
+            </Reveal>
           </Grid>
         ) : (
           text

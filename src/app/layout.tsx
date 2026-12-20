@@ -48,6 +48,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={geistSans.variable}>
       <body className="font-sans">
+        {/* Reveal animations start hidden; without JavaScript, show everything. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
         {local && <JsonLd data={local} />}

@@ -5,10 +5,11 @@ import { Grid } from "@astryxdesign/core/Grid";
 import { VStack } from "@astryxdesign/core/VStack";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
-import { Link } from "@astryxdesign/core/Link";
 import { Card } from "@astryxdesign/core/Card";
 import { laptopCategories, type LaptopCategory } from "@/config/laptops";
 import { Band, BandIntro } from "./Band";
+import { ArrowLink } from "@/components/motion/ArrowLink";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 /** Product-style laptop render on a muted stage. */
 export function CategoryImage({
@@ -24,7 +25,7 @@ export function CategoryImage({
   stage?: "muted" | "default";
 }) {
   return (
-    <Card variant={stage} padding={6}>
+    <Card variant={stage} padding={6} className="media-zoom">
       <Image
         src={c.image}
         alt={c.imageAlt}
@@ -67,6 +68,7 @@ export function CategoryShowcase({
         title={title}
         description={description}
       />
+      <Stagger gap={0.08}>
       <Grid
         columns={{ minWidth: 280, max: 3 }}
         columnGap={6}
@@ -74,7 +76,8 @@ export function CategoryShowcase({
         role="list"
       >
         {items.map((c) => (
-          <VStack key={c.id} gap={4} role="listitem">
+          <StaggerItem key={c.id} role="listitem" className="media-zoom-trigger">
+          <VStack gap={4}>
             <CategoryImage
               c={c}
               stage={variant === "muted" ? "default" : "muted"}
@@ -85,10 +88,12 @@ export function CategoryShowcase({
                 {c.tagline}
               </Text>
             </VStack>
-            <Link href={`/laptops#${c.id}`}>View specifications</Link>
+            <ArrowLink href={`/laptops#${c.id}`}>View specifications</ArrowLink>
           </VStack>
+          </StaggerItem>
         ))}
       </Grid>
+      </Stagger>
     </Band>
   );
 }

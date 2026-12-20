@@ -33,7 +33,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "About RentFoxxy", href: "/about-us" },
+      { label: "About Supply India", href: "/about-us" },
       { label: "Industries We Serve", href: "/industries" },
       { label: "Contact Us", href: "/contact-us" },
       { label: "Get a Free Quote", href: "/contact-us#quote" },

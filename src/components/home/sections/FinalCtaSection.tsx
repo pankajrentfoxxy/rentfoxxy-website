@@ -6,6 +6,8 @@ import { Text } from "@astryxdesign/core/Text";
 import { homeFinalCta } from "@/config/home";
 import { Band } from "@/components/site/Band";
 import { QuoteAction } from "@/components/site/QuoteAction";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { WordReveal } from "@/components/motion/WordReveal";
 
 export function FinalCtaSection({
   title = homeFinalCta.title,
@@ -24,6 +26,7 @@ export function FinalCtaSection({
 }) {
   return (
     <Band variant={variant} labelledBy="final-title" width={900}>
+      <Stagger>
       <VStack gap={6} hAlign="center">
         <Heading
           level={2}
@@ -32,8 +35,9 @@ export function FinalCtaSection({
           justify="center"
           textWrap="balance"
         >
-          {title}
+          <WordReveal text={title} />
         </Heading>
+        <StaggerItem>
         <Text
           as="p"
           type="large"
@@ -43,8 +47,12 @@ export function FinalCtaSection({
         >
           {description}
         </Text>
-        <QuoteAction label={cta} formId={formId} requirement={requirement} />
+        </StaggerItem>
+        <StaggerItem>
+          <QuoteAction label={cta} formId={formId} requirement={requirement} />
+        </StaggerItem>
       </VStack>
+      </Stagger>
     </Band>
   );
 }

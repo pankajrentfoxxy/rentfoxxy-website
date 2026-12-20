@@ -1,6 +1,6 @@
 /**
  * Copy for the redesigned homepage. Everything here is a general statement of
- * how RentFoxxy works: no statistics, client names, certifications or claims
+ * how Supply India works: no statistics, client names, certifications or claims
  * about any named provider. Edit as service terms are finalised.
  */
 
@@ -36,7 +36,7 @@ export const homeSolutions = {
 };
 
 export const homeWhy = {
-  eyebrow: "Why RentFoxxy",
+  eyebrow: "Why Supply India",
   title: "Your Technology Partner. Beyond Just Laptops.",
   description:
     "We work with you on the whole requirement — how many devices, for whom, for how long, and whether renting or buying makes more sense.",
@@ -69,7 +69,7 @@ export const homeImpact = {
   title: "Less IT Complexity. More Room to Grow.",
   description: "What changes when laptops stop being a procurement project and start being a service.",
   before: "The usual way",
-  after: "With RentFoxxy",
+  after: "With Supply India",
   stories: [
     {
       title: "Reduce upfront IT investment.",
@@ -107,7 +107,7 @@ export const homeRentVsBuy = {
 };
 
 export const homeComparison = {
-  eyebrow: "Why choose RentFoxxy",
+  eyebrow: "Why choose Supply India",
   title: "Built around your requirement, not a standard package.",
   description: "How we approach the things that matter most in a business laptop partner.",
   note: "A general comparison that refers to no particular provider. Exact terms are confirmed in your quotation.",

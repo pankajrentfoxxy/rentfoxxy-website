@@ -5,7 +5,7 @@ import { ContactPage } from "@/components/pages/ContactPage";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us — Get a Laptop Rental Quote",
   description:
-    "Contact RentFoxxy for corporate laptop rental, bulk laptop rental and laptop sales. Submit your requirement, call or WhatsApp our team for a customised quotation.",
+    "Contact Supply India for corporate laptop rental, bulk laptop rental and laptop sales. Submit your requirement, call or WhatsApp our team for a customised quotation.",
   path: "/contact-us",
 });
 

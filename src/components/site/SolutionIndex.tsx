@@ -8,6 +8,7 @@ import { Divider } from "@astryxdesign/core/Divider";
 import type { Solution } from "@/config/solutions";
 import type { RequirementType } from "@/lib/leads/schema";
 import { QuoteAction } from "./QuoteAction";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 /**
  * Solutions as an editorial index: one row per solution, read left to right —
@@ -28,8 +29,10 @@ export function SolutionIndex({
       {items.map((s, i) => (
         <VStack as="li" key={s.id} id={s.id} gap={0}>
           <Divider variant={i === 0 ? "strong" : "subtle"} />
+          <Stagger gap={0.1}>
           <VStack paddingBlock={8}>
             <Grid columns={{ minWidth: 260, max: 3 }} columnGap={8} rowGap={4}>
+              <StaggerItem>
               <VStack gap={2}>
                 <Text
                   type="supporting"
@@ -44,9 +47,13 @@ export function SolutionIndex({
                 </Heading>
                 <Text type="supporting">Ideal for: {s.idealFor}</Text>
               </VStack>
+              </StaggerItem>
+              <StaggerItem>
               <Text as="p" color="secondary" textWrap="pretty">
                 {s.summary}
               </Text>
+              </StaggerItem>
+              <StaggerItem>
               <VStack gap={4} hAlign="start">
                 <VStack as="ul" gap={2}>
                   {s.points.map((p) => (
@@ -65,8 +72,10 @@ export function SolutionIndex({
                   title={`${s.title} — get a quote`}
                 />
               </VStack>
+              </StaggerItem>
             </Grid>
           </VStack>
+          </Stagger>
         </VStack>
       ))}
     </VStack>
