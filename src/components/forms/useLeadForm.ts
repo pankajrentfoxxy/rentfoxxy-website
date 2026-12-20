@@ -2,12 +2,13 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { fieldErrors, leadSchema, type RequirementType } from "@/lib/leads/schema";
+import { fieldErrors, leadSchema, type CustomerType, type RequirementType } from "@/lib/leads/schema";
 import { markInquirySubmitted } from "@/components/inquiry/inquiry-storage";
 
 export type LeadStatus = "idle" | "submitting" | "success" | "error";
 
 export type LeadValues = {
+  customerType: CustomerType;
   fullName: string;
   companyName: string;
   mobile: string;
@@ -22,11 +23,11 @@ export type UseLeadFormOptions = {
   defaultRequirement?: RequirementType;
   defaultQuantity?: number;
   interest?: string;
-  showMessage?: boolean;
   onSuccess?: () => void;
 };
 
 const empty = (req?: RequirementType, qty?: number): LeadValues => ({
+  customerType: "company",
   fullName: "",
   companyName: "",
   mobile: "",
@@ -37,6 +38,7 @@ const empty = (req?: RequirementType, qty?: number): LeadValues => ({
 });
 
 const ALL_TOUCHED = {
+  customerType: true,
   fullName: true,
   companyName: true,
   mobile: true,
@@ -50,7 +52,7 @@ const ALL_TOUCHED = {
  * Validation, spam signals and submission to /api/leads, shared by every lead
  * form. A success state is shown only when the API confirms the lead was saved.
  */
-export function useLeadForm({ formId, defaultRequirement, defaultQuantity, interest, showMessage, onSuccess }: UseLeadFormOptions) {
+export function useLeadForm({ formId, defaultRequirement, defaultQuantity, interest, onSuccess }: UseLeadFormOptions) {
   const uid = useId();
   const pathname = usePathname();
   const [values, setValues] = useState<LeadValues>(() => empty(defaultRequirement, defaultQuantity));
@@ -68,19 +70,27 @@ export function useLeadForm({ formId, defaultRequirement, defaultQuantity, inter
   }, []);
 
   const toPayload = (v: LeadValues) => ({
+    customerType: v.customerType,
     fullName: v.fullName,
-    companyName: v.companyName,
+    // Kept in state while hidden, so switching back restores it, but only sent for companies.
+    companyName: v.customerType === "company" ? v.companyName || undefined : undefined,
     mobile: v.mobile,
     email: v.email || undefined,
     requirementType: v.requirementType || undefined,
     quantity: v.quantity || undefined,
-    message: showMessage ? v.message || undefined : undefined,
+    message: v.message || undefined,
     interest,
   });
 
   const validate = (v: LeadValues) => {
     const parsed = leadSchema.safeParse(toPayload(v));
-    return parsed.success ? {} : fieldErrors(parsed.error);
+    const errs = parsed.success ? {} : fieldErrors(parsed.error);
+    // The schema's company-name rule runs only once every other field passes;
+    // check it here too so it shows alongside the rest.
+    if (v.customerType === "company" && !v.companyName.trim() && !errs.companyName) {
+      errs.companyName = "Company name is required";
+    }
+    return errs;
   };
 
   const update = (key: keyof LeadValues, value: string) => {

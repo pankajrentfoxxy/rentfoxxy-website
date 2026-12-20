@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { HeroSection } from "@/components/home/sections/HeroSection";
+import { RentInsteadSection } from "@/components/home/sections/RentInsteadSection";
 import { SolutionsSection } from "@/components/home/sections/SolutionsSection";
 import { WhySection } from "@/components/home/sections/WhySection";
 import { ImpactSection } from "@/components/home/sections/ImpactSection";
@@ -31,6 +32,7 @@ export default function HomePage() {
   return (
     <>
         <HeroSection />
+        <RentInsteadSection />
         <SolutionsSection />
         <WhySection />
         <ImpactSection />

@@ -126,14 +126,14 @@ Reduced Motion is respected everywhere: `MotionProvider` drops all movement and 
 
 ## 4. Lead management
 
-`POST /api/leads` stores every lead with: name, company, mobile, email, requirement type, quantity, optional message, interest (category or page context), page/source, form id, timestamp and user agent.
+`POST /api/leads` stores every lead with: customer type (company or individual), name, company (required for companies, absent for individuals), mobile, email, requirement type, quantity, optional notes (sent as `message`), interest (category or page context), page/source, form id, timestamp and user agent.
 
 Configure **one or more** destinations:
 
 | Destination | Env vars | Notes |
 | --- | --- | --- |
 | CRM or webhook | `CRM_API_URL`, `CRM_API_KEY`, `CRM_API_KEY_HEADER` | The lead is POSTed as JSON. Works with your CRM's API, Zapier, Make, n8n or Google Apps Script. 8 s timeout. |
-| PostgreSQL | `DATABASE_URL` (`DATABASE_SSL=false` for local) | The `leads` table is created automatically. Queries are parameterised. |
+| PostgreSQL | `DATABASE_URL` (`DATABASE_SSL=false` for local) | The `leads` table is created automatically, and an older table is upgraded in place (adds `customer_type`, makes `company_name` optional). Queries are parameterised. |
 | Local file | `LEAD_STORE=file` | Development only. Writes `./data/leads.ndjson` (git-ignored). |
 
 A submission succeeds when **at least one** configured destination accepts it. Failures are logged on the server. If nothing is configured, or every destination fails, the API returns an error and the form shows a message with phone/WhatsApp fallbacks. **A fake success is never shown.**
@@ -142,9 +142,11 @@ Example CRM payload:
 
 ```json
 {
-  "id": "9b1f…", "fullName": "Asha Rao", "companyName": "Acme Pvt Ltd",
+  "id": "9b1f…", "customerType": "company", "customerTypeLabel": "Company",
+  "fullName": "Asha Rao", "companyName": "Acme Pvt Ltd",
   "mobile": "9876543210", "email": "asha@acme.in", "requirementType": "both",
-  "requirementLabel": "Both", "quantity": 25, "interest": "laptops:developer",
+  "requirementLabel": "Both", "quantity": 25, "message": "Need them by 1 March",
+  "interest": "laptops:developer",
   "source": "/laptops", "formId": "catalog", "submittedAt": "2026-01-01T10:00:00.000Z"
 }
 ```

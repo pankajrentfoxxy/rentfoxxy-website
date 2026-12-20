@@ -81,7 +81,6 @@ export function QuoteSection({
             defaultRequirement={requirement}
             submitLabel={submitLabel}
             hasEmail
-            hasMessage
           />
         </Card>
         </Reveal>

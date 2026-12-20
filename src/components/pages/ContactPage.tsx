@@ -51,7 +51,7 @@ export function ContactPage() {
                   Takes under a minute.
                 </Text>
               </VStack>
-              <LeadForm formId="contact-page" hasEmail hasMessage />
+              <LeadForm formId="contact-page" hasEmail />
             </VStack>
           </Card>
 

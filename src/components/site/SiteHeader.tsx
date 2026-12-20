@@ -12,7 +12,6 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { Link } from "@astryxdesign/core/Link";
 import { Button } from "@astryxdesign/core/Button";
 import { MobileNav } from "@astryxdesign/core/MobileNav";
-import { Divider } from "@astryxdesign/core/Divider";
 import { mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { QuoteAction } from "./QuoteAction";
@@ -32,7 +31,7 @@ function Brand() {
         width={siteConfig.logo.width}
         height={siteConfig.logo.height}
         priority
-        className="h-8 w-auto"
+        className="site-logo h-9 w-auto lg:h-10"
       />
     </NextLink>
   );
@@ -59,12 +58,12 @@ export function SiteHeader() {
           heading={<Brand />}
           centerContent={
             <HStack
-              gap={6}
+              gap={10}
               className="hidden lg:flex"
               as="ul"
               onPointerLeave={() => setHovered(null)}
             >
-              {mainNav.map((item) => {
+              {mainNav.filter((item) => !item.isMobileOnly).map((item) => {
                 const isCurrent = Boolean(current(item.href));
                 const showIndicator = hovered ? hovered === item.href : isCurrent;
                 return (
@@ -75,9 +74,9 @@ export function SiteHeader() {
                 >
                   <Link
                     href={item.href}
-                    color={current(item.href) ? "accent" : "primary"}
-                    type="supporting"
+                    color="inherit"
                     aria-current={current(item.href)}
+                    className="main-nav-link"
                   >
                     {item.label}
                   </Link>
@@ -97,9 +96,10 @@ export function SiteHeader() {
           endContent={
             <HStack gap={2} vAlign="center">
               <QuoteAction
-                label="Get a Free Quote"
-                size="sm"
+                label="Get Quote"
+                size="md"
                 formId="site-header"
+                className="hero-btn hero-btn-solid hidden lg:inline-flex"
               />
               <Button
                 label="Open menu"
@@ -114,7 +114,6 @@ export function SiteHeader() {
           }
         />
       </VStack>
-      <Divider />
       <MobileNav
         isOpen={isMenuOpen}
         onOpenChange={setMenuOpen}

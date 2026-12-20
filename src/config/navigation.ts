@@ -1,11 +1,17 @@
-export type NavItem = { label: string; href: string; description?: string };
+export type NavItem = {
+  label: string;
+  href: string;
+  description?: string;
+  /** Listed in the mobile menu only; the desktop header keeps five links. */
+  isMobileOnly?: boolean;
+};
 
 export const mainNav: NavItem[] = [
   { label: "Laptop Rental", href: "/laptop-rental", description: "Short, long-term & bulk rental plans" },
   { label: "Laptop Sales", href: "/laptop-sales", description: "Corporate & bulk laptop procurement" },
   { label: "Laptops", href: "/laptops", description: "Business, developer, workstation & MacBook" },
   { label: "Industries", href: "/industries", description: "Solutions by industry" },
-  { label: "About", href: "/about-us" },
+  { label: "About", href: "/about-us", isMobileOnly: true },
   { label: "Contact", href: "/contact-us" },
 ];
 

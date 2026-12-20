@@ -4,35 +4,182 @@
  * about any named provider. Edit as service terms are finalised.
  */
 
-export const homeHero = {
-  eyebrow: "Laptop rental and sales for business",
-  title: "Technology That Moves Your Business Forward.",
-  description:
-    "Flexible laptop rental and sales solutions designed to help businesses scale faster, optimize IT spending, and empower their teams.",
-  primaryCta: "Get a Free Quote",
-  secondaryCta: "Explore Our Solutions",
-  /** Short capability line under the hero — capabilities, not numbers. */
-  capabilities: ["Rent, buy or both", "Business-ready configurations", "Bulk and corporate orders", "Dedicated support"],
+/**
+ * Homepage hero. Each slide shares the same laptop visual; only the copy and
+ * the secondary action change. Keep claims to what the business offers.
+ */
+export type HeroSlide = {
+  id: string;
+  title: string;
+  description: string;
+  requirement: "rental" | "purchase" | "both";
+  secondary: { label: string; href: string };
 };
 
-export const homeSolutions = {
-  eyebrow: "Business solutions",
-  title: "Two ways to equip your team.",
-  description: "Rent when you need flexibility. Buy when you want ownership. Many businesses do both, team by team.",
-  rental: {
-    title: "Laptop Rentals",
-    lead: "For teams, projects and timelines that change.",
-    body: "Short-term, long-term and project-based plans, planned around your headcount and start dates.",
-    href: "/laptop-rental",
-    cta: "Explore laptop rentals",
+export const homeHero = {
+  primaryCta: "Get a Free Quote",
+  laptop: {
+    src: "/images/home/hero-laptop.svg",
+    alt: "An open business laptop",
+    width: 1200,
+    height: 590,
   },
-  sales: {
-    title: "Laptop Sales",
-    lead: "For devices your business wants to own.",
-    body: "New and refurbished business laptops, configured to role and supplied in the quantities you need.",
-    href: "/laptop-sales",
-    cta: "Explore laptop sales",
+  slides: [
+    {
+      id: "rent",
+      title: "Power Your Business with Smart Laptop Rentals.",
+      description:
+        "Rent or buy Apple, Dell, Lenovo, HP and ASUS laptops for your team, with flexible terms and one team from quotation to delivery.",
+      requirement: "rental",
+      secondary: { label: "Explore Laptop Rentals", href: "/laptop-rental" },
+    },
+    {
+      id: "buy",
+      title: "Business Laptops to Buy, Configured for Every Role.",
+      description:
+        "New and refurbished laptops from Apple, Dell, Lenovo, HP and ASUS, supplied in the quantities your business needs.",
+      requirement: "purchase",
+      secondary: { label: "Explore Laptop Sales", href: "/laptop-sales" },
+    },
+    {
+      id: "bulk",
+      title: "Bulk Laptops for Every Team, Project and Launch.",
+      description:
+        "Plan a rollout for a handful of new joiners or a whole floor, with delivery timed to your start date.",
+      requirement: "both",
+      secondary: { label: "Explore Laptops", href: "/laptops" },
+    },
+  ] satisfies HeroSlide[],
+};
+
+/**
+ * Second homepage section (RentInsteadSection): a two-column buying vs
+ * renting list. Rental lines stay tied to the agreement, since support,
+ * replacement and upgrades depend on what each quotation includes.
+ */
+export const homeRentInstead = {
+  title: { lead: "Why Smart Businesses", highlight: "Rent Instead of Buy" },
+  buyLabel: "Buying Laptops",
+  rows: [
+    { buy: "Heavy upfront capital investment", rent: "No heavy upfront purchase" },
+    { buy: "Capital stuck in hardware", rent: "Capital stays available for growth" },
+    { buy: "Devices lose value over time", rent: "Pay according to rental agreement" },
+    { buy: "Long procurement cycles", rent: "Faster device deployment" },
+    { buy: "Repair and maintenance burden", rent: "Support as per agreed service terms" },
+    { buy: "Replacement delays", rent: "Replacement support as per agreement" },
+    { buy: "Difficult to scale quickly", rent: "Flexible device requirements" },
+    { buy: "Technology becomes outdated", rent: "Upgrade when required, subject to availability" },
+    { buy: "Hard to manage remote assets", rent: "Support across serviceable locations" },
+  ],
+} as const;
+
+/**
+ * "Built for businesses" grid (BusinessTypesSection). Each card links to the
+ * matching industry on /industries where one exists.
+ */
+export const homeBusinessTypes = {
+  title: {
+    lead: "Built for Businesses That Need Devices Without",
+    highlight: "Capital Blockage",
   },
+  items: [
+    {
+      id: "startups",
+      title: "Startups",
+      description: "Scale from 5 to 50+ team members without spending heavily on device purchases.",
+      image: "/images/home/business/startups.svg",
+      href: "/industries#startups",
+    },
+    {
+      id: "it-software",
+      title: "IT & Software Companies",
+      description: "Onboard developers, engineers, testers and project teams faster with business-ready laptops.",
+      image: "/images/home/business/it-software.svg",
+      href: "/industries#it-software",
+    },
+    {
+      id: "remote-teams",
+      title: "Offshore & Remote Teams",
+      description: "Equip distributed employees across cities without managing procurement and logistics internally.",
+      image: "/images/home/business/remote-teams.svg",
+      href: "/laptop-rental",
+    },
+    {
+      id: "bpo-staffing",
+      title: "BPOs, KPOs & Staffing Companies",
+      description: "Deploy 50, 100 or 500+ devices for large teams, client projects and multi-location operations.",
+      image: "/images/home/business/bpo-staffing.svg",
+      href: "/industries#bpo-kpo",
+    },
+    {
+      id: "events-training",
+      title: "Events & Training Companies",
+      description: "Rent laptops, desktops, displays and IT infrastructure for conferences, workshops, expos and training programs.",
+      image: "/images/home/business/events-training.svg",
+      href: "/industries#events-training",
+    },
+    {
+      id: "enterprises",
+      title: "Enterprises",
+      description: "Manage large-scale deployment, replacements, upgrades and asset requirements through one rental partner.",
+      image: "/images/home/business/enterprises.svg",
+      href: "/industries#enterprises",
+    },
+  ],
+} as const;
+
+/**
+ * "Why rent" comparison on the homepage (SolutionsSection). Statements stay
+ * general and defensible: no prices, savings figures or tax claims. Rental
+ * terms (maintenance, replacement, returns) are whatever the quotation says.
+ */
+export const homeRentAdvantage = {
+  eyebrow: "Rent vs buy",
+  title: "Why Laptop Rental Makes Better Business Sense.",
+  description:
+    "Reduce upfront investment, scale your workforce faster, and simplify IT management with flexible laptop rental solutions.",
+  buyLabel: "Buying laptops",
+  factors: [
+    {
+      factor: "Initial Investment",
+      buy: "A large capital outlay before the first employee logs in.",
+      rent: "A predictable monthly rental instead of one lump sum.",
+      detail: "Capital stays free for hiring, growth and operations.",
+    },
+    {
+      factor: "Business Scalability",
+      buy: "Every new hire means a new purchase; every exit leaves an idle device.",
+      rent: "Add or return laptops as your headcount changes.",
+      detail: "Scale within the terms of your rental agreement.",
+    },
+    {
+      factor: "Maintenance & Support",
+      buy: "Repairs, spare parts and downtime fall on your own team.",
+      rent: "Maintenance and replacement covered by agreed service terms.",
+      detail: "Everything is set out in writing before you start.",
+    },
+    {
+      factor: "Technology Upgrades",
+      buy: "Devices age on your books until you buy again.",
+      rent: "Move to newer configurations when your term comes up.",
+      detail: "No old stock to resell or write off.",
+    },
+    {
+      factor: "Employee Onboarding",
+      buy: "Procurement cycles can leave new joiners waiting for a device.",
+      rent: "Laptops configured to role and planned around joining dates.",
+      detail: "Teams start on day one with the right machine.",
+    },
+    {
+      factor: "Cash Flow Management",
+      buy: "A heavy one-time expense, plus unplanned repair costs later.",
+      rent: "Fixed monthly costs that are easy to budget and forecast.",
+      detail: "Spend follows usage, not a single purchase cycle.",
+    },
+  ],
+  primaryCta: { label: "Explore laptop rentals", href: "/laptop-rental" },
+  quoteCta: "Get a rental quote",
+  salesNote: { text: "Prefer to own your devices?", label: "Explore laptop sales", href: "/laptop-sales" },
 };
 
 export const homeWhy = {

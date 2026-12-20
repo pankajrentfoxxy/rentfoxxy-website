@@ -2,7 +2,7 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { StoredLead } from "./schema";
-import { requirementLabels } from "./schema";
+import { customerTypeLabels, requirementLabels } from "./schema";
 
 /**
  * Lead persistence.
@@ -51,6 +51,7 @@ async function sendToCrm(lead: StoredLead): Promise<SinkResult> {
       body: JSON.stringify({
         ...lead,
         requirementLabel: requirementLabels[lead.requirementType],
+        customerTypeLabel: customerTypeLabels[lead.customerType],
       }),
       signal: controller.signal,
       cache: "no-store",
@@ -84,7 +85,8 @@ async function saveToDatabase(lead: StoredLead): Promise<SinkResult> {
       CREATE TABLE IF NOT EXISTS leads (
         id               TEXT PRIMARY KEY,
         full_name        TEXT NOT NULL,
-        company_name     TEXT NOT NULL,
+        customer_type    TEXT NOT NULL DEFAULT 'company',
+        company_name     TEXT,
         mobile           TEXT NOT NULL,
         email            TEXT,
         requirement_type TEXT NOT NULL,
@@ -95,13 +97,19 @@ async function saveToDatabase(lead: StoredLead): Promise<SinkResult> {
         form_id          TEXT,
         user_agent       TEXT,
         submitted_at     TIMESTAMPTZ NOT NULL DEFAULT now()
-      )`;
+      )`.then(() =>
+      // Upgrade tables created before individual enquiries existed.
+      sql.begin((tx) => [
+        tx`ALTER TABLE leads ADD COLUMN IF NOT EXISTS customer_type TEXT NOT NULL DEFAULT 'company'`,
+        tx`ALTER TABLE leads ALTER COLUMN company_name DROP NOT NULL`,
+      ]),
+    );
     await tableReady;
     // Tagged template = parameterised query (no SQL injection).
     await sql`
-      INSERT INTO leads (id, full_name, company_name, mobile, email, requirement_type, quantity,
+      INSERT INTO leads (id, full_name, customer_type, company_name, mobile, email, requirement_type, quantity,
                          message, interest, source, form_id, user_agent, submitted_at)
-      VALUES (${lead.id}, ${lead.fullName}, ${lead.companyName}, ${lead.mobile}, ${lead.email ?? null},
+      VALUES (${lead.id}, ${lead.fullName}, ${lead.customerType}, ${lead.companyName ?? null}, ${lead.mobile}, ${lead.email ?? null},
               ${lead.requirementType}, ${lead.quantity ?? null}, ${lead.message ?? null},
               ${lead.interest ?? null}, ${lead.source}, ${lead.formId}, ${lead.userAgent ?? null},
               ${lead.submittedAt})`;

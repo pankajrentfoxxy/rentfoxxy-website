@@ -8,6 +8,15 @@
   color-scheme: light;
 }
 
+/* Site-only colours from the homepage brief (not Astryx token names, so
+   nothing in the design system is overridden). */
+:root {
+  --color-text-slate: #3d3d4e;
+  --color-brand-orange: #e0571a;
+  --color-brand-orange-hover: #c94c15;
+  --color-blob-grey: #e6e6ec;
+}
+
 /*
  * Colours, type and spacing come from the Supply India Astryx theme
  * (src/themes/rentfoxxy). Only document-level behaviour lives here.
@@ -71,21 +80,24 @@
     .arrow-row:hover .arrow-link-icon { translate: 4px 0; }
   }
 
-  /* Sticky header: quiet at the top, a frosted bar with an edge once scrolled. */
+  /* Sticky header: about 96px tall, no border, no shadow. Transparent over
+     the top of the page (so the hero's shapes run behind it), solid white
+     once the page scrolls. */
   .site-header {
-    background-color: color-mix(in srgb, var(--color-background-body) 92%, transparent);
-    backdrop-filter: saturate(180%) blur(18px);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    transition: box-shadow var(--duration-medium) var(--ease-standard);
+    background-color: transparent;
+    transition: background-color var(--duration-medium) var(--ease-standard);
   }
-  .site-header .astryx-top-nav { background: transparent; }
-  .site-header > .astryx-divider {
-    opacity: 0;
-    transition: opacity var(--duration-medium) var(--ease-standard);
+  .site-header[data-scrolled="true"] { background-color: var(--color-background-body); }
+  .site-header .astryx-top-nav { background: transparent; min-height: 6rem; }
+  .site-logo { opacity: 1; }
+  .main-nav-link {
+    color: var(--color-text-slate);
+    font-weight: 400;
+    transition: color var(--duration-medium) var(--ease-standard);
   }
-  .site-header[data-scrolled="true"] { box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.18); }
-  .site-header[data-scrolled="true"] > .astryx-divider { opacity: 1; }
-
+  @media (hover: hover) {
+    .main-nav-link:hover { color: var(--color-text-primary); }
+  }
   /* Navigation: a hairline that slides between links. */
   .nav-indicator {
     position: absolute;
@@ -93,7 +105,7 @@
     bottom: -6px;
     height: 2px;
     border-radius: var(--radius-full);
-    background-color: var(--color-accent);
+    background-color: var(--color-text-slate);
   }
 
   /* Images that zoom a touch when their card is hovered. */
@@ -150,5 +162,256 @@
     border-radius: var(--radius-element);
     background-color: var(--color-background-surface);
     padding: 1.5rem;
+  }
+
+  /* "Why rent" comparison (SolutionsSection.tsx). */
+  .rentcmp-row { position: relative; padding-bottom: 1.75rem; }
+  .rentcmp-row + .rentcmp-row { border-top: 1px solid var(--color-border); }
+  .rentcmp-num {
+    color: var(--color-text-secondary);
+    transition: color var(--duration-medium) var(--ease-standard);
+  }
+  .rentcmp-icon { width: 1.125rem; height: 1.125rem; flex: none; margin-top: 0.3em; }
+  .rentcmp-icon-buy { color: var(--color-text-secondary); }
+  .rentcmp-icon-rent { color: var(--color-icon-accent); }
+  .rentcmp-buy { transition: opacity var(--duration-medium) var(--ease-standard); }
+  .rentcmp-rent {
+    position: relative;
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-surface);
+    transition:
+      box-shadow var(--duration-medium) var(--ease-standard),
+      translate var(--duration-medium) var(--ease-move);
+  }
+  /* Accent edge that grows when its row is hovered. */
+  .rentcmp-rent::before {
+    content: "";
+    position: absolute;
+    inset-block: 1.25rem;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+    scale: 1 0.3;
+    opacity: 0;
+    transition:
+      scale var(--duration-medium) var(--ease-move),
+      opacity var(--duration-medium) var(--ease-standard);
+  }
+  @media (hover: hover) {
+    .rentcmp-row:hover .rentcmp-num { color: var(--color-text-accent); }
+    .rentcmp-row:hover .rentcmp-buy { opacity: 0.6; }
+    .rentcmp-row:hover .rentcmp-rent::before { scale: 1 1; opacity: 1; }
+    .rentcmp-row:hover .rentcmp-rent { box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.35); }
+  }
+
+  @media (min-width: 64rem) {
+    .rentcmp-row { padding-bottom: 0; }
+    /* Wide: the row's divider runs under the factor and buying cells only, so
+       the rental cells join into one continuous white column. */
+    .rentcmp-row + .rentcmp-row { border-top: 0; }
+    .rentcmp-row + .rentcmp-row > .rentcmp-cell:not(.rentcmp-rent) { border-top: 1px solid var(--color-border); }
+    .rentcmp-row + .rentcmp-row > .rentcmp-rent { box-shadow: inset 0 1px 0 var(--color-border); }
+    .rentcmp-rent { border-radius: 0; padding-block: 2rem; }
+    .rentcmp-row-last > .rentcmp-rent {
+      border-end-start-radius: var(--radius-container);
+      border-end-end-radius: var(--radius-container);
+    }
+    .rentcmp-head {
+      border-start-start-radius: var(--radius-container);
+      border-start-end-radius: var(--radius-container);
+      background-color: var(--color-background-surface);
+      box-shadow: inset 0 3px 0 var(--color-accent);
+    }
+    @media (hover: hover) {
+      /* The column stays whole on hover: lift with a shadow line, no gaps. */
+      .rentcmp-row:hover .rentcmp-rent { box-shadow: inset 0 1px 0 var(--color-border); }
+      .rentcmp-row:hover { background: linear-gradient(to right, color-mix(in srgb, var(--color-text-primary) 3%, transparent), transparent 66%); }
+    }
+  }
+
+  /* "Rent instead of buy" panel (RentInsteadSection.tsx). */
+  .rvb-panel {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-surface);
+  }
+  .rvb-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .rvb-cell { padding: 1rem 0.875rem; }
+  .rvb-icon { width: 1rem; height: 1rem; flex: none; margin-top: 0.2em; }
+  .rvb-text { font-size: var(--font-size-sm, 0.875rem); line-height: 1.45; }
+  .rvb-head-text { line-height: 1.3; }
+  .rvb-highlight { font: inherit; letter-spacing: inherit; color: var(--color-text-accent); }
+  .rvb-head-rent .rvb-head-text { color: var(--color-on-accent); }
+  .rvb-head-buy {
+    background-color: var(--color-background-muted);
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .rvb-head-buy .rvb-icon, .rvb-head-rent .rvb-icon { margin-top: 0; }
+  .rvb-head-rent-wrap { display: flex; }
+  .rvb-head-rent {
+    flex: 1;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .rvb-row > .rvb-cell { border-top: 1px solid var(--color-border); }
+  .rvb-row:first-child > .rvb-cell { border-top: 0; }
+  .rvb-icon-buy { color: var(--color-text-secondary); }
+  .rvb-icon-rent {
+    color: var(--color-icon-accent);
+    transition: translate var(--duration-medium) var(--ease-standard);
+  }
+  .rvb-buy { transition: background-color var(--duration-medium) var(--ease-standard); }
+  .rvb-rent {
+    background-color: var(--color-accent-muted);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent) 10%, transparent);
+    transition: background-color var(--duration-medium) var(--ease-standard);
+  }
+  .rvb-row:first-child > .rvb-rent { box-shadow: none; }
+  .rvb-row > .rvb-rent { border-top-color: transparent; }
+  @media (hover: hover) {
+    .rvb-row:hover .rvb-buy { background-color: var(--color-background-muted); }
+    .rvb-row:hover .rvb-rent { background-color: color-mix(in srgb, var(--color-accent) 14%, var(--color-background-surface)); }
+    .rvb-row:hover .rvb-icon-rent { translate: 2px 0; }
+  }
+  @media (min-width: 40rem) {
+    .rvb-panel { border-radius: var(--radius-container); }
+    .rvb-cell { padding: 1.5rem 2rem; }
+    .rvb-head-buy, .rvb-head-rent { padding-block: 1.75rem; }
+    .rvb-text { font-size: 1.0625rem; }
+    .rvb-icon { width: 1.125rem; height: 1.125rem; }
+  }
+  @media (min-width: 64rem) {
+    .rvb-cell { padding-inline: 2.75rem; }
+  }
+
+  /* "Built for businesses" cards (BusinessTypesSection.tsx). */
+  .biz-highlight { font: inherit; letter-spacing: inherit; color: var(--color-text-accent); }
+  .biz-card {
+    display: flex;
+    height: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-surface);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      translate var(--duration-medium) var(--ease-standard),
+      box-shadow var(--duration-medium) var(--ease-standard),
+      border-color var(--duration-medium) var(--ease-standard);
+  }
+  .biz-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .biz-art { width: 12.5rem; height: auto; transition: translate var(--duration-slow) var(--ease-standard), scale var(--duration-slow) var(--ease-standard); }
+  .biz-title { font-size: 1.25rem; line-height: 1.3; transition: color var(--duration-medium) var(--ease-standard); }
+  .biz-arrow {
+    width: 1.125rem; height: 1.125rem;
+    color: var(--color-icon-accent);
+    opacity: 0;
+    translate: -6px 0;
+    transition: opacity var(--duration-medium) var(--ease-standard), translate var(--duration-medium) var(--ease-standard);
+  }
+  @media (hover: hover) {
+    .biz-card:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
+      box-shadow: 0 22px 44px -30px rgb(29 29 31 / 0.35);
+    }
+    .biz-card:hover .biz-art { translate: 0 -6px; scale: 1.04; }
+    .biz-card:hover .biz-title { color: var(--color-text-accent); }
+    .biz-card:hover .biz-arrow { opacity: 1; translate: 0 0; }
+  }
+  .biz-card:focus-visible .biz-arrow { opacity: 1; translate: 0 0; }
+
+  /* Homepage hero (HeroSection.tsx). */
+  .hero { position: relative; overflow-x: clip; }
+  /* Tighter than other sections: the hero fills the screen itself.
+     (Section's padding lives on its inner element.) */
+  .hero > .astryx-section { padding-block: 1.5rem 2rem; }
+  .hero-inner { position: relative; }
+  @media (min-width: 64rem) {
+    /* Fill the first screen below the 96px header. */
+    .hero-inner { min-height: calc(100svh - 6rem - 3.5rem); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 45fr 55fr;
+      align-items: center;
+      column-gap: 3rem;
+    }
+  }
+  .hero-title {
+    font-size: clamp(2.25rem, 3.7vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    color: var(--color-text-slate);
+  }
+  .hero-actions { margin-top: clamp(1rem, 6vw, 6rem); }
+  .hero-btn { border-radius: 0.25rem; box-shadow: none; }
+  .hero-btn-solid {
+    background-color: var(--color-brand-orange);
+    color: #fff;
+  }
+  .hero-btn-outline {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--color-brand-orange);
+    color: var(--color-brand-orange);
+  }
+  @media (hover: hover) {
+    .hero-btn-solid:hover { background-color: var(--color-brand-orange-hover); }
+    .hero-btn-outline:hover {
+      background-color: color-mix(in srgb, var(--color-brand-orange) 8%, transparent);
+    }
+  }
+  .hero-visual { position: relative; }
+  @media (min-width: 64rem) {
+    /* Larger than its column, reaching toward the right edge. */
+    .hero-visual { margin-inline-end: -2rem; }
+  }
+  /* The illustration carries its own soft ground shadow; nothing else. */
+  .hero-laptop { position: relative; }
+  .hero-blobs {
+    position: absolute;
+    pointer-events: none;
+    width: 130vw;
+    right: -50vw;
+    bottom: -3rem;
+    height: auto;
+  }
+  @media (min-width: 64rem) {
+    .hero-blobs {
+      width: 64vw;
+      right: -12vw;
+      /* Runs up behind the transparent header and off the top edge. */
+      top: calc(-6rem - 1vw);
+      bottom: auto;
+    }
+  }
+  .hero-blob-stop-grey { stop-color: var(--color-blob-grey); }
+  .hero-blob-stop-white { stop-color: var(--color-background-body); }
+  .hero-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-border-emphasized);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-medium) var(--ease-standard),
+      box-shadow var(--duration-medium) var(--ease-standard),
+      scale var(--duration-medium) var(--ease-move);
+    /* A larger hit area than the dot itself. */
+    outline-offset: 4px;
+    position: relative;
+  }
+  .hero-dot::after { content: ""; position: absolute; inset: -0.625rem; }
+  .hero-dot[data-active="true"] {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-text-slate);
+    scale: 1.35;
+  }
+  .hero-dot:focus-visible { outline: 2px solid var(--color-text-slate); }
+  @media (hover: hover) {
+    .hero-dot:not([data-active="true"]):hover { background-color: var(--color-text-secondary); }
   }
 }

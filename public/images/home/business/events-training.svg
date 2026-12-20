@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" width="440" height="260"><defs>
+  <radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#1d1d1f" stop-opacity="0.22"/><stop offset="1" stop-color="#1d1d1f" stop-opacity="0"/></radialGradient>
+  <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a48"/><stop offset="1" stop-color="#262630"/></linearGradient>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f1f5"/><stop offset="1" stop-color="#e4e4ea"/></linearGradient>
+  <linearGradient id="org" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#cc4a12"/></linearGradient>
+  <radialGradient id="ball" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffc8a6"/><stop offset="0.55" stop-color="#e0571a"/><stop offset="1" stop-color="#cc4a12"/></radialGradient>
+</defs><g transform="translate(-4 26) scale(0.72)">
+  <ellipse cx="82" cy="104" rx="70" ry="11" fill="url(#sh)"/>
+  <polygon points="18,88 96,104 96,109 18,93" fill="#b8b8c4"/>
+  <polygon points="96,104 142,82 142,87 96,109" fill="#cfcfd8"/>
+  <polygon points="18,88 96,104 142,82 64,68" fill="url(#base)"/>
+  <g transform="matrix(0.78 0.14 -0.767 0.333 64 68)">
+    <rect x="10" y="8" width="80" height="30" rx="2" fill="#cfcfd8"/>
+    <g fill="#f1f1f5" opacity="0.9"><rect x="12.0" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="19.8" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="27.6" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="35.4" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="43.2" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="51.0" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="58.8" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="66.6" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="74.4" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="82.2" y="10" width="6.4" height="5.4" rx="0.8"/><rect x="12.0" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="19.8" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="27.6" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="35.4" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="43.2" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="51.0" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="58.8" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="66.6" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="74.4" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="82.2" y="17" width="6.4" height="5.4" rx="0.8"/><rect x="12.0" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="19.8" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="27.6" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="35.4" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="43.2" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="51.0" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="58.8" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="66.6" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="74.4" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="82.2" y="24" width="6.4" height="5.4" rx="0.8"/><rect x="12.0" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="19.8" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="27.6" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="35.4" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="43.2" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="51.0" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="58.8" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="66.6" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="74.4" y="31" width="6.4" height="5.4" rx="0.8"/><rect x="82.2" y="31" width="6.4" height="5.4" rx="0.8"/></g>
+    <rect x="38" y="43" width="24" height="12" rx="1.5" fill="#e4e4ea"/>
+  </g>
+  <polygon points="64,68 142,82 140,26 62,12" fill="#2f2f3b"/>
+  <polygon points="64,68 142,82 142,84 64,70" fill="#3d3d4e"/>
+  <g transform="matrix(0.78 0.14 0.0286 0.8 62 12)">
+    <rect x="4" y="4" width="92" height="62" rx="2" fill="url(#scr)"/>
+    <g><rect x="10" y="10" width="80" height="50" rx="2" fill="#4a4a5a"/><circle cx="30" cy="30" r="9" fill="#ffc8a6"/><path d="M18 52 q12 -16 24 0" fill="#ffc8a6"/><rect x="50" y="22" width="32" height="4" rx="1" fill="#b8b8c4" opacity="0.6"/><rect x="50" y="32" width="24" height="4" rx="1" fill="#f08a4b"/><rect x="50" y="42" width="28" height="4" rx="1" fill="#b8b8c4" opacity="0.6"/></g>
+  </g>
+</g><g transform="translate(106 8)">
+  <ellipse cx="54" cy="108" rx="44" ry="6" fill="url(#sh)"/>
+  <path d="M28 70 L16 106 M80 70 L92 106 M54 70 V104" stroke="#b8b8c4" stroke-width="4" stroke-linecap="round"/>
+  <rect x="6" y="4" width="96" height="68" rx="4" fill="#cfcfd8"/>
+  <rect x="6" y="2" width="96" height="66" rx="4" fill="#ffffff" stroke="#e4e4ea"/>
+  <g transform="translate(6 2) scale(0.96 0.94)"><g>
+  <rect x="10" y="10" width="80" height="10" rx="2" fill="#f1f1f5"/>
+  <rect x="14" y="13.5" width="30" height="3" rx="1" fill="#f08a4b"/>
+  <circle cx="30" cy="42" r="14" fill="#cfcfd8" opacity="0.35"/>
+  <path d="M30 42 V28 A14 14 0 0 1 44 42 Z" fill="#e0571a"/>
+  <rect x="54" y="30" width="32" height="3.4" rx="1" fill="#cfcfd8" opacity="0.6"/><rect x="54" y="38" width="26" height="3.4" rx="1" fill="#cfcfd8" opacity="0.6"/><rect x="54" y="46" width="20" height="3.4" rx="1" fill="#cfcfd8" opacity="0.6"/>
+</g></g>
+  <rect x="48" y="-2" width="12" height="6" rx="2" fill="#3d3d4e"/>
+</g></svg>

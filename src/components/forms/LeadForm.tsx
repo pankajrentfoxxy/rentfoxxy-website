@@ -11,7 +11,13 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Banner } from "@astryxdesign/core/Banner";
-import { requirementTypes, type RequirementType } from "@/lib/leads/schema";
+import {
+  customerTypeLabels,
+  customerTypes,
+  requirementTypes,
+  type CustomerType,
+  type RequirementType,
+} from "@/lib/leads/schema";
 import { siteConfig, telLink, whatsappLink } from "@/config/site";
 import { Turnstile } from "./Turnstile";
 import { useLeadForm } from "./useLeadForm";
@@ -24,8 +30,6 @@ export type LeadFormProps = {
   submitLabel?: string;
   /** Adds the optional email field (inline forms; the popup stays short). */
   hasEmail?: boolean;
-  /** Adds the optional free-text message field. */
-  hasMessage?: boolean;
 };
 
 /** Short labels keep the three choices on one row, even on a phone. */
@@ -39,10 +43,10 @@ const errorStatus = (message?: string) =>
   message ? { type: "error" as const, message } : undefined;
 
 /**
- * Every lead form on the site, in Astryx components. The requirement choice
- * comes first (pre-set to Rent, so it never blocks submission), then the
- * contact fields. The popup uses the short version; page forms add email and
- * a message. Submission, validation and spam signals live
+ * Every lead form on the site, in Astryx components. Two choices come first,
+ * both pre-set so they never block submission: what they need (Rent) and who
+ * is asking (Company; "Individual" hides the company field). Then the contact
+ * fields and optional Notes. Page forms also ask for an email. Submission, validation and spam signals live
  * in useLeadForm → /api/leads.
  */
 export function LeadForm({
@@ -52,7 +56,6 @@ export function LeadForm({
   interest,
   submitLabel = "Get My Free Quote",
   hasEmail,
-  hasMessage,
 }: LeadFormProps) {
   const {
     uid,
@@ -72,8 +75,8 @@ export function LeadForm({
     defaultRequirement: defaultRequirement ?? "rental",
     defaultQuantity,
     interest,
-    showMessage: hasMessage,
   });
+  const isCompany = values.customerType === "company";
   const phone = telLink();
   const wa = whatsappLink();
 
@@ -91,7 +94,8 @@ export function LeadForm({
         </Heading>
         <Text as="p" color="secondary" justify="center" textWrap="pretty">
           Your requirement has been received. Our team will get back to you
-          shortly with the right quotation for {values.companyName}.
+          shortly with the right quotation
+          {isCompany && values.companyName ? ` for ${values.companyName}` : ""}.
         </Text>
         {wa && (
           <Link href={wa} isExternalLink>
@@ -139,6 +143,22 @@ export function LeadForm({
           </SegmentedControl>
         </VStack>
 
+        <HStack gap={3} vAlign="center" justify="between" wrap="wrap">
+          <Text type="label" color="secondary">
+            Enquiring as
+          </Text>
+          <SegmentedControl
+            label="Enquiring as"
+            value={values.customerType}
+            onChange={(v) => touchAndUpdate("customerType", v as CustomerType)}
+            size="sm"
+          >
+            {customerTypes.map((t) => (
+              <SegmentedControlItem key={t} value={t} label={customerTypeLabels[t]} />
+            ))}
+          </SegmentedControl>
+        </HStack>
+
         <Grid columns={{ minWidth: 200, max: 2 }} gap={4}>
           <TextInput
             label="Name"
@@ -151,6 +171,7 @@ export function LeadForm({
             status={errorStatus(errorFor("fullName"))}
             htmlName="fullName"
           />
+          {isCompany && (
           <TextInput
             label="Company"
             value={values.companyName}
@@ -162,6 +183,7 @@ export function LeadForm({
             status={errorStatus(errorFor("companyName"))}
             htmlName="companyName"
           />
+          )}
           <TextInput
             label="Mobile"
             type="tel"
@@ -208,17 +230,16 @@ export function LeadForm({
           />
         </Grid>
 
-        {hasMessage && (
-          <TextArea
-            label="Tell us more"
-            value={values.message}
-            onChange={(v) => update("message", v.slice(0, 1000))}
-            onBlur={() => blur("message")}
-            placeholder="Configuration, tenure, delivery city or anything else we should know"
-            isOptional
-            status={errorStatus(errorFor("message"))}
-          />
-        )}
+        <TextArea
+          label="Notes"
+          value={values.message}
+          onChange={(v) => update("message", v.slice(0, 1000))}
+          onBlur={() => blur("message")}
+          placeholder="Configuration, tenure, delivery city or anything else we should know"
+          rows={2}
+          isOptional
+          status={errorStatus(errorFor("message"))}
+        />
 
         <Turnstile onToken={setTurnstileToken} />
 

@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     startedAt: meta.data.startedAt,
     turnstileToken: meta.data.turnstileToken,
     ip,
-    text: [lead.data.fullName, lead.data.companyName, lead.data.message ?? ""].join(" "),
+    text: [lead.data.fullName, lead.data.companyName ?? "", lead.data.message ?? ""].join(" "),
   });
   if (spam.spam) {
     console.warn(`[leads] blocked submission (${spam.reason}) from ${ip}`);

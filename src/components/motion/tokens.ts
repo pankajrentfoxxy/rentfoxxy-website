@@ -42,8 +42,12 @@ export const transition = {
   follow: { type: "spring", stiffness: 520, damping: 46, mass: 1 },
 } as const satisfies Record<string, Transition>;
 
-/** Fire once, when a little of the element is on screen. */
-export const viewport = { once: true, amount: 0.25, margin: "0px 0px -8% 0px" } as const;
+/**
+ * Fire once, when the element's top edge is a little way into the screen.
+ * "some" (not a fraction of the element's height) keeps very tall blocks,
+ * like a long list stacked on a phone, from waiting forever.
+ */
+export const viewport = { once: true, amount: "some", margin: "0px 0px -12% 0px" } as const;
 
 export const variants = {
   fadeUp: {
@@ -63,6 +67,11 @@ export const variants = {
   draw: {
     hidden: { scaleX: 0 },
     visible: { scaleX: 1, transition: { duration: duration.slow * 1.3, ease: ease.out } },
+  },
+  /** A panel uncovered from the start edge, for one highlighted element. */
+  wipe: {
+    hidden: { clipPath: "inset(0 100% 0 0)" },
+    visible: { clipPath: "inset(0 0% 0 0)", transition: { duration: duration.slow * 1.2, ease: ease.out } },
   },
 } as const satisfies Record<string, Variants>;
 

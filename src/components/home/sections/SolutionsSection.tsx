@@ -1,123 +1,139 @@
 "use client";
 
-import { Grid } from "@astryxdesign/core/Grid";
+import { Check, Minus } from "lucide-react";
 import { VStack } from "@astryxdesign/core/VStack";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Button } from "@astryxdesign/core/Button";
-import { Divider } from "@astryxdesign/core/Divider";
-import { Card } from "@astryxdesign/core/Card";
-import { homeSolutions } from "@/config/home";
-import { rentalSolutions, salesSolutions } from "@/config/solutions";
+import { homeRentAdvantage as content } from "@/config/home";
+import { siteConfig } from "@/config/site";
 import { Band, BandIntro } from "@/components/site/Band";
 import { QuoteAction } from "@/components/site/QuoteAction";
 import { ArrowLink } from "@/components/motion/ArrowLink";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
-function SolutionLinks({
-  items,
-  base,
-}: {
-  items: { id: string; title: string }[];
-  base: string;
-}) {
-  return items.map((s) => (
-    <StaggerItem role="listitem" key={s.id}>
-      <Divider />
-      <HStack paddingBlock={3}>
-        <ArrowLink href={`${base}#${s.id}`} color="primary">
-          {s.title}
-        </ArrowLink>
-      </HStack>
-    </StaggerItem>
-  ));
-}
+const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Rentals and Sales as one asymmetric spread: rentals take the wide open
- * column with a two-column index; sales sit in a quieter white panel beside it.
+ * "Why rent" — an editorial comparison, not a table. Each factor is one row:
+ * the factor, what buying means (quiet), and what renting means (raised).
+ * On wide screens the rental cells line up into one continuous white column
+ * with an accent edge, so the eye reads straight down the rental story.
+ * On narrow screens each factor stacks: buying first, the rental card under it.
+ * Hover lights the row and grows the accent bar on its rental cell.
  */
 export function SolutionsSection() {
-  const { rental, sales } = homeSolutions;
+  const rentLabel = `Renting with ${siteConfig.name}`;
+  const last = content.factors.length - 1;
+
   return (
     <Band id="solutions" variant="muted" labelledBy="solutions-title">
       <BandIntro
         id="solutions-title"
-        eyebrow={homeSolutions.eyebrow}
-        title={homeSolutions.title}
-        description={homeSolutions.description}
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.description}
       />
 
-      <VStack gap={10} className="lg:grid lg:grid-cols-12">
-        <Reveal className="lg:col-span-7">
-        <VStack gap={5}>
-          <Text type="label" color="secondary">
-            01 — Rent
-          </Text>
-          <Heading level={3} type="display-3">
-            {rental.title}
-          </Heading>
-          <Text as="p" type="large">
-            {rental.lead}
-          </Text>
-          <Text as="p" color="secondary" textWrap="pretty">
-            {rental.body}
-          </Text>
-          <Stagger gap={0.04}>
-            <Grid columns={{ minWidth: 240, max: 2 }} columnGap={6} role="list">
-              <SolutionLinks items={rentalSolutions} base={rental.href} />
-            </Grid>
-          </Stagger>
-          <HStack gap={3} wrap="wrap">
-            <Button label={rental.cta} href={rental.href} variant="primary" />
-            <QuoteAction
-              label="Get a rental quote"
-              variant="ghost"
-              size="md"
-              requirement="rental"
-              formId="home-solutions-rental"
-            />
-          </HStack>
-        </VStack>
+      <VStack gap={0}>
+        {/* Column heads (wide screens only; narrow rows label themselves). */}
+        <Reveal className="hidden lg:block">
+          <VStack className="lg:grid lg:grid-cols-12">
+            <VStack className="lg:col-span-4" />
+            <VStack className="lg:col-span-4" paddingInline={6} paddingBlock={6} vAlign="end">
+              <Text type="label" color="secondary" weight="medium">
+                {content.buyLabel}
+              </Text>
+            </VStack>
+            <VStack className="rentcmp-head lg:col-span-4" paddingInline={6} paddingBlock={6}>
+              <Text type="label" color="accent" weight="semibold">
+                {rentLabel}
+              </Text>
+            </VStack>
+          </VStack>
         </Reveal>
 
-        <Reveal className="lg:col-span-5" delay={0.12}>
-          <Card padding={8}>
-            <VStack gap={5}>
-              <Text type="label" color="secondary">
-                02 — Buy
-              </Text>
-              <Heading level={3} type="display-3">
-                {sales.title}
-              </Heading>
-              <Text as="p" type="large">
-                {sales.lead}
-              </Text>
-              <Text as="p" color="secondary" textWrap="pretty">
-                {sales.body}
-              </Text>
-              <Stagger role="list" gap={0.04}>
-                <SolutionLinks items={salesSolutions} base={sales.href} />
-              </Stagger>
-              <HStack gap={3} wrap="wrap">
-                <Button
-                  label={sales.cta}
-                  href={sales.href}
-                  variant="secondary"
-                />
-                <QuoteAction
-                  label="Get a purchase quote"
-                  variant="ghost"
-                  size="md"
-                  requirement="purchase"
-                  formId="home-solutions-sales"
-                />
+        <Stagger as="ol" gap={0.07} aria-label={`${content.buyLabel} compared with ${rentLabel}`}>
+          {content.factors.map((f, i) => (
+            <StaggerItem
+              as="li"
+              key={f.factor}
+              className={`rentcmp-row lg:grid lg:grid-cols-12${i === last ? " rentcmp-row-last" : ""}`}
+            >
+              <VStack gap={2} paddingBlock={6} className="rentcmp-cell lg:col-span-4 lg:pe-6">
+                <Text type="label" weight="semibold" hasTabularNumbers className="rentcmp-num">
+                  {pad(i + 1)}
+                </Text>
+                <Heading level={3} type="display-3" textWrap="balance">
+                  {f.factor}
+                </Heading>
+              </VStack>
+
+              <HStack
+                gap={3}
+                vAlign="start"
+                paddingBlockEnd={5}
+                className="rentcmp-cell rentcmp-buy lg:col-span-4 lg:px-6 lg:py-8"
+              >
+                <Minus aria-hidden="true" className="rentcmp-icon rentcmp-icon-buy" />
+                <VStack gap={1}>
+                  <Text type="supporting" weight="medium" className="lg:hidden">
+                    {content.buyLabel}
+                  </Text>
+                  <Text as="p" color="secondary" textWrap="pretty">
+                    {f.buy}
+                  </Text>
+                </VStack>
               </HStack>
-            </VStack>
-          </Card>
-        </Reveal>
+
+              <HStack
+                gap={3}
+                vAlign="start"
+                padding={6}
+                className="rentcmp-cell rentcmp-rent lg:col-span-4"
+              >
+                <Check aria-hidden="true" className="rentcmp-icon rentcmp-icon-rent" />
+                <VStack gap={1.5}>
+                  <Text type="supporting" color="accent" weight="semibold" className="lg:hidden">
+                    {rentLabel}
+                  </Text>
+                  <Text as="p" type="large" weight="medium" textWrap="pretty">
+                    {f.rent}
+                  </Text>
+                  <Text as="p" type="supporting" textWrap="pretty">
+                    {f.detail}
+                  </Text>
+                </VStack>
+              </HStack>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </VStack>
+
+      <Reveal>
+        <VStack gap={5} className="lg:flex-row lg:items-center lg:justify-between">
+          <HStack gap={3} wrap="wrap">
+            <Button
+              label={content.primaryCta.label}
+              href={content.primaryCta.href}
+              variant="primary"
+              size="lg"
+            />
+            <QuoteAction
+              label={content.quoteCta}
+              variant="secondary"
+              size="lg"
+              requirement="rental"
+              formId="home-why-rent"
+            />
+          </HStack>
+          <HStack gap={2} wrap="wrap" vAlign="center">
+            <Text color="secondary">{content.salesNote.text}</Text>
+            <ArrowLink href={content.salesNote.href}>{content.salesNote.label}</ArrowLink>
+          </HStack>
+        </VStack>
+      </Reveal>
     </Band>
   );
 }
