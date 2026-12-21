@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { homeBulkCta } from "@/config/home";
 import { HeroSection } from "@/components/home/sections/HeroSection";
 import { RentInsteadSection } from "@/components/home/sections/RentInsteadSection";
 import { SolutionsSection } from "@/components/home/sections/SolutionsSection";
+import { CategoriesSection } from "@/components/home/sections/CategoriesSection";
 import { WhySection } from "@/components/home/sections/WhySection";
 import { ImpactSection } from "@/components/home/sections/ImpactSection";
 import { RentBuySection } from "@/components/home/sections/RentBuySection";
@@ -32,14 +34,21 @@ export default function HomePage() {
   return (
     <>
         <HeroSection />
+        <WhySection />
+        <CategoriesSection />
         <RentInsteadSection />
         <SolutionsSection />
-        <WhySection />
         <ImpactSection />
         <RentBuySection />
         <ComparisonSection />
         <StepsSection />
-        <FinalCtaSection />
+        <FinalCtaSection
+          title={homeBulkCta.title}
+          description={homeBulkCta.description}
+          cta={homeBulkCta.cta}
+          formId="home-bulk"
+          requirement="rental"
+        />
       </>
   );
 }

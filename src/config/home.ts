@@ -5,43 +5,88 @@
  */
 
 /**
- * Homepage hero. Each slide shares the same laptop visual; only the copy and
- * the secondary action change. Keep claims to what the business offers.
+ * Homepage hero: a B2B bulk-rental pitch. Enquiry only, with no cart or
+ * checkout. The starting price and minimum order are business terms: change
+ * them here and the hero updates. Final pricing is always set in the quotation.
  */
-export type HeroSlide = {
-  id: string;
-  title: string;
-  description: string;
-  requirement: "rental" | "purchase" | "both";
-  secondary: { label: string; href: string };
+export const homeHero = {
+  eyebrow: "B2B laptop rentals for companies and institutions",
+  title: "Power Your Business with Laptops on Rent",
+  price: {
+    label: "Laptop Rentals Starting at",
+    amount: "₹799/-",
+    note: "Final pricing depends on model, quantity and rental tenure.",
+  },
+  description:
+    "Looking for laptops for your office, employees or business operations? Supply India provides affordable and flexible laptop rental solutions for businesses and institutions across India.",
+  cta: "Get a Bulk Rental Quote",
+  minimumOrder: { quantity: 5, label: "Minimum order: 5 laptops." },
+  audiences: ["Corporates & MNCs", "Startups", "IT companies", "Colleges & universities"],
+  image: {
+    src: "/images/home/b2b/hero-workspace.webp",
+    alt: "A row of business laptops set up on a meeting table in a modern office",
+    width: 1536,
+    height: 1024,
+  },
 };
 
-export const homeHero = {
-  primaryCta: "Get a Free Quote",
-  laptop: {
-    src: "/images/home/hero-laptop.png",
-    alt: "An open business laptop",
-    width: 631,
-    height: 459,
-  },
-  slides: [
+/**
+ * "Business Laptops Available on Rent" (CategoriesSection). Series names are
+ * trademarks of their makers. Pictures are illustrative and unbranded; exact
+ * models, configurations and availability are confirmed in the quotation.
+ */
+export const homeCategories = {
+  eyebrow: "Laptop rental categories",
+  title: "Business Laptops Available on Rent",
+  description: "Popular business series, rented in bulk for offices, labs and classrooms.",
+  cta: "Enquire for Bulk Rental",
+  note: "Images are illustrative. Series names are trademarks of their respective owners. Models, configurations and availability are confirmed in your quotation.",
+  items: [
     {
-      id: "rent",
-      title: "Power Your Business with Smart Laptop Rentals.",
-      description:
-        "Rent Apple, Dell, Lenovo, HP and ASUS laptops for your team, with flexible terms and one team from quotation to delivery.",
-      requirement: "rental",
-      secondary: { label: "Explore Laptop Rentals", href: "/laptop-rental" },
+      id: "dell-latitude",
+      title: "Dell Latitude Series",
+      description: "Dependable business laptops for everyday office work and large employee rollouts.",
+      image: "/images/home/b2b/latitude.webp",
     },
     {
-      id: "bulk",
-      title: "Bulk Laptops for Every Team, Project and Launch.",
-      description:
-        "Plan a rollout for a handful of new joiners or a whole floor, with delivery timed to your start date.",
-      requirement: "rental",
-      secondary: { label: "Explore Laptops", href: "/laptops" },
+      id: "hp-probook",
+      title: "HP ProBook Series",
+      description: "Practical all-rounders for operations, finance and back-office teams.",
+      image: "/images/home/b2b/probook.webp",
     },
-  ] satisfies HeroSlide[],
+    {
+      id: "lenovo-thinkpad",
+      title: "Lenovo ThinkPad Series",
+      description: "Sturdy workhorses with comfortable keyboards for IT, consulting and field teams.",
+      image: "/images/home/b2b/thinkpad.webp",
+    },
+    {
+      id: "acer-aspire",
+      title: "Acer Aspire Series",
+      description: "Budget-friendly laptops for training batches, classrooms and short projects.",
+      image: "/images/home/b2b/aspire.webp",
+    },
+    {
+      id: "asus-vivobook",
+      title: "ASUS VivoBook Series",
+      description: "Slim, light laptops for mobile staff, sales teams and campus use.",
+      image: "/images/home/b2b/vivobook.webp",
+    },
+    {
+      id: "hp-victus",
+      title: "HP Victus Series",
+      description: "Higher-performance laptops for design, development and data-heavy work.",
+      image: "/images/home/b2b/victus.webp",
+    },
+  ],
+} as const;
+
+/** Closing bulk-enquiry band on the homepage. */
+export const homeBulkCta = {
+  title: "Need 5, 50 or 500+ Laptops for Your Business?",
+  description:
+    "Share your laptop requirements with us and get a rental solution tailored to your business needs.",
+  cta: "Request a Bulk Rental Quote",
 };
 
 /**
@@ -173,30 +218,34 @@ export const homeRentAdvantage = {
   quoteCta: "Get a rental quote",
 };
 
+/** Four benefit cards under the hero (WhySection). `icon` is a key in WhySection. */
 export const homeWhy = {
-  eyebrow: "Why Supply India",
-  title: "Your Technology Partner. Beyond Just Laptops.",
-  description:
-    "We work with you on the whole requirement — how many devices, for whom, for how long, and which configurations fit each role.",
+  eyebrow: "Why choose us",
+  title: "Why Choose Supply India",
+  description: "A rental partner built for bulk business requirements.",
   points: [
     {
-      title: "Flexible rental solutions",
-      description: "Short-term, long-term and project-based tenures shaped around the way your business actually runs.",
+      icon: "investment",
+      title: "Lower Upfront Investment",
+      description: "Rent instead of buying and keep your capital free for the business.",
     },
     {
-      title: "Scalable to your requirements",
-      description: "Start with a few laptops or plan a full rollout, then add or return devices as your team changes.",
+      icon: "bulk",
+      title: "Flexible Bulk Rentals",
+      description: "From 5 laptops to 500+, for the tenure your project or team needs.",
     },
     {
-      title: "Simplified procurement",
-      description: "One conversation and one quotation instead of chasing multiple vendors for every order.",
+      icon: "delivery",
+      title: "Pan-India Delivery",
+      description: "Delivery coordinated to your offices, branches and campuses across India.",
     },
     {
-      title: "Dedicated business support",
-      description: "A single point of contact who knows your account, your devices and your timelines.",
+      icon: "support",
+      title: "Dedicated Technical Support",
+      description: "A support team your IT staff can reach throughout the rental.",
     },
   ],
-};
+} as const;
 
 export const homeImpact = {
   eyebrow: "Business impact",
