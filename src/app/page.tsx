@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { HeroCarousel } from "@/components/home/sections/HeroCarousel";
+import { HeroSplit } from "@/components/home/sections/HeroSplit";
 import { WhyRentSection } from "@/components/home/sections/WhyRentSection";
-import { BrandsSection } from "@/components/home/sections/BrandsSection";
+import { LaptopOptionsSection } from "@/components/home/sections/LaptopOptionsSection";
 import { AudiencesSection } from "@/components/home/sections/AudiencesSection";
 import { CoverageSection } from "@/components/home/sections/CoverageSection";
 import { HowItWorksSection } from "@/components/home/sections/HowItWorksSection";
 import { QuoteCtaSection } from "@/components/home/sections/QuoteCtaSection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Laptop Rental for Businesses in India | Supply India",
+  title: "Corporate Laptop Rental in India from ₹799/month | RentFoxxy",
   absoluteTitle: true,
   description:
-    "Rent MacBook, HP, Dell and Lenovo laptops for your business from ₹799/month. Flexible plans, doorstep delivery across India and ongoing support. Get a free quote.",
+    "Corporate laptop rental for offices, MNCs, startups and institutions across India. Dell, HP, Lenovo, Acer and ASUS laptops starting at ₹799/month. Get a bulk rental quote.",
   path: "/",
   keywords: [
     "laptop rental in India",
@@ -20,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
     "laptop rental for businesses",
     "corporate laptop rental",
     "bulk laptop rental",
-    "MacBook on rent",
+    "laptop rental for offices",
     "business laptop rental",
   ],
 });
@@ -28,12 +28,12 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
-      <HeroCarousel />
+      <HeroSplit />
       <WhyRentSection />
-      <BrandsSection />
+      <LaptopOptionsSection />
       <AudiencesSection />
-      <CoverageSection />
       <HowItWorksSection />
+      <CoverageSection />
       <QuoteCtaSection />
     </>
   );

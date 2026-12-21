@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────────────────────
- *  Supply India — central site configuration
+ *  RentFoxxy — central site configuration
  * ─────────────────────────────────────────────────────────────────────────────
  *  Every factual company detail lives here (or in the env vars it reads).
  *  Components never hard-code contact details, statistics, clients or claims.
@@ -41,23 +41,23 @@ export type PostalAddress = {
 };
 
 export const siteConfig = {
-  name: "Supply India",
+  name: "RentFoxxy",
   legalName: env(process.env.NEXT_PUBLIC_LEGAL_NAME, "Supply India"),
   /** Canonical production origin, no trailing slash. */
   url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://rentfoxxy.com").replace(/\/$/, ""),
   locale: "en_IN",
   tagline: "Laptop Rentals for Businesses",
   description:
-    "Supply India provides flexible laptop rental solutions for businesses, startups, enterprises, IT companies and institutions across India. Get a customised quotation for corporate and bulk laptop rental.",
+    "RentFoxxy provides flexible laptop rental solutions for businesses, startups, enterprises, IT companies and institutions across India. Get a customised quotation for corporate and bulk laptop rental.",
 
-  /** Brand assets. Replace /public/brand/logo.svg with the official Supply India logo. */
+  /** Brand assets: the official RentFoxxy logo (from rentfoxxy.com). */
   logo: {
-    src: "/brand/logo.svg",
-    /** Light version used on dark backgrounds (hero, footer). */
-    srcOnDark: "/brand/logo-on-dark.svg",
-    width: 196,
-    height: 40,
-    alt: "Supply India logo",
+    src: "/brand/rentfoxxy-logo.png",
+    /** Light version for dark backgrounds. No light variant yet: same file. */
+    srcOnDark: "/brand/rentfoxxy-logo.png",
+    width: 544,
+    height: 134,
+    alt: "RentFoxxy logo",
   },
 
   contact: {
@@ -67,7 +67,7 @@ export const siteConfig = {
     email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
     /** WhatsApp number in international format, digits only, e.g. "919876543210". */
     whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
-    whatsappMessage: "Hi Supply India, I'd like a quotation for laptops for my business.",
+    whatsappMessage: "Hi RentFoxxy, I'd like a quotation for laptops for my business.",
     /** Business hours as free text, e.g. "Mon–Sat, 10:00 AM – 7:00 PM IST". */
     hours: env(process.env.NEXT_PUBLIC_BUSINESS_HOURS),
   },
@@ -89,7 +89,7 @@ export const siteConfig = {
     youtube: env(process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE),
   },
 
-  /** Areas served — keep to places Supply India actually serves. */
+  /** Areas served — keep to places RentFoxxy actually serves. */
   areaServed: "India",
 
   /**

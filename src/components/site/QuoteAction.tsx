@@ -15,6 +15,8 @@ export function QuoteAction({
   icon,
   isIconOnly,
   className,
+  endContent,
+  children,
   ...opts
 }: {
   label?: string;
@@ -25,6 +27,10 @@ export function QuoteAction({
   icon?: React.ReactNode;
   isIconOnly?: boolean;
   className?: string;
+  /** Trailing content after the visible text, e.g. an arrow icon. */
+  endContent?: React.ReactNode;
+  /** Visible text when it differs from `label` (the accessible name). */
+  children?: React.ReactNode;
 } & OpenInquiryOptions) {
   const { open } = useInquiry();
   return (
@@ -36,8 +42,11 @@ export function QuoteAction({
       icon={icon}
       isIconOnly={isIconOnly}
       className={className}
+      endContent={endContent}
       aria-haspopup="dialog"
       onClick={() => open(opts)}
-    />
+    >
+      {children}
+    </Button>
   );
 }

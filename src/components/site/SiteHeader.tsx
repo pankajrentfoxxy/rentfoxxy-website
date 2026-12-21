@@ -18,7 +18,7 @@ import { QuoteAction } from "./QuoteAction";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { transition } from "@/components/motion/tokens";
 
-function Brand({ isOnDark }: { isOnDark: boolean }) {
+function Brand() {
   return (
     <NextLink
       href="/"
@@ -26,7 +26,7 @@ function Brand({ isOnDark }: { isOnDark: boolean }) {
       className="inline-flex shrink-0 items-center"
     >
       <Image
-        src={isOnDark ? siteConfig.logo.srcOnDark : siteConfig.logo.src}
+        src={siteConfig.logo.src}
         alt={siteConfig.logo.alt}
         width={siteConfig.logo.width}
         height={siteConfig.logo.height}
@@ -44,24 +44,18 @@ export function SiteHeader() {
   const [hovered, setHovered] = useState<string | null>(null);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
-  // The homepage hero is a dark photo: over it, the header uses light text.
-  const isOverHero = pathname === "/" && !isScrolled && !isMenuOpen;
   const current = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
 
   return (
-    <header
-      className="site-header sticky top-0 z-50"
-      data-scrolled={isScrolled}
-      data-over-hero={isOverHero}
-    >
+    <header className="site-header sticky top-0 z-50" data-scrolled={isScrolled}>
       <a href="#main" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
       <VStack maxWidth={1240} width="100%" className="mx-auto">
         <TopNav
           label="Main"
-          heading={<Brand isOnDark={isOverHero} />}
+          heading={<Brand />}
           centerContent={
             <HStack
               gap={10}
@@ -113,7 +107,7 @@ export function SiteHeader() {
                 variant="ghost"
                 size="sm"
                 icon={<Menu aria-hidden />}
-                className="header-menu-btn lg:hidden"
+                className="lg:hidden"
                 onClick={() => setMenuOpen(true)}
               />
             </HStack>

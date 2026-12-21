@@ -1,29 +1,33 @@
 import {
-  Cpu,
+  CalendarRange,
+  CircleCheck,
+  ClipboardList,
+  Clock,
   FileText,
   Headset,
-  Laptop,
-  PiggyBank,
-  RefreshCw,
-  Target,
+  IndianRupee,
+  Settings2,
+  TrendingUp,
   Truck,
-  Users,
+  UserPlus,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/config/homepage";
 
 const icons: Record<IconName, LucideIcon> = {
-  "piggy-bank": PiggyBank,
-  refresh: RefreshCw,
-  wrench: Wrench,
-  users: Users,
-  cpu: Cpu,
-  target: Target,
-  laptop: Laptop,
-  "file-text": FileText,
-  truck: Truck,
+  rupee: IndianRupee,
+  "user-plus": UserPlus,
+  settings: Settings2,
+  calendar: CalendarRange,
   headset: Headset,
+  truck: Truck,
+  clipboard: ClipboardList,
+  "file-text": FileText,
+  check: CircleCheck,
+  clock: Clock,
+  wrench: Wrench,
+  "trending-up": TrendingUp,
 };
 
 export function HomeIcon({ name, className }: { name: IconName; className?: string }) {

@@ -24,7 +24,6 @@ export function WhyRentSection() {
           id="why-rent-title"
           eyebrow={content.eyebrow}
           title={content.title}
-          description={content.description}
         />
         <Grid role="list" columns={{ minWidth: 300, max: 3 }} columnGap={6} rowGap={6}>
           {content.cards.map((card, i) => (

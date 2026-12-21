@@ -33,7 +33,7 @@ The site **never invents company facts**. Anything not configured is simply not 
 | What | Where | Effect while empty |
 | --- | --- | --- |
 | **Official logo** | Replace `public/brand/logo.svg` and `public/brand/logo-on-dark.svg`. Update `logo.width/height` in `src/config/site.ts` if the aspect ratio changes. Replace `src/app/icon.svg` with the favicon. | A placeholder fox logo is shown |
-| **Brand colours** | `src/themes/rentfoxxy/rentfoxxyTheme.ts` (the Astryx theme). Rebuild with `npx astryx theme build src/themes/rentfoxxy/rentfoxxyTheme.ts`. This is the only place colours are defined. | Placeholder fox-orange accent on Apple-style neutrals |
+| **Brand colours** | `src/themes/rentfoxxy/rentfoxxyTheme.ts` (the Astryx theme). Rebuild with `npx astryx theme build src/themes/rentfoxxy/rentfoxxyTheme.ts`. | Pink accent on light neutrals |
 | Phone, email, WhatsApp, hours | `.env` → `NEXT_PUBLIC_CONTACT_*`, `NEXT_PUBLIC_WHATSAPP_NUMBER` | Hidden, including the floating WhatsApp button |
 | Office address | `address` in `src/config/site.ts` | No address card and no `LocalBusiness` schema |
 | Google Maps | `NEXT_PUBLIC_MAP_EMBED_URL` | No map on /contact-us |
@@ -97,8 +97,9 @@ src/
 
 ### Homepage
 
-The homepage (`src/app/page.tsx`) is seven sections in `src/components/home/sections/`: `HeroCarousel`, `WhyRentSection`, `BrandsSection`, `AudiencesSection`, `CoverageSection`, `HowItWorksSection` and `QuoteCtaSection`. All copy, images and the delivery-city list live in `src/config/homepage.ts`. `/locations` reuses the coverage map.
+The homepage (`src/app/page.tsx`) is seven sections in `src/components/home/sections/`: `HeroSplit` (headline, starting price and the animated Buy vs Rent panel), `WhyRentSection`, `LaptopOptionsSection`, `AudiencesSection`, `HowItWorksSection`, `CoverageSection` and `QuoteCtaSection`. All copy, figures, images and the delivery-city list live in `src/config/homepage.ts`. `/locations` reuses the coverage map. Every enquiry button opens the shared quote form; "View Options" notes the laptop series in the lead's `interest` (e.g. `series:dell-latitude`).
 
+- **Brand**: the RentFoxxy logo is `public/brand/rentfoxxy-logo.png` (from rentfoxxy.com). Pink is the theme accent (`--color-accent` in the theme); homepage-only shades are the `--color-pink*` variables at the top of `globals.css`.
 - **Photos** are in `public/images/home/photos/` (free Unsplash License photos). Replace any file with your own photography under the same name.
 - **Delivery cities**: edit `homeCoverage.cities`. Each city takes a latitude and longitude, and pins are placed on the map automatically. Keep the list to cities you actually serve.
 - **India map**: `public/images/home/india-map.svg`, adapted from [svg-maps](https://github.com/VictorCazanave/svg-maps) by Victor Cazanave (CC BY 4.0).

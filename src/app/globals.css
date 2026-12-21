@@ -15,13 +15,15 @@
   --color-brand-orange: #e0571a;
   --color-brand-orange-hover: #c94c15;
   --color-blob-grey: #e6e6ec;
-  /* Homepage dark bands (hero, laptop brands). */
-  --color-ink: #0c0e13;
-  --color-ink-raised: #161922;
-  --color-ink-line: rgb(255 255 255 / 0.1);
-  --color-on-ink: #f5f5f7;
-  --color-on-ink-muted: rgb(245 245 247 / 0.72);
-  --color-brand-peach: #ffe7da;
+  /* RentFoxxy brand (logo teal + orange) and the pink accent used on the
+     homepage. --color-accent in the theme carries the same pink. */
+  --color-pink: #d4146e;
+  --color-pink-hover: #b30f5c;
+  --color-pink-bright: #ff3d8b;
+  --color-pink-soft: #fdeef5;
+  --color-brand-teal: #0cb3c8;
+  --color-brand-amber: #fe9c00;
+  --color-ink: #14161c;
 }
 
 /*
@@ -428,141 +430,221 @@
 
   /* ───────────────── Homepage (src/components/home/sections) ───────────────── */
 
-  /* Shared brand buttons. */
-  .btn-brand { background-color: var(--color-brand-orange); color: #fff; box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--color-brand-orange) 70%, transparent); }
-  .btn-glass {
-    background-color: rgb(255 255 255 / 0.1);
+  /* Shared buttons. */
+  .btn-brand {
+    background-color: var(--color-pink);
     color: #fff;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
-    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--color-pink) 75%, transparent);
   }
-  .btn-light { background-color: #fff; color: var(--color-brand-orange-hover); }
-  @media (hover: hover) {
-    .btn-brand:hover { background-color: var(--color-brand-orange-hover); }
-    .btn-glass:hover { background-color: rgb(255 255 255 / 0.2); }
-    .btn-light:hover { background-color: var(--color-brand-peach); }
+  .btn-glass {
+    background-color: rgb(255 255 255 / 0.14);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
   }
-
-  /* Header over the dark hero: light links, logo and menu button. */
-  .site-header[data-over-hero="true"] .main-nav-link { color: rgb(255 255 255 / 0.82); }
-  .site-header[data-over-hero="true"] .nav-indicator { background-color: #fff; }
-  .site-header[data-over-hero="true"] .header-menu-btn { color: #fff; }
+  .btn-light { background-color: #fff; color: var(--color-pink-hover); }
   @media (hover: hover) {
-    .site-header[data-over-hero="true"] .main-nav-link:hover { color: #fff; }
+    .btn-brand:hover { background-color: var(--color-pink-hover); }
+    .btn-glass:hover { background-color: rgb(255 255 255 / 0.24); }
+    .btn-light:hover { background-color: var(--color-pink-soft); }
   }
   .site-header[data-scrolled="true"] { box-shadow: 0 1px 0 var(--color-border); }
+
+  /* Bands that paint their own background: clear the Section's inner fill. */
+  :is(.hs, .opts, .how, .coverage) > .astryx-section { background: transparent; }
 
   /* Section heading (SectionHead.tsx). */
   .sh-eyebrow {
     display: inline-flex;
     padding: 0.375rem 0.875rem;
     border-radius: var(--radius-full);
-    background-color: var(--color-accent-muted);
+    background-color: var(--color-pink-soft);
     color: var(--color-text-accent);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     font-size: 0.75rem;
   }
   .sh-lead { color: var(--color-text-secondary); }
-  .sh-dark .sh-eyebrow { background-color: rgb(255 255 255 / 0.08); color: #ffb08a; }
-  .sh-dark .sh-title { color: var(--color-on-ink); }
-  .sh-dark .sh-lead { color: var(--color-on-ink-muted); }
 
-  /* Bands that paint their own background: clear the Section's inner fill. */
-  :is(.hx, .brands, .how, .coverage) > .astryx-section { background: transparent; }
-  .hx > .astryx-section { padding-block: 0; }
-
-  /* 1 · Hero carousel (HeroCarousel.tsx). Runs up under the 6rem header. */
-  .hx {
+  /* 1 · Split hero with Buy vs Rent panel (HeroSplit.tsx). Runs up under
+     the transparent 6rem header and fills the first desktop screen. */
+  .hs {
     position: relative;
-    isolation: isolate;
     overflow: hidden;
     margin-top: -6rem;
-    background-color: var(--color-ink);
-    color: #fff;
-  }
-  .hx-slide, .hx-slide-media, .hx-shade { position: absolute; inset: 0; z-index: -1; }
-  .hx-shade {
     background:
-      linear-gradient(90deg, rgb(8 9 13 / 0.92) 0%, rgb(8 9 13 / 0.7) 42%, rgb(8 9 13 / 0.2) 100%),
-      linear-gradient(0deg, rgb(8 9 13 / 0.75) 0%, transparent 35%),
-      linear-gradient(180deg, rgb(8 9 13 / 0.6) 0%, transparent 25%);
+      radial-gradient(42rem 32rem at 88% 18%, color-mix(in srgb, var(--color-pink) 13%, transparent), transparent 70%),
+      radial-gradient(36rem 28rem at 0% 100%, color-mix(in srgb, var(--color-brand-teal) 11%, transparent), transparent 70%),
+      linear-gradient(180deg, #fff 0%, #fbf8fa 100%);
   }
-  @media (max-width: 63.99rem) {
-    .hx-shade { background: linear-gradient(0deg, rgb(8 9 13 / 0.92) 0%, rgb(8 9 13 / 0.72) 55%, rgb(8 9 13 / 0.55) 100%); }
+  .hs > .astryx-section { padding-block: 7.5rem 3rem; }
+  @media (min-width: 64rem) {
+    .hs-grid { min-height: calc(100svh - 10.5rem); max-height: 52rem; }
   }
-  .hx-inner {
-    position: relative;
-    min-height: min(100svh, 58rem);
-    padding-top: 9rem;
-    padding-bottom: 6.5rem;
-  }
-  .hx-chip {
-    padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+  .hs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
     border-radius: var(--radius-full);
-    background-color: rgb(255 255 255 / 0.1);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
-    backdrop-filter: blur(8px);
-    font-size: 0.875rem;
-    color: rgb(255 255 255 / 0.9);
+    background-color: #fff;
+    box-shadow: 0 0 0 1px var(--color-border), 0 6px 18px -10px rgb(20 22 28 / 0.25);
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
   }
-  .hx-chip::before {
+  .hs-eyebrow::before {
     content: "";
     width: 0.5rem; height: 0.5rem;
     border-radius: var(--radius-full);
-    background-color: var(--color-brand-orange);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand-orange) 30%, transparent);
+    background-color: var(--color-brand-teal);
   }
-  .hx-title {
-    font-size: clamp(2.5rem, 5.6vw, 4.75rem);
-    line-height: 1.04;
+  .hs-title {
+    font-size: clamp(2.375rem, 4.4vw, 3.75rem);
+    line-height: 1.06;
     letter-spacing: -0.035em;
     font-weight: 650;
-    color: #fff;
+    color: var(--color-text-primary);
   }
-  .hx-lead { color: rgb(255 255 255 / 0.78); max-width: 36rem; }
-  .hx-price-wrap { position: absolute; right: 0; top: 50%; translate: 0 -50%; }
-  .hx-price {
-    width: 11rem; height: 11rem;
-    border-radius: var(--radius-full);
-    background: radial-gradient(circle at 30% 25%, #ff8a4c, var(--color-brand-orange) 60%, #b8400c);
-    box-shadow: 0 30px 60px -20px rgb(224 87 26 / 0.65), inset 0 0 0 6px rgb(255 255 255 / 0.14);
-    color: #fff;
-    rotate: -8deg;
+  .hs-price-lead { color: var(--color-text-secondary); font-size: 1.0625rem; }
+  .hs-price-amount {
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--color-pink);
   }
-  .hx-price-lead, .hx-price-unit { color: rgb(255 255 255 / 0.88); font-size: 0.875rem; }
-  .hx-price-amount { font-size: 2.75rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
-  @media (max-width: 63.99rem) {
-    .hx-price-wrap { position: static; translate: none; margin-top: 2.5rem; align-self: flex-start; }
-    .hx-price {
-      width: auto; height: auto; flex-direction: row; gap: 0.5rem; align-items: baseline;
-      padding: 0.75rem 1.25rem; border-radius: var(--radius-full); rotate: 0deg;
-    }
-    .hx-price-amount { font-size: 1.75rem; }
-  }
-  .hx-controls { position: absolute; left: 0; bottom: 2rem; }
-  .hx-arrow { color: #fff; }
-  .hx-dot {
-    position: relative;
-    width: 1.75rem; height: 0.25rem;
-    border-radius: var(--radius-full);
-    background-color: rgb(255 255 255 / 0.3);
-    overflow: hidden;
-    cursor: pointer;
-    transition: width var(--duration-medium) var(--ease-move), background-color var(--duration-medium) var(--ease-standard);
-  }
-  .hx-dot::after { content: ""; position: absolute; inset: -0.75rem 0; }
-  .hx-dot[data-active="true"] { width: 3rem; background-color: rgb(255 255 255 / 0.45); }
-  .hx-dot[data-active="true"]::before {
+  .hs-price-unit { color: var(--color-text-secondary); font-size: 0.9375rem; }
+  .hs-min { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .hs-min::before {
     content: "";
-    position: absolute; inset: 0;
-    background-color: #fff;
-    transform-origin: left;
-    animation: hx-progress 6s linear forwards;
+    width: 0.375rem; height: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-pink);
   }
-  .hx-dot[data-active="true"][data-playing="false"]::before { animation: none; }
-  .hx-dot:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-  @keyframes hx-progress { from { scale: 0 1; } to { scale: 1 1; } }
+
+  .cmp {
+    position: relative;
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+    border-radius: calc(var(--radius-container) * 1.6);
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.75));
+    box-shadow: 0 0 0 1px var(--color-border), 0 40px 80px -40px rgb(212 20 110 / 0.35);
+    backdrop-filter: blur(10px);
+  }
+  .cmp-cards { position: relative; }
+  .cmp-card {
+    position: relative;
+    height: 100%;
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-container);
+  }
+  .cmp-buy { background-color: var(--color-background-muted); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .cmp-rent {
+    background: linear-gradient(150deg, #fff 0%, var(--color-pink-soft) 100%);
+    box-shadow: inset 0 0 0 2px var(--color-pink), 0 24px 48px -24px rgb(212 20 110 / 0.55);
+  }
+  .cmp-label { letter-spacing: 0.14em; color: var(--color-text-secondary); font-size: 0.8125rem; }
+  .cmp-label-rent { color: var(--color-pink); }
+  .cmp-amount {
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--color-text-secondary);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: color-mix(in srgb, var(--color-text-secondary) 45%, transparent);
+  }
+  .cmp-amount-rent {
+    color: var(--color-pink);
+    text-decoration: none;
+    animation: cmp-glow 2.4s var(--ease-standard) 1s 2 both;
+    text-shadow: 0 0 18px rgb(255 61 139 / 0.45);
+  }
+  @keyframes cmp-glow {
+    0% { text-shadow: 0 0 0 rgb(255 61 139 / 0); }
+    50% { text-shadow: 0 0 28px rgb(255 61 139 / 0.85), 0 0 8px rgb(255 61 139 / 0.6); }
+    100% { text-shadow: 0 0 18px rgb(255 61 139 / 0.45); }
+  }
+  .cmp-rent-detail { color: var(--color-text-primary); }
+  .cmp-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-full);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .cmp-tag-buy { background-color: #fff; color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .cmp-tag-rent {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-pink);
+    color: #fff;
+    letter-spacing: 0.1em;
+  }
+  .cmp-tag-rent::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+    translate: -120% 0;
+    animation: cmp-shine 1.6s var(--ease-standard) 1.6s 2;
+  }
+  @keyframes cmp-shine { to { translate: 120% 0; } }
+  .cmp-growth {
+    position: absolute;
+    top: -1.25rem;
+    right: -0.75rem;
+    display: grid;
+    place-items: center;
+    width: 3.25rem; height: 3.25rem;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-pink-bright), var(--color-pink));
+    color: #fff;
+    box-shadow: 0 14px 30px -12px rgb(212 20 110 / 0.8), 0 0 0 4px #fff;
+  }
+  .cmp-growth-svg { width: 1.625rem; height: 1.625rem; }
+  .cmp-vs {
+    position: absolute;
+    left: 50%; top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem; height: 2.25rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 0 0 4px #fff;
+  }
+  .cmp-tagline {
+    margin: 0;
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+  }
+  .cmp-ind {
+    height: 100%;
+    padding: 0.875rem;
+    border-radius: var(--radius-element);
+    background-color: #fff;
+    box-shadow: inset 0 0 0 1px var(--color-border);
+    transition: translate var(--duration-medium) var(--ease-move), box-shadow var(--duration-medium) var(--ease-standard);
+  }
+  .cmp-ind-icon { width: 1.25rem; height: 1.25rem; color: var(--color-pink); margin-bottom: 0.25rem; }
+  .cmp-ind-value { font-size: 1.0625rem; line-height: 1.2; color: var(--color-text-primary); }
+  .cmp-ind-label { font-size: 0.75rem; line-height: 1.3; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  @media (hover: hover) {
+    .cmp-ind:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px var(--color-pink), 0 12px 24px -16px rgb(212 20 110 / 0.5); }
+  }
+  @media (max-width: 30rem) {
+    .cmp-card { padding: 1.25rem 0.875rem; }
+    .cmp-growth { width: 2.75rem; height: 2.75rem; right: -0.5rem; }
+  }
 
   /* 2 · Why rent cards (WhyRentSection.tsx). */
   .why-card {
@@ -572,7 +654,7 @@
     background-color: var(--color-background-surface);
     transition: translate var(--duration-medium) var(--ease-move), box-shadow var(--duration-medium) var(--ease-standard);
   }
-  .why-media { position: relative; aspect-ratio: 16 / 10; background-color: var(--color-background-muted); }
+  .why-media { position: relative; aspect-ratio: 16 / 9; background-color: var(--color-background-muted); }
   .why-body { position: relative; padding-top: 2.25rem; }
   .why-icon {
     position: absolute;
@@ -580,121 +662,171 @@
     left: 1.5rem;
     width: 3.5rem; height: 3.5rem;
     border-radius: var(--radius-element);
-    background-color: var(--color-brand-orange);
+    background: linear-gradient(135deg, var(--color-pink-bright), var(--color-pink));
     color: #fff;
-    box-shadow: 0 12px 24px -10px rgb(224 87 26 / 0.7), 0 0 0 4px var(--color-background-surface);
+    box-shadow: 0 12px 24px -10px rgb(212 20 110 / 0.7), 0 0 0 4px var(--color-background-surface);
     transition: rotate var(--duration-medium) var(--ease-move);
   }
   .why-icon-svg { width: 1.5rem; height: 1.5rem; }
   .why-title { font-size: 1.25rem; line-height: 1.3; }
   .why-card .media-zoom img { transition: scale var(--duration-slow) var(--ease-move); }
   @media (hover: hover) {
-    .why-card:hover { translate: 0 -6px; box-shadow: 0 28px 50px -32px rgb(12 14 19 / 0.45); }
+    .why-card:hover { translate: 0 -6px; box-shadow: 0 28px 50px -32px rgb(20 22 28 / 0.4); }
     .why-card:hover .media-zoom img { scale: 1.06; }
     .why-card:hover .why-icon { rotate: -8deg; }
   }
 
-  /* 3 · Laptop brands, dark band (BrandsSection.tsx). */
-  .brands {
+  /* 3 · Laptop rental options (LaptopOptionsSection.tsx). */
+  .opts {
     background:
-      radial-gradient(60rem 30rem at 85% 0%, rgb(224 87 26 / 0.18), transparent 60%),
-      radial-gradient(50rem 30rem at 0% 100%, rgb(90 110 255 / 0.1), transparent 60%),
-      var(--color-ink);
-    color: var(--color-on-ink);
+      radial-gradient(40rem 26rem at 100% 0%, color-mix(in srgb, var(--color-pink) 8%, transparent), transparent 70%),
+      radial-gradient(40rem 26rem at 0% 100%, color-mix(in srgb, var(--color-brand-teal) 8%, transparent), transparent 70%),
+      var(--color-background-muted);
   }
-  .brand-card {
+  .opt-card {
     overflow: hidden;
     border-radius: var(--radius-container);
-    background-color: var(--color-ink-raised);
-    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+    background-color: var(--color-background-surface);
+    box-shadow: 0 0 0 1px var(--color-border), 0 20px 40px -32px rgb(20 22 28 / 0.4);
     transition: translate var(--duration-medium) var(--ease-move), box-shadow var(--duration-medium) var(--ease-standard);
   }
-  .brand-media { position: relative; aspect-ratio: 4 / 3; }
-  .brand-media::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(0deg, var(--color-ink-raised) 0%, transparent 40%);
-  }
-  .brand-name { color: var(--color-on-ink); font-size: 1.5rem; letter-spacing: -0.02em; }
-  .brand-models { color: #ffb08a; }
-  .brand-text { color: var(--color-on-ink-muted); }
-  .brand-btn {
-    background-color: rgb(255 255 255 / 0.06);
-    color: #fff;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
-    justify-content: space-between;
-  }
-  .brand-btn-arrow { width: 1rem; height: 1rem; transition: translate var(--duration-medium) var(--ease-move); }
+  .opt-media { position: relative; aspect-ratio: 4 / 3; background-color: var(--color-background-muted); }
+  .opt-brand { color: var(--color-pink); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; }
+  .opt-series { font-size: 1.5rem; letter-spacing: -0.02em; }
+  .opt-btn { justify-content: space-between; }
+  .opt-btn-arrow { width: 1rem; height: 1rem; transition: translate var(--duration-medium) var(--ease-move); }
   @media (hover: hover) {
-    .brand-card:hover {
+    .opt-card:hover {
       translate: 0 -6px;
-      box-shadow: inset 0 0 0 1px rgb(224 87 26 / 0.55), 0 30px 60px -30px rgb(224 87 26 / 0.45);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-pink) 45%, var(--color-border)), 0 30px 60px -30px rgb(212 20 110 / 0.4);
     }
-    .brand-card:hover .media-zoom img { scale: 1.06; }
-    .brand-card:hover .brand-btn { background-color: var(--color-brand-orange); box-shadow: none; }
-    .brand-card:hover .brand-btn-arrow { translate: 3px 0; }
+    .opt-card:hover .media-zoom img { scale: 1.06; }
+    .opt-card:hover .opt-btn { background-color: var(--color-pink); color: #fff; }
+    .opt-card:hover .opt-btn-arrow { translate: 3px 0; }
   }
 
-  /* 4 · Built for businesses, photo tiles (AudiencesSection.tsx). */
+  /* 4 · Who we serve, photo tiles (AudiencesSection.tsx). */
   .aud-card {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 22rem;
+    min-height: 20rem;
     overflow: hidden;
     border-radius: var(--radius-container);
     color: #fff;
     text-decoration: none;
     isolation: isolate;
   }
-  @media (min-width: 64rem) { .aud-card { min-height: 26rem; } }
+  @media (min-width: 64rem) { .aud-card { min-height: 25rem; } }
   .aud-card:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
   .aud-media { position: absolute; inset: 0; z-index: -2; }
   .aud-card::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(0deg, rgb(8 9 13 / 0.88) 0%, rgb(8 9 13 / 0.35) 45%, rgb(8 9 13 / 0.05) 100%);
-    transition: opacity var(--duration-medium) var(--ease-standard);
+    background: linear-gradient(0deg, rgb(20 22 28 / 0.85) 0%, rgb(20 22 28 / 0.25) 50%, transparent 100%);
+  }
+  .aud-card::after {
+    content: ""; position: absolute; left: 1.5rem; right: 1.5rem; bottom: 0; height: 4px;
+    border-radius: var(--radius-full) var(--radius-full) 0 0;
+    background-color: var(--color-pink);
+    scale: 0.2 1; transform-origin: left; opacity: 0;
+    transition: scale var(--duration-medium) var(--ease-move), opacity var(--duration-medium) var(--ease-standard);
   }
   .aud-title { color: #fff; font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.02em; }
-  .aud-text {
-    color: rgb(255 255 255 / 0.82);
-    transition: opacity var(--duration-medium) var(--ease-standard), translate var(--duration-medium) var(--ease-move);
-  }
   .aud-arrow {
     flex: none;
     width: 2.5rem; height: 2.5rem;
     border-radius: var(--radius-full);
-    background-color: rgb(255 255 255 / 0.15);
+    background-color: rgb(255 255 255 / 0.18);
     backdrop-filter: blur(6px);
     transition: background-color var(--duration-medium) var(--ease-standard), rotate var(--duration-medium) var(--ease-move);
   }
   .aud-arrow-svg { width: 1.125rem; height: 1.125rem; }
   @media (hover: hover) {
-    .aud-text { opacity: 0.85; }
-    .aud-card:hover .aud-text { opacity: 1; translate: 0 -2px; }
     .aud-card:hover .media-zoom img { scale: 1.07; }
-    .aud-card:hover .aud-arrow { background-color: var(--color-brand-orange); rotate: 45deg; }
+    .aud-card:hover .aud-arrow { background-color: var(--color-pink); rotate: 45deg; }
+    .aud-card:hover::after { scale: 1 1; opacity: 1; }
   }
 
-  /* 5 · PAN India map (CoverageSection.tsx). */
-  .coverage { background: radial-gradient(40rem 40rem at 80% 50%, var(--color-accent-muted), transparent 70%), var(--color-background-body); }
+  /* 5 · How it works (HowItWorksSection.tsx): a row on desktop, a vertical
+     timeline on phones and tablets. */
+  .how { background: linear-gradient(180deg, var(--color-pink-soft) 0%, #fff 100%); }
+  .how .sh-eyebrow { background-color: var(--color-background-surface); }
+  .how-track { position: relative; }
+  .how-line {
+    position: absolute;
+    top: 2.5rem; bottom: 2.5rem; left: 2.5rem;
+    width: 2px;
+    background-image: linear-gradient(180deg, var(--color-pink) 50%, transparent 50%);
+    background-size: 2px 12px;
+    transform-origin: top;
+  }
+  .how-step { position: relative; }
+  .how-icon {
+    position: relative;
+    flex: none;
+    width: 5rem; height: 5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-background-surface);
+    color: var(--color-pink);
+    box-shadow: 0 0 0 8px var(--color-pink-soft), 0 18px 36px -18px rgb(212 20 110 / 0.55);
+    transition: background-color var(--duration-medium) var(--ease-standard), color var(--duration-medium) var(--ease-standard), translate var(--duration-medium) var(--ease-move);
+  }
+  .how-icon-svg { width: 2rem; height: 2rem; }
+  .how-num {
+    position: absolute;
+    top: -0.25rem; right: -0.5rem;
+    min-width: 1.75rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-ink);
+    color: #fff;
+    font-size: 0.6875rem;
+    text-align: center;
+  }
+  .how-title { font-size: 1.25rem; }
+  @media (max-width: 63.99rem) {
+    .how-step {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      column-gap: 1.5rem;
+      align-items: center;
+    }
+    .how-step > .how-icon { grid-row: span 2; }
+    .how-step > :not(.how-icon) { text-align: start; justify-self: start; }
+  }
+  @media (min-width: 64rem) {
+    .how-line {
+      top: 2.5rem; bottom: auto; left: 12.5%; right: 12.5%;
+      width: auto; height: 2px;
+      background-image: linear-gradient(90deg, var(--color-pink) 50%, transparent 50%);
+      background-size: 12px 2px;
+      transform-origin: left;
+    }
+  }
+  @media (hover: hover) {
+    .how-step:hover .how-icon { background-color: var(--color-pink); color: #fff; translate: 0 -4px; }
+  }
+
+  /* 6 · PAN-India map (CoverageSection.tsx). */
+  .coverage { background: radial-gradient(40rem 40rem at 80% 50%, var(--color-pink-soft), transparent 70%), var(--color-background-body); }
   .map { position: relative; width: 100%; max-width: 34rem; margin-inline: auto; }
-  .map-img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgb(224 87 26 / 0.12)); }
+  .map-img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgb(212 20 110 / 0.12)); }
   .map-pins { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
   .map-pin {
     position: absolute;
     width: 0.625rem; height: 0.625rem;
     margin: -0.3125rem 0 0 -0.3125rem;
     border-radius: var(--radius-full);
-    background-color: var(--color-brand-orange);
-    box-shadow: 0 0 0 3px #fff, 0 4px 10px rgb(224 87 26 / 0.5);
+    background-color: var(--color-pink);
+    box-shadow: 0 0 0 3px #fff, 0 4px 10px rgb(212 20 110 / 0.5);
   }
   .map-pin[data-hub="true"] { width: 0.875rem; height: 0.875rem; margin: -0.4375rem 0 0 -0.4375rem; }
   .map-pin[data-hub="true"]::after {
     content: "";
     position: absolute; inset: -0.5rem;
     border-radius: var(--radius-full);
-    border: 2px solid var(--color-brand-orange);
+    border: 2px solid var(--color-pink);
     opacity: 0;
     animation: map-ripple 2.8s var(--ease-standard) 1s 3;
   }
@@ -725,52 +857,9 @@
     background-color: var(--color-background-surface);
     transition: border-color var(--duration-medium) var(--ease-standard), translate var(--duration-medium) var(--ease-move);
   }
-  .city-chip[data-hub="true"] { border-color: color-mix(in srgb, var(--color-brand-orange) 40%, var(--color-border)); }
-  .city-chip-icon { width: 0.875rem; height: 0.875rem; color: var(--color-brand-orange); }
-  @media (hover: hover) { .city-chip:hover { translate: 0 -2px; border-color: var(--color-brand-orange); } }
-
-  /* 6 · How it works (HowItWorksSection.tsx). */
-  .how { background-color: var(--color-accent-muted); }
-  .how .sh-eyebrow { background-color: var(--color-background-surface); }
-  .how-track { position: relative; }
-  .how-line { display: none; }
-  @media (min-width: 64rem) {
-    .how-line {
-      display: block;
-      position: absolute;
-      top: 2.5rem;
-      left: 12.5%; right: 12.5%;
-      height: 2px;
-      background-image: linear-gradient(90deg, var(--color-brand-orange) 50%, transparent 50%);
-      background-size: 12px 2px;
-    }
-  }
-  .how-step { position: relative; }
-  .how-icon {
-    position: relative;
-    width: 5rem; height: 5rem;
-    border-radius: var(--radius-full);
-    background-color: var(--color-background-surface);
-    color: var(--color-brand-orange);
-    box-shadow: 0 0 0 8px var(--color-accent-muted), 0 18px 36px -18px rgb(224 87 26 / 0.55);
-    transition: background-color var(--duration-medium) var(--ease-standard), color var(--duration-medium) var(--ease-standard), translate var(--duration-medium) var(--ease-move);
-  }
-  .how-icon-svg { width: 2rem; height: 2rem; }
-  .how-num {
-    position: absolute;
-    top: -0.25rem; right: -0.5rem;
-    min-width: 1.75rem;
-    padding: 0.125rem 0.375rem;
-    border-radius: var(--radius-full);
-    background-color: var(--color-ink);
-    color: #fff;
-    font-size: 0.6875rem;
-    text-align: center;
-  }
-  .how-title { font-size: 1.25rem; }
-  @media (hover: hover) {
-    .how-step:hover .how-icon { background-color: var(--color-brand-orange); color: #fff; translate: 0 -4px; }
-  }
+  .city-chip[data-hub="true"] { border-color: color-mix(in srgb, var(--color-pink) 40%, var(--color-border)); }
+  .city-chip-icon { width: 0.875rem; height: 0.875rem; color: var(--color-pink); }
+  @media (hover: hover) { .city-chip:hover { translate: 0 -2px; border-color: var(--color-pink); } }
 
   /* 7 · Final quote CTA (QuoteCtaSection.tsx). */
   .cta-panel {
@@ -778,20 +867,18 @@
     isolation: isolate;
     overflow: hidden;
     border-radius: calc(var(--radius-container) * 1.6);
-    background: linear-gradient(120deg, #c94c15 0%, var(--color-brand-orange) 45%, #f07a3a 100%);
+    background: linear-gradient(120deg, var(--color-pink-hover) 0%, var(--color-pink) 45%, var(--color-pink-bright) 100%);
     color: #fff;
     padding: clamp(2.5rem, 6vw, 5rem);
   }
-  .cta-media { position: absolute; inset: 0 0 0 40%; z-index: -2; }
+  .cta-media { position: absolute; inset: 0 0 0 42%; z-index: -2; }
   .cta-panel::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, #c94c15 0%, rgb(201 76 21 / 0.92) 40%, rgb(224 87 26 / 0.35) 100%);
+    background: linear-gradient(90deg, var(--color-pink-hover) 0%, rgb(179 15 92 / 0.92) 42%, rgb(212 20 110 / 0.3) 100%);
   }
   @media (max-width: 63.99rem) {
-    .cta-media { inset: 0; opacity: 0.35; }
+    .cta-media { inset: 0; opacity: 0.3; }
   }
-  .cta-eyebrow { color: rgb(255 255 255 / 0.85); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; }
   .cta-title { color: #fff; }
-  .cta-lead { color: rgb(255 255 255 / 0.88); }
+  .cta-lead { color: rgb(255 255 255 / 0.9); }
 }
-

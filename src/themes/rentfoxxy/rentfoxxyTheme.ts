@@ -2,11 +2,10 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
 /**
- * Supply India — a light, restrained theme built on Astryx Neutral.
+ * RentFoxxy — a light, restrained theme built on Astryx Neutral.
  *
- * Brand orange (#f9611a, from the current logo file) is deepened to #cc4a12
- * for filled actions so white labels keep 4.6:1 contrast; the raw brand
- * orange stays available as a decorative accent only.
+ * Pink is the primary accent. #d4146e keeps white labels on filled actions
+ * above 4.5:1 contrast; the logo's teal and orange are decorative only.
  */
 export const colorModes = ['light'] as const;
 
@@ -40,11 +39,11 @@ export const rentfoxxyTheme = defineTheme({
     },
   },
   tokens: {
-    '--color-accent': ['#cc4a12', '#cc4a12'],
+    '--color-accent': ['#d4146e', '#d4146e'],
     '--color-on-accent': ['#ffffff', '#ffffff'],
-    '--color-accent-muted': ['#fff1ea', '#fff1ea'],
-    '--color-text-accent': ['#b93809', '#b93809'],
-    '--color-icon-accent': ['#cc4a12', '#cc4a12'],
+    '--color-accent-muted': ['#fdeef5', '#fdeef5'],
+    '--color-text-accent': ['#b30f5c', '#b30f5c'],
+    '--color-icon-accent': ['#d4146e', '#d4146e'],
     '--color-text-primary': ['#1d1d1f', '#1d1d1f'],
     '--color-text-secondary': ['#6e6e73', '#6e6e73'],
     '--color-background-body': ['#ffffff', '#ffffff'],

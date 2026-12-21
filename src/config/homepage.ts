@@ -1,11 +1,12 @@
 /**
- * Copy and imagery for the homepage (src/app/page.tsx).
+ * Copy and imagery for the homepage (src/app/page.tsx) and /locations.
  *
  * Photos live in /public/images/home/photos. Swap any file for your own
  * photography with the same name, or change the path here.
  *
- * Statements stay general: the exact configuration, tenure, support and
- * delivery terms are whatever each quotation sets out.
+ * Service figures below (rental availability, support response, repair /
+ * replacement window) are the ones RentFoxxy supplied in the homepage brief.
+ * Change them here if your terms change; nothing else on the page restates them.
  */
 
 export type Photo = { src: string; alt: string };
@@ -15,173 +16,138 @@ const photo = (name: string, alt: string): Photo => ({
   alt,
 });
 
-export const homeHeroCarousel = {
-  title: "Rent Laptops. Power Your Business. Anywhere in India.",
+export type IconName =
+  | "rupee"
+  | "user-plus"
+  | "settings"
+  | "calendar"
+  | "headset"
+  | "truck"
+  | "clipboard"
+  | "file-text"
+  | "check"
+  | "clock"
+  | "wrench"
+  | "trending-up";
+
+/* ───────────── 1 · Hero ───────────── */
+
+export const homeHero = {
+  eyebrow: "Corporate laptop rental across India",
+  title: "Power Your Business with Smart Laptop Rentals",
+  price: { lead: "Starting at", amount: "₹799/-", unit: "per laptop, per month" },
   description:
-    "Business-ready MacBook, HP, Dell and Lenovo laptops on flexible monthly rental, delivered to your office or your team's doorstep.",
-  price: { lead: "Starting at", amount: "₹799", unit: "/month" },
-  primary: { label: "Explore Laptops", href: "/laptops" },
-  quoteCta: "Get a Rental Quote",
-  /** Background slides. Each caption names what the photo shows. */
-  slides: [
-    { id: "workspace", caption: "Premium laptops for every role", image: photo("hero-1", "") },
-    { id: "teams", caption: "Bulk rollouts for growing teams", image: photo("hero-2", "") },
-    { id: "anywhere", caption: "Delivered across India", image: photo("hero-3", "") },
-  ],
+    "Affordable laptop rental solutions for offices, MNCs, startups and educational institutions across India.",
+  cta: "Get a Bulk Rental Quote",
+  minimumOrder: "Minimum order: 5 laptops",
+  comparison: {
+    buy: { label: "BUY", amount: "₹50,000", detail: "One-time investment", tag: "Traditional Choice" },
+    rent: { label: "RENT", amount: "₹799", detail: "Starting monthly rental", tag: "SMARTER CHOICE" },
+    tagline: "Grow Your Business, Not Your Expenses.",
+  },
+  indicators: [
+    { icon: "clock", value: "24 Hours", label: "Rental Availability" },
+    { icon: "headset", value: "1 Hour", label: "Virtual Support" },
+    { icon: "wrench", value: "7 Days", label: "Purchase Repair/\u200BReplacement Window" },
+    { icon: "calendar", value: "Flexible", label: "Rental Tenure" },
+  ] satisfies { icon: IconName; value: string; label: string }[],
 };
 
-export type IconName =
-  | "piggy-bank"
-  | "refresh"
-  | "wrench"
-  | "users"
-  | "cpu"
-  | "target"
-  | "laptop"
-  | "file-text"
-  | "truck"
-  | "headset";
+/* ───────────── 2 · Why rent ───────────── */
 
 export const homeWhyRent = {
-  eyebrow: "Why rent laptops",
-  title: "Why Businesses Choose Laptop Rentals",
-  description: "Everything your team needs to work, without the cost and hassle of owning it.",
+  eyebrow: "Why rent",
+  title: "Why Choose Laptop Rentals?",
   cards: [
     {
-      id: "save-money",
-      icon: "piggy-bank",
-      title: "Save Money",
-      text: "Swap a large upfront purchase for one predictable monthly rental.",
-      image: photo("why-save", "A business owner reviewing costs on a laptop"),
+      id: "investment",
+      icon: "rupee",
+      title: "Lower Upfront Investment",
+      text: "A small monthly rental instead of a large purchase.",
+      image: photo("why-save", "Two colleagues reviewing figures on a laptop"),
     },
     {
-      id: "upgrade",
-      icon: "refresh",
-      title: "Easy to Upgrade",
-      text: "Move to newer configurations as your needs change.",
-      image: photo("why-upgrade", "A new laptop being unboxed"),
+      id: "expansion",
+      icon: "user-plus",
+      title: "Easy Team Expansion",
+      text: "Add laptops as fast as you hire.",
+      image: photo("why-flexible", "A growing team working together on laptops"),
     },
     {
-      id: "maintenance",
-      icon: "wrench",
-      title: "No Maintenance Stress",
-      text: "Repairs and replacements handled as per your rental terms.",
+      id: "management",
+      icon: "settings",
+      title: "Hassle-Free Management",
+      text: "One partner for devices, swaps and returns.",
+      image: photo("why-focus", "A professional working on a laptop"),
+    },
+    {
+      id: "duration",
+      icon: "calendar",
+      title: "Flexible Rental Duration",
+      text: "Rent for the months you need, short or long term.",
+      image: photo("why-latest", "A laptop on a desk beside a coffee cup"),
+    },
+    {
+      id: "support",
+      icon: "headset",
+      title: "Technical Support",
+      text: "Help when a laptop needs attention.",
       image: photo("why-maintenance", "A technician servicing a laptop"),
     },
     {
-      id: "flexible",
-      icon: "users",
-      title: "Flexible for Your Team",
-      text: "Add or return laptops as your headcount grows or shrinks.",
-      image: photo("why-flexible", "A team working together on laptops"),
-    },
-    {
-      id: "latest",
-      icon: "cpu",
-      title: "Use the Latest Technology",
-      text: "Current business laptops, configured for each role.",
-      image: photo("why-latest", "A modern thin laptop on a desk"),
-    },
-    {
-      id: "focus",
-      icon: "target",
-      title: "Focus on Your Business",
-      text: "We look after the devices. Your team looks after the work.",
-      image: photo("why-focus", "A professional working focused on a laptop"),
+      id: "delivery",
+      icon: "truck",
+      title: "Pan-India Delivery",
+      text: "Laptops delivered to offices across India.",
+      image: photo("why-delivery", "A courier unloading boxes from a delivery van"),
     },
   ] satisfies { id: string; icon: IconName; title: string; text: string; image: Photo }[],
 };
 
-export const homeBrands = {
+/* ───────────── 3 · Laptop rental options ───────────── */
+
+export const homeLaptopOptions = {
   eyebrow: "Laptops on rent",
-  title: "Find the Right Device for Your Team",
-  description: "Leading brands, configured to each role and delivered ready to work.",
-  cta: "View Laptops",
+  title: "Our Laptop Rental Options",
+  description: "Popular business series, configured to each role.",
+  cta: "View Options",
   cards: [
-    {
-      id: "apple",
-      brand: "Apple MacBook",
-      models: "MacBook Air · MacBook Pro",
-      text: "Fast, silent and long-lasting for design, development and leadership teams.",
-      href: "/laptops#macbook",
-      image: photo("brand-apple", "Apple MacBook laptop"),
-    },
-    {
-      id: "hp",
-      brand: "HP",
-      models: "EliteBook · ProBook",
-      text: "Dependable business laptops for everyday office, sales and support work.",
-      href: "/laptops#business",
-      image: photo("brand-hp", "HP business laptop"),
-    },
-    {
-      id: "dell",
-      brand: "Dell",
-      models: "Latitude · XPS · Precision",
-      text: "From thin travel machines to workstations for heavy engineering loads.",
-      href: "/laptops#premium",
-      image: photo("brand-dell", "Dell laptop"),
-    },
-    {
-      id: "lenovo",
-      brand: "Lenovo",
-      models: "ThinkPad · ThinkBook",
-      text: "Rugged, comfortable laptops for IT, developer and operations teams.",
-      href: "/laptops#developer",
-      image: photo("brand-lenovo", "Lenovo ThinkPad laptop"),
-    },
+    { id: "dell-latitude", brand: "Dell", series: "Latitude", use: "Everyday business", image: photo("series-dell-latitude", "Dell laptop") },
+    { id: "hp-probook", brand: "HP", series: "ProBook", use: "Office & operations", image: photo("series-hp-probook", "HP laptop") },
+    { id: "lenovo-thinkpad", brand: "Lenovo", series: "ThinkPad", use: "IT & engineering", image: photo("series-lenovo-thinkpad", "Lenovo ThinkPad laptop") },
+    { id: "acer-aspire", brand: "Acer", series: "Aspire", use: "Training & admin", image: photo("series-acer-aspire", "Acer laptop") },
+    { id: "asus-vivobook", brand: "ASUS", series: "VivoBook", use: "Light & portable", image: photo("series-asus-vivobook", "ASUS laptop") },
+    { id: "hp-victus", brand: "HP", series: "Victus", use: "Design & heavy workloads", image: photo("series-hp-victus", "HP performance laptop") },
   ],
 };
 
+/* ───────────── 4 · Who we serve ───────────── */
+
 export const homeAudiences = {
   eyebrow: "Who we serve",
-  title: "Built for Businesses",
-  description: "Whatever the size of your team, we plan the rollout around how you work.",
+  title: "Built for Every Kind of Organisation",
   cards: [
-    {
-      id: "startups",
-      title: "Startups & Growing Businesses",
-      text: "Scale your team without locking capital into hardware.",
-      href: "/industries#startups",
-      image: photo("biz-startups", "A startup team working in a modern office"),
-    },
-    {
-      id: "it",
-      title: "IT & Software Companies",
-      text: "Developer-ready machines for engineers and project teams.",
-      href: "/industries#it-software",
-      image: photo("biz-it", "A software developer coding on a laptop"),
-    },
-    {
-      id: "remote",
-      title: "Remote & Hybrid Teams",
-      text: "Laptops shipped to employees, wherever they work from.",
-      href: "/laptop-rental",
-      image: photo("biz-remote", "A professional working from home on a laptop"),
-    },
-    {
-      id: "enterprise",
-      title: "Corporate Enterprises",
-      text: "Large rollouts, replacements and upgrades through one partner.",
-      href: "/industries#enterprises",
-      image: photo("biz-enterprise", "A corporate meeting with laptops"),
-    },
-    {
-      id: "training",
-      title: "Training & Education",
-      text: "Identical, ready-to-use laptops for every batch and classroom.",
-      href: "/industries#events-training",
-      image: photo("biz-training", "A training session with laptops"),
-    },
-    {
-      id: "events",
-      title: "Events & Project Teams",
-      text: "Short-term rentals for conferences, launches and projects.",
-      href: "/industries#events-training",
-      image: photo("biz-events", "A conference audience with laptops"),
-    },
+    { id: "corporate", title: "Corporate Offices", href: "/industries#enterprises", image: photo("serve-corporate", "") },
+    { id: "startups", title: "Startups & MNCs", href: "/industries#startups", image: photo("serve-startups", "") },
+    { id: "colleges", title: "Colleges & Universities", href: "/industries#events-training", image: photo("serve-colleges", "") },
+    { id: "enterprise", title: "Enterprises & Institutions", href: "/industries#enterprises", image: photo("serve-enterprise", "") },
   ],
 };
+
+/* ───────────── 5 · How it works ───────────── */
+
+export const homeHowItWorks = {
+  eyebrow: "How it works",
+  title: "Four Simple Steps",
+  steps: [
+    { icon: "clipboard", title: "Share Your Requirement", text: "Quantity, configuration, tenure and city." },
+    { icon: "file-text", title: "Get a Rental Quote", text: "A clear quotation with pricing and terms." },
+    { icon: "check", title: "Confirm Your Order", text: "Finalise details with your account contact." },
+    { icon: "truck", title: "Get Laptops Delivered", text: "Ready to use at your office." },
+  ] satisfies { icon: IconName; title: string; text: string }[],
+};
+
+/* ───────────── 6 · PAN-India coverage ───────────── */
 
 /**
  * Delivery coverage shown on the India map (homepage and /locations).
@@ -199,11 +165,11 @@ export type City = {
 };
 
 export const homeCoverage = {
-  eyebrow: "PAN India presence",
-  title: "Laptops Delivered Across India",
+  eyebrow: "PAN-India coverage",
+  title: "One Rental Partner. Business Coverage Across India.",
   description:
-    "From metros to growing business hubs, we deliver, set up and support rental laptops for teams across the country.",
-  note: "Don't see your city? We arrange delivery to many more locations on request.",
+    "Corporate laptop rentals delivered to offices and teams in metros and growing business cities, all managed through one partner.",
+  note: "Don't see your city? Ask us about delivery to your location.",
   cta: "Check delivery to your city",
   cities: [
     { name: "Delhi NCR", state: "Delhi", lat: 28.61, lon: 77.21, isHub: true },
@@ -225,22 +191,11 @@ export const homeCoverage = {
   ] satisfies City[],
 };
 
-export const homeHowItWorks = {
-  eyebrow: "How it works",
-  title: "Four Simple Steps to Get Your Team Running",
-  steps: [
-    { icon: "laptop", title: "Choose Devices", text: "Pick the laptops and configurations your team needs." },
-    { icon: "file-text", title: "Get a Quote", text: "Receive a clear quotation with pricing and terms." },
-    { icon: "truck", title: "Doorstep Delivery", text: "Laptops arrive ready to use at your office or homes." },
-    { icon: "headset", title: "Ongoing Support", text: "One team to call throughout your rental." },
-  ] satisfies { icon: IconName; title: string; text: string }[],
-};
+/* ───────────── 7 · Final CTA ───────────── */
 
 export const homeFinal = {
-  eyebrow: "Get started",
-  title: "Ready to Equip Your Team?",
-  description: "Tell us how many laptops you need and where. We'll send a tailored rental quotation.",
-  cta: "Request a Rental Quote",
+  title: "Need 5, 50 or 500+ Laptops?",
+  description: "Let's find the right laptop rental solution for your business.",
+  cta: "Request a Bulk Rental Quote",
   secondary: { label: "Talk to our team", href: "/contact-us" },
-  image: photo("final-cta", ""),
 };

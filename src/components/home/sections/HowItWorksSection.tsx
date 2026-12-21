@@ -21,7 +21,7 @@ export function HowItWorksSection() {
       <VStack maxWidth={1240} width="100%" className="mx-auto" gap={10}>
         <SectionHead id="how-title" eyebrow={content.eyebrow} title={content.title} />
         <VStack className="how-track">
-          <Reveal variant="draw" className="how-line origin-left" aria-hidden="true" />
+          <Reveal variant="fade" className="how-line" aria-hidden="true" />
           <Stagger gap={0.15} delay={0.2}>
             <Grid role="list" columns={{ minWidth: 220, max: 4 }} columnGap={8} rowGap={10}>
               {content.steps.map((step, i) => (
