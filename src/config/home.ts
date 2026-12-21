@@ -19,10 +19,10 @@ export type HeroSlide = {
 export const homeHero = {
   primaryCta: "Get a Free Quote",
   laptop: {
-    src: "/images/home/hero-laptop.svg",
+    src: "/images/home/hero-laptop.png",
     alt: "An open business laptop",
-    width: 1200,
-    height: 590,
+    width: 631,
+    height: 459,
   },
   slides: [
     {
