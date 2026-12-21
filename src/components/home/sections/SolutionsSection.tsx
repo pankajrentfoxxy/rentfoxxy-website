@@ -10,7 +10,6 @@ import { homeRentAdvantage as content } from "@/config/home";
 import { siteConfig } from "@/config/site";
 import { Band, BandIntro } from "@/components/site/Band";
 import { QuoteAction } from "@/components/site/QuoteAction";
-import { ArrowLink } from "@/components/motion/ArrowLink";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -127,10 +126,6 @@ export function SolutionsSection() {
               requirement="rental"
               formId="home-why-rent"
             />
-          </HStack>
-          <HStack gap={2} wrap="wrap" vAlign="center">
-            <Text color="secondary">{content.salesNote.text}</Text>
-            <ArrowLink href={content.salesNote.href}>{content.salesNote.label}</ArrowLink>
           </HStack>
         </VStack>
       </Reveal>

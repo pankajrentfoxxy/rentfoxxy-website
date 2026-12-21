@@ -3,6 +3,7 @@
 import { VStack } from "@astryxdesign/core/VStack";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Grid } from "@astryxdesign/core/Grid";
+import { FormLayout } from "@astryxdesign/core/FormLayout";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Link } from "@astryxdesign/core/Link";
@@ -14,7 +15,6 @@ import { Banner } from "@astryxdesign/core/Banner";
 import {
   customerTypeLabels,
   customerTypes,
-  requirementTypes,
   type CustomerType,
   type RequirementType,
 } from "@/lib/leads/schema";
@@ -32,20 +32,13 @@ export type LeadFormProps = {
   hasEmail?: boolean;
 };
 
-/** Short labels keep the three choices on one row, even on a phone. */
-const shortLabels: Record<RequirementType, string> = {
-  rental: "Rent",
-  purchase: "Buy",
-  both: "Both",
-};
-
 const errorStatus = (message?: string) =>
   message ? { type: "error" as const, message } : undefined;
 
 /**
- * Every lead form on the site, in Astryx components. Two choices come first,
- * both pre-set so they never block submission: what they need (Rent) and who
- * is asking (Company; "Individual" hides the company field). Then the contact
+ * Every lead form on the site, in Astryx components. The site is rental-only, so
+ * every lead is sent as "rental". The first choice is pre-set so it never blocks
+ * submission: who is asking (Company; "Individual" hides the company field). Then the contact
  * fields and optional Notes. Page forms also ask for an email. Submission, validation and spam signals live
  * in useLeadForm → /api/leads.
  */
@@ -125,24 +118,10 @@ export function LeadForm({
         />
       </label>
 
+      {/* Required by default: Astryx hides its "∙ Required" tag (fields keep aria-required);
+          required labels end in " *" instead, and optional fields still show "Optional". */}
+      <FormLayout defaultOptionality="required">
       <VStack gap={5}>
-        <VStack gap={2}>
-          <Text type="label" color="secondary">
-            What do you need?
-          </Text>
-          <SegmentedControl
-            label="What do you need?"
-            value={values.requirementType || "rental"}
-            onChange={(v) => touchAndUpdate("requirementType", v as RequirementType)}
-            layout="fill"
-            size="lg"
-          >
-            {requirementTypes.map((t) => (
-              <SegmentedControlItem key={t} value={t} label={shortLabels[t]} />
-            ))}
-          </SegmentedControl>
-        </VStack>
-
         <HStack gap={3} vAlign="center" justify="between" wrap="wrap">
           <Text type="label" color="secondary">
             Enquiring as
@@ -161,7 +140,7 @@ export function LeadForm({
 
         <Grid columns={{ minWidth: 200, max: 2 }} gap={4}>
           <TextInput
-            label="Name"
+            label="Name *"
             value={values.fullName}
             onChange={(v) => update("fullName", v)}
             onBlur={() => blur("fullName")}
@@ -173,7 +152,7 @@ export function LeadForm({
           />
           {isCompany && (
           <TextInput
-            label="Company"
+            label="Company *"
             value={values.companyName}
             onChange={(v) => update("companyName", v)}
             onBlur={() => blur("companyName")}
@@ -185,7 +164,7 @@ export function LeadForm({
           />
           )}
           <TextInput
-            label="Mobile"
+            label="Mobile *"
             type="tel"
             inputMode="tel"
             value={values.mobile}
@@ -286,6 +265,7 @@ export function LeadForm({
           </Text>
         </VStack>
       </VStack>
+      </FormLayout>
     </form>
   );
 }

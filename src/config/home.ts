@@ -29,24 +29,16 @@ export const homeHero = {
       id: "rent",
       title: "Power Your Business with Smart Laptop Rentals.",
       description:
-        "Rent or buy Apple, Dell, Lenovo, HP and ASUS laptops for your team, with flexible terms and one team from quotation to delivery.",
+        "Rent Apple, Dell, Lenovo, HP and ASUS laptops for your team, with flexible terms and one team from quotation to delivery.",
       requirement: "rental",
       secondary: { label: "Explore Laptop Rentals", href: "/laptop-rental" },
-    },
-    {
-      id: "buy",
-      title: "Business Laptops to Buy, Configured for Every Role.",
-      description:
-        "New and refurbished laptops from Apple, Dell, Lenovo, HP and ASUS, supplied in the quantities your business needs.",
-      requirement: "purchase",
-      secondary: { label: "Explore Laptop Sales", href: "/laptop-sales" },
     },
     {
       id: "bulk",
       title: "Bulk Laptops for Every Team, Project and Launch.",
       description:
         "Plan a rollout for a handful of new joiners or a whole floor, with delivery timed to your start date.",
-      requirement: "both",
+      requirement: "rental",
       secondary: { label: "Explore Laptops", href: "/laptops" },
     },
   ] satisfies HeroSlide[],
@@ -179,14 +171,13 @@ export const homeRentAdvantage = {
   ],
   primaryCta: { label: "Explore laptop rentals", href: "/laptop-rental" },
   quoteCta: "Get a rental quote",
-  salesNote: { text: "Prefer to own your devices?", label: "Explore laptop sales", href: "/laptop-sales" },
 };
 
 export const homeWhy = {
   eyebrow: "Why Supply India",
   title: "Your Technology Partner. Beyond Just Laptops.",
   description:
-    "We work with you on the whole requirement — how many devices, for whom, for how long, and whether renting or buying makes more sense.",
+    "We work with you on the whole requirement — how many devices, for whom, for how long, and which configurations fit each role.",
   points: [
     {
       title: "Flexible rental solutions",
@@ -203,10 +194,6 @@ export const homeWhy = {
     {
       title: "Dedicated business support",
       description: "A single point of contact who knows your account, your devices and your timelines.",
-    },
-    {
-      title: "Rental and purchase under one roof",
-      description: "Rent for some teams, buy for others, and manage both with the same partner.",
     },
   ],
 };
@@ -236,7 +223,7 @@ export const homeImpact = {
     {
       title: "Simplify device procurement.",
       before: "Several vendors, quotations and follow-ups for every order.",
-      after: "One partner and one quotation for rentals, purchases or both.",
+      after: "One partner and one quotation for every rental.",
     },
     {
       title: "Reduce internal IT workload.",
@@ -294,11 +281,6 @@ export const homeComparison = {
       rentfoxxy: "Add or return devices as your headcount changes, within your agreement",
       traditional: "Changes may need a revised agreement",
     },
-    {
-      area: "Rental and purchase options",
-      rentfoxxy: "Rent, buy, or combine both with one partner",
-      traditional: "Many providers focus on rental only",
-    },
   ],
 };
 
@@ -308,7 +290,7 @@ export const homeSteps = {
   steps: [
     {
       title: "Share Your Requirements",
-      description: "Tell us how many laptops you need, the configuration, the rental tenure or purchase need, and the delivery city.",
+      description: "Tell us how many laptops you need, the configuration, the rental tenure and the delivery city.",
     },
     {
       title: "Receive Your Quotation",

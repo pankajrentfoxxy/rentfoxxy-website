@@ -10,13 +10,8 @@ import { Button } from "@astryxdesign/core/Button";
 import { Divider } from "@astryxdesign/core/Divider";
 import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@astryxdesign/core/SegmentedControl";
-import {
   laptopCategories,
   useCaseTags,
-  type Availability,
   type LaptopCategory,
   type UseCaseTag,
 } from "@/config/laptops";
@@ -26,7 +21,6 @@ import { QuoteAction } from "@/components/site/QuoteAction";
 import { CategoryImage } from "@/components/site/CategoryShowcase";
 import { FinalCtaSection } from "@/components/home/sections/FinalCtaSection";
 
-type Filter = "all" | Availability;
 
 function CategoryEntry({ c, index }: { c: LaptopCategory; index: number }) {
   return (
@@ -93,17 +87,6 @@ function CategoryEntry({ c, index }: { c: LaptopCategory; index: number }) {
                   title={`Rental quote: ${c.name}`}
                 />
               )}
-              {c.availability.includes("buy") && (
-                <QuoteAction
-                  label="Buy this category"
-                  variant="secondary"
-                  size="md"
-                  requirement="purchase"
-                  interest={`laptops:${c.id}`}
-                  formId="catalog"
-                  title={`Purchase quote: ${c.name}`}
-                />
-              )}
             </HStack>
             <Text type="supporting" color="secondary">
               Models &amp; availability confirmed in your quotation.
@@ -116,21 +99,18 @@ function CategoryEntry({ c, index }: { c: LaptopCategory; index: number }) {
 }
 
 export function LaptopsPage() {
-  const [availability, setAvailability] = useState<Filter>("all");
   const [tags, setTags] = useState<UseCaseTag[]>([]);
 
   const shown = useMemo(
     () =>
       laptopCategories.filter(
         (c) =>
-          (availability === "all" || c.availability.includes(availability)) &&
           (tags.length === 0 || tags.some((t) => c.tags.includes(t))),
       ),
-    [availability, tags],
+    [tags],
   );
 
   const reset = () => {
-    setAvailability("all");
     setTags([]);
   };
 
@@ -140,7 +120,7 @@ export function LaptopsPage() {
         crumbs={[{ name: "Laptops", href: "/laptops" }]}
         eyebrow="Laptop Categories"
         title="The right laptop for every role in your business"
-        description="Browse laptop categories by use case and availability. Every category can be rented or purchased — share your requirement and we'll recommend exact models and configurations in your quotation."
+        description="Browse laptop categories by use case. Every category is available on rent — share your requirement and we'll recommend exact models and configurations in your quotation."
         actions={
           <>
             <QuoteAction
@@ -164,15 +144,6 @@ export function LaptopsPage() {
             Laptop catalog
           </Heading>
           <HStack gap={4} wrap="wrap" vAlign="center" hAlign="between">
-            <SegmentedControl
-              label="Availability"
-              value={availability}
-              onChange={(v) => setAvailability(v as Filter)}
-            >
-              <SegmentedControlItem value="all" label="All" />
-              <SegmentedControlItem value="rent" label="For Rent" />
-              <SegmentedControlItem value="buy" label="For Purchase" />
-            </SegmentedControl>
             <Text color="secondary" hasTabularNumbers aria-live="polite">
               Showing {shown.length} of {laptopCategories.length} categories
             </Text>
@@ -219,9 +190,9 @@ export function LaptopsPage() {
 
       <FinalCtaSection
         title="Need a mix of configurations for different teams?"
-        description="We can combine business, developer and MacBook laptops in a single rental or purchase quotation."
+        description="We can combine business, developer and MacBook laptops in a single rental quotation."
         cta="Request Bulk Laptop Pricing"
-        requirement="both"
+        requirement="rental"
         formId="laptops-final"
         variant="section"
       />

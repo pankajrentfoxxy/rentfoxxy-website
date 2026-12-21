@@ -46,9 +46,9 @@ export const siteConfig = {
   /** Canonical production origin, no trailing slash. */
   url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://rentfoxxy.com").replace(/\/$/, ""),
   locale: "en_IN",
-  tagline: "Laptop Rentals & Sales for Businesses",
+  tagline: "Laptop Rentals for Businesses",
   description:
-    "Supply India provides flexible laptop rental and laptop sales solutions for businesses, startups, enterprises, IT companies and institutions across India. Get a customised quotation for corporate and bulk laptop requirements.",
+    "Supply India provides flexible laptop rental solutions for businesses, startups, enterprises, IT companies and institutions across India. Get a customised quotation for corporate and bulk laptop rental.",
 
   /** Brand assets. Replace /public/brand/logo.svg with the official Supply India logo. */
   logo: {

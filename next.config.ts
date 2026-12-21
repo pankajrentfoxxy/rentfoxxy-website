@@ -2,17 +2,17 @@ import type { NextConfig } from "next";
 
 /**
  * Security headers applied to every route.
- * The CSP allows Google Maps embeds (contact page) and, optionally, Cloudflare Turnstile.
+ * The CSP allows Google Maps embeds (contact page), Google Tag Manager / Analytics and, optionally, Cloudflare Turnstile.
  */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com" +
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com" +
     (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self'",
-  "frame-src https://www.google.com https://maps.google.com https://challenges.cloudflare.com",
+  "connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+  "frame-src https://www.google.com https://maps.google.com https://challenges.cloudflare.com https://www.googletagmanager.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
+  },
+  async redirects() {
+    // The site is rental-only: send old sales links to the rental page.
+    return [{ source: "/laptop-sales", destination: "/laptop-rental", permanent: true }];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

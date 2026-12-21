@@ -40,9 +40,8 @@ export function AboutPage() {
               {about.introSecondary}
             </Text>
             <Text as="p" color="secondary" textWrap="pretty">
-              Some teams need <Link href="/laptop-rental">laptop rental</Link> for flexibility, others need{" "}
-              <Link href="/laptop-sales">laptop sales</Link> for permanent roles — and many need both. We support
-              either, in a single quotation.
+              Some teams need <Link href="/laptop-rental">laptop rental</Link> for a short project, others for a
+              year or more — and many need both. We plan every tenure in a single quotation.
             </Text>
           </VStack>
         </Grid>

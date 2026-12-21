@@ -72,9 +72,4 @@ export const partnerComparison: PartnerRow[] = [
     rentfoxxy: "A single point of contact for your business account",
     traditional: "Different contacts for different requests",
   },
-  {
-    parameter: "Rental and purchase under one roof",
-    rentfoxxy: "Rent, buy, or combine both from one partner",
-    traditional: "Usually rental only",
-  },
 ];

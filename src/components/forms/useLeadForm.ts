@@ -20,19 +20,20 @@ export type LeadValues = {
 
 export type UseLeadFormOptions = {
   formId: string;
+  /** Ignored: the site takes rental enquiries only, so every lead is sent as "rental". */
   defaultRequirement?: RequirementType;
   defaultQuantity?: number;
   interest?: string;
   onSuccess?: () => void;
 };
 
-const empty = (req?: RequirementType, qty?: number): LeadValues => ({
+const empty = (qty?: number): LeadValues => ({
   customerType: "company",
   fullName: "",
   companyName: "",
   mobile: "",
   email: "",
-  requirementType: req ?? "",
+  requirementType: "rental",
   quantity: qty ? String(qty) : "",
   message: "",
 });
@@ -52,10 +53,10 @@ const ALL_TOUCHED = {
  * Validation, spam signals and submission to /api/leads, shared by every lead
  * form. A success state is shown only when the API confirms the lead was saved.
  */
-export function useLeadForm({ formId, defaultRequirement, defaultQuantity, interest, onSuccess }: UseLeadFormOptions) {
+export function useLeadForm({ formId, defaultQuantity, interest, onSuccess }: UseLeadFormOptions) {
   const uid = useId();
   const pathname = usePathname();
-  const [values, setValues] = useState<LeadValues>(() => empty(defaultRequirement, defaultQuantity));
+  const [values, setValues] = useState<LeadValues>(() => empty(defaultQuantity));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<LeadStatus>("idle");

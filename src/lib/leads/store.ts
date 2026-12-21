@@ -12,7 +12,9 @@ import { customerTypeLabels, requirementLabels } from "./schema";
  *   CRM_API_URL       → POST the lead as JSON to your CRM / webhook endpoint
  *   CRM_API_KEY       → sent as `Authorization: Bearer <key>` (or CRM_API_KEY_HEADER)
  *   DATABASE_URL      → store the lead in PostgreSQL (table auto-created)
- *   LEAD_STORE=file   → append to ./data/leads.ndjson (local development only)
+ *   SMTP_HOST         → email each lead to LEAD_EMAIL_TO (default sales@rentfoxxy.com)
+ *                       via SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_SECURE / LEAD_EMAIL_FROM
+ *   LEAD_STORE=file   → append to ./data/leads.ndjson (local copy / backup)
  *
  * A submission is reported as successful only if at least one configured
  * destination accepted the lead. If none is configured, or all fail, the API
@@ -27,12 +29,15 @@ function crmConfigured() {
 function dbConfigured() {
   return Boolean(process.env.DATABASE_URL);
 }
+function emailConfigured() {
+  return Boolean(process.env.SMTP_HOST);
+}
 function fileConfigured() {
   return process.env.LEAD_STORE === "file";
 }
 
 export function anyLeadSinkConfigured() {
-  return crmConfigured() || dbConfigured() || fileConfigured();
+  return crmConfigured() || dbConfigured() || emailConfigured() || fileConfigured();
 }
 
 async function sendToCrm(lead: StoredLead): Promise<SinkResult> {
@@ -120,6 +125,67 @@ async function saveToDatabase(lead: StoredLead): Promise<SinkResult> {
   }
 }
 
+let mailer: import("nodemailer").Transporter | null = null;
+
+const escapeHtml = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+async function sendEmail(lead: StoredLead): Promise<SinkResult> {
+  try {
+    if (!mailer) {
+      const nodemailer = (await import("nodemailer")).default;
+      const port = Number(process.env.SMTP_PORT || 587);
+      mailer = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port,
+        secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
+        auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 15_000,
+      });
+    }
+
+    const rows: [string, string | number | undefined][] = [
+      ["Name", lead.fullName],
+      ["Customer type", customerTypeLabels[lead.customerType]],
+      ["Company", lead.companyName],
+      ["Mobile", lead.mobile],
+      ["Email", lead.email],
+      ["Requirement", requirementLabels[lead.requirementType]],
+      ["Quantity", lead.quantity],
+      ["Interest", lead.interest],
+      ["Message", lead.message],
+      ["Page", lead.source],
+      ["Form", lead.formId],
+      ["Submitted", lead.submittedAt],
+      ["Lead ID", lead.id],
+    ];
+    const filled = rows.filter(([, v]) => v !== undefined && v !== null && String(v) !== "");
+    const text = filled.map(([k, v]) => `${k}: ${v}`).join("\n");
+    const html =
+      `<table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">` +
+      filled
+        .map(([k, v]) => `<tr><td style="color:#666"><b>${k}</b></td><td>${escapeHtml(String(v))}</td></tr>`)
+        .join("") +
+      `</table>`;
+
+    const who = lead.companyName ? `${lead.fullName} (${lead.companyName})` : lead.fullName;
+    await mailer.sendMail({
+      from: process.env.LEAD_EMAIL_FROM || process.env.SMTP_USER,
+      to: process.env.LEAD_EMAIL_TO || "sales@rentfoxxy.com",
+      replyTo: lead.email || undefined,
+      subject: `New lead: ${requirementLabels[lead.requirementType]} – ${who}`,
+      text,
+      html,
+    });
+    return { sink: "email", ok: true };
+  } catch (err) {
+    mailer = null;
+    return { sink: "email", ok: false, error: err instanceof Error ? err.message : "unknown" };
+  }
+}
+
 async function saveToFile(lead: StoredLead): Promise<SinkResult> {
   try {
     const dir = path.join(process.cwd(), "data");
@@ -135,6 +201,7 @@ export async function saveLead(lead: StoredLead): Promise<{ ok: boolean; results
   const tasks: Promise<SinkResult>[] = [];
   if (crmConfigured()) tasks.push(sendToCrm(lead));
   if (dbConfigured()) tasks.push(saveToDatabase(lead));
+  if (emailConfigured()) tasks.push(sendEmail(lead));
   if (fileConfigured()) tasks.push(saveToFile(lead));
 
   if (tasks.length === 0) return { ok: false, results: [] };

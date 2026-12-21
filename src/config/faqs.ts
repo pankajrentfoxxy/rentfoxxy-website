@@ -8,11 +8,7 @@ export type Faq = { q: string; a: string };
 export const homeFaqs: Faq[] = [
   {
     q: "Does Supply India offer laptop rental for businesses across India?",
-    a: "Yes. Supply India provides laptop rental and laptop sales for businesses, startups, enterprises, IT companies and institutions. Share your delivery location in the inquiry form and our team will confirm service coverage for your city in the quotation.",
-  },
-  {
-    q: "Can I rent and buy laptops from Supply India at the same time?",
-    a: "Yes. Many businesses rent laptops for temporary staff or projects while purchasing devices for permanent roles. Select “Both” as your requirement type and we will prepare a combined quotation.",
+    a: "Yes. Supply India provides laptop rental for businesses, startups, enterprises, IT companies and institutions. Share your delivery location in the inquiry form and our team will confirm service coverage for your city in the quotation.",
   },
   {
     q: "What is the minimum rental duration?",
@@ -36,7 +32,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "How do I get a quotation?",
-    a: "Click “Get a Free Quote”, share your requirements — company name, number of laptops and whether you want to rent, buy or both — and our team will get back to you with a customised quotation.",
+    a: "Click “Get a Free Quote”, share your requirements — company name, number of laptops and how long you need them — and our team will get back to you with a customised quotation.",
   },
 ];
 
@@ -60,24 +56,5 @@ export const rentalFaqs: Faq[] = [
   {
     q: "Do you offer MacBook rental for business?",
     a: "Yes, MacBook rental for business is available for teams that work on macOS. Availability of specific models is confirmed in the quotation.",
-  },
-];
-
-export const salesFaqs: Faq[] = [
-  {
-    q: "Do you sell laptops in bulk to companies?",
-    a: "Yes. We support corporate laptop procurement and bulk laptop purchase with consolidated quotations and coordinated delivery.",
-  },
-  {
-    q: "Do you sell new or refurbished laptops?",
-    a: "Availability of new and refurbished laptops depends on the category and model. The condition and warranty of every device are clearly stated in your quotation.",
-  },
-  {
-    q: "Can you recommend configurations for different roles?",
-    a: "Yes. Tell us about the roles and software your team uses and we will recommend suitable configurations for each group.",
-  },
-  {
-    q: "Should I buy or rent laptops?",
-    a: "Buying suits permanent ownership; renting suits flexibility and lower upfront cost. We offer both, so we can help you compare honestly — or combine them.",
   },
 ];

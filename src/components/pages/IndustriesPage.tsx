@@ -23,7 +23,7 @@ export function IndustriesPage() {
         crumbs={[{ name: "Industries", href: "/industries" }]}
         eyebrow="Industries We Serve"
         title="Laptop solutions built for your industry"
-        description="Every industry uses laptops differently — different volumes, configurations and timelines. Here's how Supply India supports each one with laptop rental and purchase solutions."
+        description="Every industry uses laptops differently — different volumes, configurations and timelines. Here's how Supply India supports each one with laptop rental solutions."
         actions={
           <VStack as="nav" aria-label="Industries on this page" gap={3}>
             <Text type="label" color="secondary" weight="semibold">

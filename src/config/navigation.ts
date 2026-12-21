@@ -8,7 +8,6 @@ export type NavItem = {
 
 export const mainNav: NavItem[] = [
   { label: "Laptop Rental", href: "/laptop-rental", description: "Short, long-term & bulk rental plans" },
-  { label: "Laptop Sales", href: "/laptop-sales", description: "Corporate & bulk laptop procurement" },
   { label: "Laptops", href: "/laptops", description: "Business, developer, workstation & MacBook" },
   { label: "Industries", href: "/industries", description: "Solutions by industry" },
   { label: "About", href: "/about-us", isMobileOnly: true },
@@ -22,8 +21,6 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: "Corporate Laptop Rental", href: "/laptop-rental#corporate" },
       { label: "Bulk Laptop Rental", href: "/laptop-rental#bulk" },
       { label: "Short-Term Rental", href: "/laptop-rental#short-term" },
-      { label: "Laptop Sales for Corporates", href: "/laptop-sales" },
-      { label: "Bulk Laptop Purchase", href: "/laptop-sales#bulk" },
     ],
   },
   {

@@ -12,7 +12,7 @@
  * because they are not individual product listings with genuine prices.
  */
 
-export type Availability = "rent" | "buy";
+export type Availability = "rent";
 
 export type UseCaseTag =
   | "Office & Operations"
@@ -65,7 +65,7 @@ export const laptopCategories: LaptopCategory[] = [
     ],
     useCases: ["Office & admin teams", "Sales & customer support", "BPO process floors", "Training batches"],
     tags: ["Office & Operations", "Training & Events"],
-    availability: ["rent", "buy"],
+    availability: ["rent"],
   },
   {
     id: "premium",
@@ -85,7 +85,7 @@ export const laptopCategories: LaptopCategory[] = [
     ],
     useCases: ["Leadership & CXOs", "Consultants & travelling staff", "Client presentations", "Sales leaders"],
     tags: ["Leadership"],
-    availability: ["rent", "buy"],
+    availability: ["rent"],
   },
   {
     id: "performance",
@@ -105,7 +105,7 @@ export const laptopCategories: LaptopCategory[] = [
     ],
     useCases: ["Data analysts", "Design & video teams", "Heavy multitaskers", "Technical workshops"],
     tags: ["Data & Analytics", "Design & Media", "Training & Events"],
-    availability: ["rent", "buy"],
+    availability: ["rent"],
   },
   {
     id: "developer",
@@ -125,7 +125,7 @@ export const laptopCategories: LaptopCategory[] = [
     ],
     useCases: ["Software engineers", "QA & DevOps teams", "Coding bootcamps & labs", "Hackathons"],
     tags: ["Engineering", "Training & Events"],
-    availability: ["rent", "buy"],
+    availability: ["rent"],
   },
   {
     id: "workstation",
@@ -145,7 +145,7 @@ export const laptopCategories: LaptopCategory[] = [
     ],
     useCases: ["CAD & architecture", "3D, VFX & rendering", "Engineering simulation", "Data science"],
     tags: ["Engineering", "Design & Media", "Data & Analytics"],
-    availability: ["rent", "buy"],
+    availability: ["rent"],
   },
   {
     id: "macbook",
@@ -165,7 +165,7 @@ export const laptopCategories: LaptopCategory[] = [
     ],
     useCases: ["iOS & macOS developers", "Designers & creative teams", "Leadership", "Content & marketing"],
     tags: ["Engineering", "Design & Media", "Leadership"],
-    availability: ["rent", "buy"],
+    availability: ["rent"],
   },
 ];
 

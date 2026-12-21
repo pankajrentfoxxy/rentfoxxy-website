@@ -26,7 +26,7 @@ export const businessImpact: { icon: IconName; title: string; description: strin
     icon: "handshake",
     title: "Simplify IT Procurement",
     description:
-      "Get rental and purchase solutions from one business partner — one conversation, one quotation, one point of contact.",
+      "Get laptop rental from one business partner — one conversation, one quotation, one point of contact.",
   },
   {
     icon: "wrench",
@@ -52,8 +52,8 @@ export const businessImpact: { icon: IconName; title: string; description: strin
 export const whyChoose: { icon: IconName; title: string; description: string }[] = [
   {
     icon: "layers",
-    title: "Rent, buy — or both",
-    description: "One partner for laptop rental and laptop sales, so you can mix ownership and rental by team or project.",
+    title: "Flexible rental terms",
+    description: "Short-term, long-term and project-based rentals, planned team by team or project by project.",
   },
   {
     icon: "settings",
@@ -88,7 +88,7 @@ export const howItWorks: { icon: IconName; title: string; description: string }[
     icon: "clipboard",
     title: "Share Your Requirements",
     description:
-      "Tell us the number of laptops, preferred configuration, rental tenure or purchase need, and your delivery location.",
+      "Tell us the number of laptops, preferred configuration, rental tenure and your delivery location.",
   },
   {
     icon: "file",
@@ -117,13 +117,13 @@ export const howItWorks: { icon: IconName; title: string; description: string }[
  */
 export const about = {
   intro:
-    "Supply India helps businesses get the laptops they need — on rent, on purchase, or a combination of both. We work with startups, enterprises, IT companies, educational institutions and corporate teams that want reliable technology without the cost and complexity of managing it alone.",
+    "Supply India helps businesses get the laptops they need — on flexible rental plans. We work with startups, enterprises, IT companies, educational institutions and corporate teams that want reliable technology without the cost and complexity of managing it alone.",
   introSecondary:
     "Instead of pushing a fixed package, we start with how your teams actually work: how many people need devices, what they run every day, how long you need the laptops and how your budget is structured. Then we put together a quotation that fits.",
   vision:
     "To make business-grade technology accessible to every organisation in India — so that no team is held back by the cost, availability or management of laptops.",
   mission:
-    "To give businesses flexible, transparent laptop rental and purchase solutions, backed by responsive support, so they can scale their workforce and projects with confidence.",
+    "To give businesses flexible, transparent laptop rental solutions, backed by responsive support, so they can scale their workforce and projects with confidence.",
   approach: [
     { icon: "target" as IconName, title: "Requirement first", description: "We understand roles, workloads and timelines before recommending a single model." },
     { icon: "scale" as IconName, title: "Honest guidance", description: "If buying makes more sense than renting for your case, we'll tell you." },

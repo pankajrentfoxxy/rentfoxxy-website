@@ -176,7 +176,7 @@ export function CostCalculator({
                 formId: isRental ? "rental-calculator" : "home-rent-vs-buy",
                 title: "Get an Actual Quotation",
                 description: `Share your details and we'll send a quotation for ${plural(laptops, "laptop")} for ${plural(months, "month")}.`,
-                requirement: isRental ? "rental" : "both",
+                requirement: "rental",
                 quantity: laptops,
                 interest: `calculator:${laptops}x${months}m`,
               })

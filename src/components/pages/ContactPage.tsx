@@ -36,7 +36,7 @@ export function ContactPage() {
         crumbs={[{ name: "Contact Us", href: "/contact-us" }]}
         eyebrow="Contact Us"
         title="Let's find the right laptops for your team"
-        description="Tell us about your requirement — rental, purchase or both. Our team will get back to you with the right quotation."
+        description="Tell us about your laptop rental requirement. Our team will get back to you with the right quotation."
       />
 
       <Band id="quote" variant="muted" labelledBy="contact-form-title">

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
-export const alt = `${siteConfig.name} — Laptop Rentals & Sales for Businesses`;
+export const alt = `${siteConfig.name} — Laptop Rentals for Businesses`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 950 }}>
-            Smart Laptop Rentals & Sales for Business
+            Smart Laptop Rentals for Business
           </div>
           <div style={{ fontSize: 28, color: "#aab5cc", maxWidth: 900 }}>
             Corporate · Bulk · Short & long-term rental · Business laptop procurement

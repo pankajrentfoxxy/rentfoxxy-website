@@ -31,8 +31,8 @@ export function SiteFooter() {
                 className="h-8 w-auto self-start"
               />
               <Text as="p" type="supporting" textWrap="pretty">
-                Laptop rental and laptop sales for businesses — one partner for
-                both.
+                Laptop rental for businesses — short-term, long-term and bulk,
+                from one partner.
               </Text>
               {phone && (
                 <Link href={phone} color="primary" type="supporting">
@@ -84,7 +84,7 @@ export function SiteFooter() {
               reserved.
             </Text>
             <Text type="supporting">
-              Laptop rental and sales for businesses in India
+              Laptop rental for businesses in India
             </Text>
           </HStack>
           </Reveal>

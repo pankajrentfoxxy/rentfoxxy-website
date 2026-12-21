@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (!anyLeadSinkConfigured()) {
-    console.error("[leads] No lead destination configured. Set CRM_API_URL, DATABASE_URL or LEAD_STORE=file.");
+    console.error("[leads] No lead destination configured. Set SMTP_HOST, CRM_API_URL, DATABASE_URL or LEAD_STORE=file.");
     return json(
       { ok: false, message: "Our inquiry system is temporarily unavailable. Please call or WhatsApp us instead." },
       503,

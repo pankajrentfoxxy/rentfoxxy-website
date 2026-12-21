@@ -18,7 +18,7 @@ export function NotFoundPage() {
           This page could not be found
         </Heading>
         <Text as="p" type="large" color="secondary" justify="center">
-          The page may have moved. Explore our laptop rental and sales solutions instead.
+          The page may have moved. Explore our laptop rental solutions instead.
         </Text>
         <HStack gap={3} wrap="wrap" hAlign="center">
           <Button label="Back to Home" size="lg" href="/" />

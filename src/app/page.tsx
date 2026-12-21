@@ -11,10 +11,10 @@ import { StepsSection } from "@/components/home/sections/StepsSection";
 import { FinalCtaSection } from "@/components/home/sections/FinalCtaSection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Laptop Rental & Sales for Businesses in India | Supply India",
+  title: "Laptop Rental for Businesses in India | Supply India",
   absoluteTitle: true,
   description:
-    "Corporate laptop rental and business laptop sales in India. Flexible short & long-term plans, bulk laptops and dedicated support. Get a free quote.",
+    "Corporate and business laptop rental in India. Flexible short & long-term plans, bulk laptops and dedicated support. Get a free quote.",
   path: "/",
   keywords: [
     "laptop rental in India",
@@ -23,7 +23,7 @@ export const metadata: Metadata = buildMetadata({
     "bulk laptop rental",
     "laptop on rent for companies",
     "business laptop rental",
-    "laptop sales for corporates",
+    "short-term laptop rental",
   ],
 });
 

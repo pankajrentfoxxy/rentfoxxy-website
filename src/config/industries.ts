@@ -37,7 +37,6 @@ export const industries: Industry[] = [
       "Low upfront cost with predictable monthly rentals",
       "Add laptops as you hire — no minimum fleet size to start conversations",
       "Mix of business and developer configurations for small, multi-role teams",
-      "Option to purchase later as the company matures",
     ],
     recommended: ["business", "developer", "macbook"],
   },
@@ -45,12 +44,12 @@ export const industries: Industry[] = [
     id: "enterprises",
     icon: "building",
     name: "Corporate Enterprises",
-    short: "Structured corporate laptop rental and procurement for large, distributed teams.",
+    short: "Structured corporate laptop rental for large, distributed teams.",
     challenge:
       "Enterprises manage hundreds of devices across departments and locations. Standardisation, documentation and clear accountability matter as much as the hardware itself.",
     howWeHelp: [
       "Standardised configurations by department or role",
-      "Bulk laptop rental and bulk laptop purchase under one partner",
+      "Bulk laptop rental for department-wide rollouts",
       "Consolidated quotations and documentation for procurement",
       "A dedicated point of contact for your account",
     ],
@@ -81,7 +80,6 @@ export const industries: Industry[] = [
     howWeHelp: [
       "Short-term rental for examinations, admissions and events",
       "Semester or academic-year rental for labs and faculty",
-      "Purchase options for permanent infrastructure",
       "Configurations suited to coursework, coding labs or design work",
     ],
     recommended: ["business", "developer", "performance"],
