@@ -6,7 +6,6 @@ import { HStack } from "@astryxdesign/core/HStack";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
-import { Breadcrumbs, BreadcrumbItem } from "@astryxdesign/core/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -15,8 +14,8 @@ import { WordReveal } from "@/components/motion/WordReveal";
 export type Crumb = { name: string; href: string };
 
 /**
- * Opening band of an inner page: breadcrumb trail (with BreadcrumbList
- * structured data), eyebrow, display title, lead and actions; an optional
+ * Opening band of an inner page: BreadcrumbList structured data (no
+ * visible trail), eyebrow, display title, lead and actions; an optional
  * visual sits beside the text on wide screens.
  */
 export function PageIntro({
@@ -38,21 +37,6 @@ export function PageIntro({
   const text = (
     <Stagger onMount gap={0.08}>
     <VStack gap={5} maxWidth={760}>
-      <StaggerItem variant="fade">
-      <Breadcrumbs variant="supporting">
-        {all.map((c, i) =>
-          i === all.length - 1 ? (
-            <BreadcrumbItem key={c.href} isCurrent>
-              {c.name}
-            </BreadcrumbItem>
-          ) : (
-            <BreadcrumbItem key={c.href} href={c.href}>
-              {c.name}
-            </BreadcrumbItem>
-          ),
-        )}
-      </Breadcrumbs>
-      </StaggerItem>
       <StaggerItem>
       <Text type="label" color="accent" weight="semibold">
         {eyebrow}

@@ -95,6 +95,10 @@
     font-weight: 400;
     transition: color var(--duration-medium) var(--ease-standard);
   }
+  /* The sliding .nav-indicator is the only hover mark: drop Link's own
+     hover underline (its rule carries id-level specificity). */
+  .main-nav-link,
+  .main-nav-link:hover { text-decoration: none !important; }
   @media (hover: hover) {
     .main-nav-link:hover { color: var(--color-text-primary); }
   }
