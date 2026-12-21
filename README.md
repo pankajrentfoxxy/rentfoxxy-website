@@ -95,6 +95,14 @@ src/
    └─ seo.ts                 Metadata and JSON-LD builders
 ```
 
+### Homepage
+
+The homepage (`src/app/page.tsx`) is seven sections in `src/components/home/sections/`: `HeroCarousel`, `WhyRentSection`, `BrandsSection`, `AudiencesSection`, `CoverageSection`, `HowItWorksSection` and `QuoteCtaSection`. All copy, images and the delivery-city list live in `src/config/homepage.ts`. `/locations` reuses the coverage map.
+
+- **Photos** are in `public/images/home/photos/` (free Unsplash License photos). Replace any file with your own photography under the same name.
+- **Delivery cities**: edit `homeCoverage.cities`. Each city takes a latitude and longitude, and pins are placed on the map automatically. Keep the list to cities you actually serve.
+- **India map**: `public/images/home/india-map.svg`, adapted from [svg-maps](https://github.com/VictorCazanave/svg-maps) by Victor Cazanave (CC BY 4.0).
+
 ### Opening the quote form from anywhere
 
 ```tsx

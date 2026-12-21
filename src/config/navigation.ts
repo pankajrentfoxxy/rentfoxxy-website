@@ -9,9 +9,8 @@ export type NavItem = {
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Laptop on Rent", href: "/laptop-rental", description: "Short, long-term & bulk rental plans" },
-  // No page yet: links to /locations ahead of the page being built.
-  { label: "Location", href: "/locations" },
+  { label: "Laptops on Rent", href: "/laptop-rental", description: "Short, long-term & bulk rental plans" },
+  { label: "Locations", href: "/locations" },
   { label: "Contact Us", href: "/contact-us" },
 ];
 

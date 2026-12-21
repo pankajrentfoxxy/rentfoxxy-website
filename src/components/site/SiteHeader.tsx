@@ -18,7 +18,7 @@ import { QuoteAction } from "./QuoteAction";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { transition } from "@/components/motion/tokens";
 
-function Brand() {
+function Brand({ isOnDark }: { isOnDark: boolean }) {
   return (
     <NextLink
       href="/"
@@ -26,7 +26,7 @@ function Brand() {
       className="inline-flex shrink-0 items-center"
     >
       <Image
-        src={siteConfig.logo.src}
+        src={isOnDark ? siteConfig.logo.srcOnDark : siteConfig.logo.src}
         alt={siteConfig.logo.alt}
         width={siteConfig.logo.width}
         height={siteConfig.logo.height}
@@ -44,18 +44,24 @@ export function SiteHeader() {
   const [hovered, setHovered] = useState<string | null>(null);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
+  // The homepage hero is a dark photo: over it, the header uses light text.
+  const isOverHero = pathname === "/" && !isScrolled && !isMenuOpen;
   const current = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
 
   return (
-    <header className="site-header sticky top-0 z-50" data-scrolled={isScrolled}>
+    <header
+      className="site-header sticky top-0 z-50"
+      data-scrolled={isScrolled}
+      data-over-hero={isOverHero}
+    >
       <a href="#main" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
       <VStack maxWidth={1240} width="100%" className="mx-auto">
         <TopNav
           label="Main"
-          heading={<Brand />}
+          heading={<Brand isOnDark={isOverHero} />}
           centerContent={
             <HStack
               gap={10}
@@ -96,10 +102,10 @@ export function SiteHeader() {
           endContent={
             <HStack gap={2} vAlign="center">
               <QuoteAction
-                label="Get Quote"
+                label="Get a Quote"
                 size="md"
                 formId="site-header"
-                className="hero-btn hero-btn-solid hidden lg:inline-flex"
+                className="btn-brand hidden lg:inline-flex"
               />
               <Button
                 label="Open menu"
@@ -107,7 +113,7 @@ export function SiteHeader() {
                 variant="ghost"
                 size="sm"
                 icon={<Menu aria-hidden />}
-                className="lg:hidden"
+                className="header-menu-btn lg:hidden"
                 onClick={() => setMenuOpen(true)}
               />
             </HStack>
